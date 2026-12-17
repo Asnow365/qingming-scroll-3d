@@ -76,6 +76,8 @@ with ZipFile('Qingming-4K.zip') as album:
         key=v['id']
         assert f"{v['plate']:02d} · {v['name']}.jpg" in album.namelist()
         assert len(v['camera'])==6 and all(math.isfinite(t) for t in v['camera'])
+        assert len(v['walk'])==5 and all(math.isfinite(t) for t in v['walk'])
+        assert .06<=v['walk'][3]<=1.28 and 5.2<=v['walk'][4]<=18
         x,y,w,h=v['rect']
         assert 0<=x<x+w<=38414 and 0<=y<y+h<=1800
         for slot,prefix in [('shot','render-'),('ref','')]:
@@ -86,7 +88,7 @@ with ZipFile('Qingming-4K.zip') as album:
             assert base64.b64encode(image).decode() in tag,key
 print('Six sections, twenty cameras and forty embedded images passed')
 assert 'APPDATA' not in html and 'LICENSES -->' not in html
-for key in ['walk-qing','walk-bai','id="roles"']:
+for key in ['id="onFoot"','walk-qing','walk-bai','id="roles"']:
     assert key in html
 gallery=P('figures.html').read_text()
 for path in ['Xiaoqing.glb','Xiaobai.glb','Traveller.glb']:

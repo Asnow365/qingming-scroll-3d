@@ -75,17 +75,17 @@ export function controls(redraw,tell){
   held.clear();path=[];resetPad();amount=run=0
  }
  function leave(){cancel();active=false}
- function enter(i){
+ function enter(i,point=null){
   if(!ground)decode()
   cancel()
-  ;[x,z,yaw]=stops[i]
+  ;[x,z,yaw]=point||stops[i]
   if(!pass(x,z)){
    const g=near(x,z,35)
    if(!g)throw Error('行走入口被遮挡')
    x=worldX(g);z=worldZ(g)
   }
   y=height(x,z)
-  pitch=[.34,.31,.415,.275,.163,.255][i];d=i===2?8.9:9.2
+  pitch=point?.[3]??[.34,.31,.415,.275,.163,.255][i];d=point?.[4]??(i===2?8.9:9.2)
   dir=yaw+PI;phase=0;last=performance.now();signal=-Infinity;active=true
   redraw()
  }
@@ -93,7 +93,7 @@ export function controls(redraw,tell){
   return [x,y+1.24,z,d,yaw,pitch]
  }
  function rotate(dx,dy){
-  yaw-=dx*.006;pitch=clamp(pitch+dy*.0045,.155,1.28);redraw()
+  yaw-=dx*.006;pitch=clamp(pitch+dy*.0045,.06,1.28);redraw()
  }
  function zoom(q){d=clamp(d*q,5.2,18);redraw()}
  function tap(cam,px,py){

@@ -121,7 +121,11 @@ void main(){
    if(between>.44&&length(other-between*viewDir)<(broad?1.6:.82)*(1.-between/dist))discard;
   }else if(q>.76&&wp.y>walker.y+.045){
    float radius=length(delta-q*viewDir)/max(.018,1.-q/dist);
-   if(radius<1.34+(hsh(gl_FragCoord.xy)-.5)*.42)discard;
+   // Close walls and roofs can otherwise leave a small circular window
+   // around the player. Widen the cut as the surface approaches the lens.
+   float nearCut=smoothstep(.24,.72,q/dist);
+   float clearView=1.34+dist*.64*nearCut;
+   if(radius<clearView+(hsh(gl_FragCoord.xy)-.5)*.24)discard;
   }
   vec3 foot=wp-walker.xyz;
   if(abs(foot.y)<.34&&n.y>.38){
