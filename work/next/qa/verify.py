@@ -33,6 +33,30 @@ def dimensions(stream):
         stream.read(n-2)
 
 city=load_scene('Qingming.glb')
+# Grass on the banks must stay clear of the wooden bridge and its abutments.
+def check_crossing(doc):
+    ground=next(m for m in doc['meshes'] if m['name']=='大地 · 1')['primitives'][0]
+    with open('Qingming.glb','rb') as f:
+        start=28+struct.unpack_from('<I',f.read(20),12)[0]
+        def field(i,fmt):
+            accessor=doc['accessors'][i]
+            view=doc['bufferViews'][accessor['bufferView']]
+            f.seek(start+view.get('byteOffset',0)+accessor.get('byteOffset',0))
+            return list(struct.iter_unpack(fmt,f.read(accessor['count']*struct.calcsize(fmt))))
+        verts=field(ground['attributes']['POSITION'],'<3f')
+        idx=ground['indices']
+        faces=field(idx,'<I' if doc['accessors'][idx]['componentType']==5125 else '<H')
+        nearby=0
+        for i in range(0,len(faces),3):
+            x,y,z=verts[faces[i][0]]
+            if abs(y+.91)>1e-4 or abs(x-189)>7 or abs(z-2.720833152)>8:continue
+            nearby+=1
+            for j in range(i,i+3):
+                a,b,c=verts[faces[j][0]]
+                assert abs(c-2.720833152)>1.85 or abs(a-189)>5.6,('reed under bridge',i,a,b,c)
+        assert nearby>25
+        print('Creek bridge clear, bank reeds checked',nearby)
+check_crossing(city)
 stats=city['extras']
 for label,expected in [('人物',stats['people']),('建筑',stats['houses']),('树木',stats['trees']),('牲畜',stats['animals']),('舟船',stats['boats'])]:
     n=sum(m['name'].startswith(label+' ') for m in city['meshes'])

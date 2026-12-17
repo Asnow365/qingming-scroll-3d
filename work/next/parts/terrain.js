@@ -44,6 +44,13 @@ function terrain(){
  for(let n=0;n<2;n++)orb(X+j*r(-.36,.66),r(-1.36,-.84),z+r(0,1.55),r(.42,.85),r(.34,.76),r(.53,1.07),pick([0x98805d,0x817050,0x716249]),5,3,.23)
  for(let n=0;n<9;n++){
  let a=X+j*r(.27,1.2),b=z+r(0,1.5)
+ // Keep each reed on its own bank, outside the low bridge and abutments.
+ // Preserve the number of random samples and the order of all triangles.
+ const crossing=road(189),dz=b-crossing
+ if(abs(dz)<2.16){
+  b=crossing+(dz<0?-1:1)*(2.23+abs(dz)*.82)
+  a+=fringe(b,j)-X
+ }
  tri([a,-.91,b],[a+.135,-.91,b+.15],[a+r(-.25,.22),r(.19,.96),b+r(-.27,.28)],pick(grass))}
  }
  for(let [x,w] of [[-119,5]])for(let i of [-1,1]){
