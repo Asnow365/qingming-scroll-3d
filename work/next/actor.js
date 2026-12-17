@@ -6,7 +6,7 @@ import {writeFileSync} from 'node:fs'
 
 const role=['traveller','qing','bai'].indexOf(process.argv[2]||'traveller')
 if(role<0)throw Error('Use traveller, qing or bai')
-const label=['青衣剑客','小青','小白'][role],file=['Traveller','Xiaoqing','Xiaobai'][role]+'.glb'
+const label=['青衣剑客','小青','小白'][role],file=['Traveller','Xiaoqing-archive','Xiaobai-archive'][role]+'.glb'
 const clips=[
  ['行走 Walk',16,.82,(r,t)=>({time:t,phase:Math.PI*2*r,amount:1})],
  ['快跑 Run',16,.61,(r,t)=>({time:t,phase:Math.PI*2*r,amount:1,run:1})],

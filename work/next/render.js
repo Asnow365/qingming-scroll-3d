@@ -1,8 +1,8 @@
-import {traveller} from './traveller.js'
+import {sisters,festival,sky} from './sisters/game.js'
 import * as T from 'three'
 import {world,water} from './model.js'
 import {waterline} from './parts/waterline.js'
-export function studio(canvas){
+export function studio(canvas,notify=()=>{}){
 const V=T.Vector3,R=new T.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance',alpha:false})
 const S=new T.Scene(),moving=new T.Scene(),pers=new T.PerspectiveCamera(33,1,.6,660),ortho=new T.OrthographicCamera(),mirrorP=new T.PerspectiveCamera(),mirrorO=new T.OrthographicCamera(),sun=new T.OrthographicCamera(-96,96,96,-96,5,410)
 let camera=pers,mirror=mirrorP
@@ -12,6 +12,16 @@ let shadow=target(shadowSize,shadowSize),frame=target(1,1),lake=target(1,1,false
 const u={lightM:{value:new T.Matrix4()},sunD:{value:new V(-.79,1.21,.52).normalize()},depth:{value:shadow.depthTexture},px:{value:1/shadow.width},eye:{value:new V()},dist:{value:69},pano:{value:0},clock:{value:0},reflecting:{value:0},reflection:{value:lake.texture},size:{value:new T.Vector2()},fog:{value:new T.Color().setRGB(.965,.926,.842)}}
 u.walker={value:new T.Vector4(0,0,0,0)}
 u.goal={value:new T.Vector4(0,0,0,0)}
+u.elder={value:new T.Vector4()}
+u.night={value:0}
+u.moonAxis={value:new V(.431,.183,-.884).normalize()}
+const duo=sisters(u,target,notify),lights=festival(u)
+function setNight(value){
+ u.night.value=value?1:0
+ u.fog.value.setRGB(...(value?[.195,.325,.427]:[.965,.926,.842]))
+ R.setClearColor(u.fog.value)
+ oldRef=''
+}
 const vert=`
 attribute vec4 pigment;
 attribute vec2 coord;
@@ -23,10 +33,17 @@ uniform sampler2D depth;
 uniform mat4 lightM;
 uniform float px,dist,clock,reflecting,pano;
 uniform vec3 sunD,eye,fog;
-uniform vec4 walker,goal;
+uniform vec4 walker,goal,elder;
+uniform vec3 moonAxis;
+uniform float night;
+uniform sampler2D lampMap;
 varying vec4 col;
 varying vec3 wp;
 varying vec2 uvv;
+float warmLight(){
+ vec2 uv=wp.xz/vec2(512.,160.)+.5;
+ return texture2D(lampMap,uv).r;
+}
 float hsh(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float noise(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(hsh(i),hsh(i+vec2(1,0)),u.x),mix(hsh(i+vec2(0,1)),hsh(i+1.),u.x),u.y);}
 float sunLight(vec3 n){
@@ -38,6 +55,16 @@ float sunLight(vec3 n){
  return mix(v/9.,1.,fade);
 }
 vec3 finish(vec3 c){
+ if(night>.5&&abs(col.a*255.-2.)<.5){
+  vec3 view=normalize(cameraPosition-wp);
+  float cosine=dot(view.xz,normalize(-moonAxis.xz));
+  float broken=smoothstep(.346,.878,c.g);
+  float streak=pow(max(0.,cosine),16.)*(.112+.89*broken);
+  float gold=max(0.,c.r-c.b)*1.96+warmLight()*(.13+.66*broken);
+  c=c*vec3(.254,.446,.685)+vec3(.038,.065,.104);
+  c+=vec3(.38,.558,.746)*streak+vec3(.68,.285,.063)*gold;
+ }
+
  if(pano>.5){
  float haze=smoothstep(22.,85.,-wp.z)*.47;
  float edge=max(smoothstep(65.,82.,abs(wp.z)),smoothstep(237.,248.,abs(wp.x)));
@@ -60,6 +87,8 @@ void main(){
  if(reflecting>.5&&wp.y< -1.32)discard;
  vec3 albedo=col.rgb;
  float id=col.a*255.;
+ float lampId=id;
+ if(id>10.5&&id<14.5)id=0.;
  bool pedestrian=id>15.5;
  bool broad=id>127.5;
  float waist=(id-(broad?144.:16.))*.125-(broad?1.18:1.90);
@@ -95,22 +124,23 @@ void main(){
  vec3 rgb=albedo*al*(shade+bright*lit);
  rgb+=vec3(.041,.026,.013)*(1.-sky);
  rgb*=.86+.14*smoothstep(-.08,.74,abs(wp.y));
- #ifdef ACTOR
- float m=col.a*255.;
- if(m>248.5){
-   vec3 D=normalize(cameraPosition-wp);
-   float spec=pow(max(0.,dot(n,normalize(D+sunD))),19.);
-   float edge=pow(1.-abs(dot(n,D)),3.);
-   float skyfill=.5+.5*shadow;
-   if(m>252.5)rgb=albedo*mix(vec3(.83,.71,.76),vec3(1.08,1.05,1.),.49+.4*diffuse*skyfill)+.02*spec;
-   else if(m>251.5)rgb=albedo;
-   else if(m>250.5)rgb=albedo*(.84+.21*sky)+vec3(.115,.118,.15)*spec+.084*edge;
-   else if(m>249.5)rgb=albedo*(.73+.49*lit)+vec3(.45,.39,.29)*spec;
-   else rgb=albedo*(.882+.161*diffuse)+.056*spec+.023*edge;
-   rgb*=.87+.13*shadow;
+ if(night>.5){
+  vec3 view=normalize(cameraPosition-wp);
+  float bounce=warmLight();
+  float silver=max(0.,dot(n,moonAxis));
+  float edge=pow(max(0.,1.-abs(dot(n,view))),3.);
+  vec3 ink=rgb*vec3(.222,.402,.568)+vec3(.026,.061,.106)*(.47+.53*sky);
+  ink+=(.027+.093*silver+.155*edge*silver)*vec3(.272,.615,1.);
+  ink+=bounce*(albedo*vec3(1.,.671,.305)+vec3(.098,.023,.005));
+  if(abs(lampId-11.)<.5){
+   float pattern=.922-.211*pow(abs(sin(wp.y*1.39)),2.);
+   ink+=vec3(1.,.617,.242)*pattern*(.82+.13*noise(wp.xz*.4));
+  }else if(lampId>11.5&&lampId<13.5){
+   float pleat=lampId>12.5?.64:.88+.12*sin(wp.y*84.);
+   ink=vec3(1.36,.701,.185)*pleat*(.661+.524*abs(dot(n,view)));
+  }
+  rgb=ink;
  }
- #endif
- #ifndef ACTOR
  if(walker.w>.5 && reflecting<.5){
   // Cut a soft viewing cone through nearby leaves, awnings and walls.
   vec3 delta=wp-eye,viewDir=normalize(cameraPosition-eye);
@@ -134,6 +164,10 @@ void main(){
    rgb*=.67+.33*smoothstep(.0,.49,r);
    rgb*=.86+.14*smoothstep(.0,.79,length(foot.xz-vec2(.4,-.22)));
   }
+  vec3 sisterFoot=wp-elder.xyz;
+  if(elder.w>.5&&abs(sisterFoot.y)<.14&&n.y>.45){
+   rgb*=.64+.36*smoothstep(0.,.47,length(sisterFoot.xz));
+  }
   if(goal.w>.5&&abs(wp.y-goal.y)<.42&&n.y>.36){
    float r=length(wp.xz-goal.xz);
    float band=1.-smoothstep(.025,.057,abs(r-.31));
@@ -142,7 +176,6 @@ void main(){
    rgb=mix(rgb,vec3(1.,.91,.71),1.-smoothstep(.009,.025,abs(r-.371)));
   }
  }
- #endif
  gl_FragColor=vec4(finish(rgb),1.);
 }
 `})
@@ -283,34 +316,22 @@ void main(){
  gl_FragColor=vec4(finish(color),1.);
 }
 `})
-// The walker shares pigments and light with the city, but has a dynamic
-// vertex buffer. It is never baked into the immutable scene shadow pass.
-let person,actor
+// The people live in a separate animated scene. Never bake a moving skeleton
+// into the static light map, and never let the previous pose persist in depth.
 function player(pose,goal){
+ duo.step(pose)
+ const w=u.walker.value,g=u.goal.value
  if(!pose){
-  if(actor?.visible){actor.visible=false;u.walker.value.w=0;u.goal.value.w=0;oldRef=''}
+  w.w=g.w=u.elder.value.w=0
+  oldRef=''
   return
  }
- if(!person){
-  person=traveller()
-  const geometry=new T.BufferGeometry()
-  geometry.setAttribute('position',new T.BufferAttribute(person.pos,3).setUsage(T.DynamicDrawUsage))
-  geometry.setAttribute('pigment',new T.BufferAttribute(person.col,4,true).setUsage(T.DynamicDrawUsage))
-  geometry.setAttribute('coord',new T.BufferAttribute(new Int16Array(person.pos.length/3*2),2))
-  const coat=new T.ShaderMaterial({uniforms:u,side:T.DoubleSide,defines:{ACTOR:1},vertexShader:vert,fragmentShader:material.fragmentShader})
-  actor=new T.Mesh(geometry,coat)
-  actor.name='青衣旅人';actor.renderOrder=2;actor.frustumCulled=false;moving.add(actor)
- }
- const {n}=person.pose(pose)
- actor.visible=true;actor.geometry.setDrawRange(0,n)
- for(let attr of ['position','pigment']){
-  const a=actor.geometry.getAttribute(attr)
-  a.clearUpdateRanges();a.addUpdateRange(0,a.itemSize*n);a.needsUpdate=true
- }
- u.walker.value.set(pose.x,pose.y,pose.z,1)
- if(goal)u.goal.value.set(...goal,1)
- else u.goal.value.w=0
- oldRef=''
+ if(!w.w||Boolean(g.w)!==!!goal||goal&&(goal[0]!==g.x||goal[2]!==g.z))oldRef=''
+ w.set(pose.x,pose.y,pose.z,1)
+ const b=pose.elder
+ u.elder.value.set(b.x,b.y,b.z,b.distance<22?1:0)
+ if(goal)g.set(...goal,1)
+ else g.w=0
 }
 const waterEvents=[]
 const contact=waterline(water,R.capabilities.maxTextureSize)
@@ -351,6 +372,7 @@ let stats=streets((name,pos,colors,uv,isWater)=>{
  B.setAttribute('pigment',new T.BufferAttribute(colors,4,true))
  B.setAttribute('coord',new T.BufferAttribute(uv,2))
  B.computeBoundingBox()
+ if(!isWater)lights.measure(pos,colors)
  const mesh=new T.Mesh(B,isWater?waterMat:material)
  mesh.name=name;if(isWater){wet=mesh;moving.add(mesh)}else S.add(mesh)
  }
@@ -382,11 +404,13 @@ u.waterlineRange={value:contact.reach}
 if(waterEvents.length!==4)throw Error('虹桥桨位异常')
 u.dippers={value:waterEvents.map(q=>new T.Vector4(...q))}
 console.log(JSON.stringify(stats))
+const dome=sky(u),lamps=lights.build(material)
+S.add(dome,lamps)
 const depthMat=new T.MeshBasicMaterial({side:T.DoubleSide,colorWrite:false})
 R.setClearColor(u.fog.value)
 const pp=new T.Scene(),pc=new T.OrthographicCamera(-1,1,1,-1,0,2)
-const post=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{tex:{value:frame.texture},zbuf:{value:frame.depthTexture},pano:u.pano,size:u.size,near:{value:.6},far:{value:660}},vertexShader:`varying vec2 U;void main(){U=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`
-uniform sampler2D tex,zbuf;uniform vec2 size;uniform float near,far,pano;varying vec2 U;
+const post=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{night:u.night,tex:{value:frame.texture},zbuf:{value:frame.depthTexture},pano:u.pano,size:u.size,near:{value:.6},far:{value:660}},vertexShader:`varying vec2 U;void main(){U=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`
+uniform sampler2D tex,zbuf;uniform vec2 size;uniform float near,far,pano,night;varying vec2 U;
 float Z(vec2 uv){if(pano>.5)return texture2D(zbuf,uv).r*(far-near)+near;return (near*far)/(far-(far-near)*texture2D(zbuf,uv).r);}
 float rand(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))));}
 void main(){
@@ -411,11 +435,49 @@ void main(){
  float h=1.-smoothstep(.63,.92,c.r);
  c*=1.-h*(.029*ao+.064*min(edge,2.4));
  c=(c-.48)*1.056+.48;
- c=mix(c,vec3(.963,.887,.726),.034);
+ if(night>.5){
+  // Subtle bloom around lit window bars, sword edges and paper lamps.
+  vec3 glow=vec3(0.);
+  for(int i=0;i<8;i++){
+   vec2 q=U+D*px*(2.4+float(i)*1.64);
+   vec3 light=texture2D(tex,q).rgb;
+   glow+=light*smoothstep(.655,.951,max(light.r,light.b));
+   D=mat2(-.737,.675,-.675,-.737)*D;
+  }
+  c+=vec3(.009,.016,.026)+glow*.045;
+ }else c=mix(c,vec3(.963,.887,.726),.034);
  c+=(seed-.5)*.023;
  gl_FragColor=vec4(c,1.);
 }`})
 pp.add(new T.Mesh(new T.PlaneGeometry(2,2),post))
+// Save a clean city image while walking. On each draw restore its color AND
+// depth before rendering animated water and both skinned meshes. Reproject the
+// current sword, skirt and sleeve shadows onto the real street / bridge surface.
+const dry=target(1,1),restoreScene=new T.Scene()
+const restore=new T.ShaderMaterial({
+ uniforms:{base:{value:dry.texture},depth:{value:dry.depthTexture},world:{value:new T.Matrix4()},
+    actorShadow:u.actorShadow,actorSun:u.actorSun,night:u.night},
+ depthWrite:true,depthTest:true,depthFunc:T.AlwaysDepth,
+ vertexShader:post.vertexShader,fragmentShader:`
+ varying vec2 U;
+ uniform sampler2D base,depth,actorShadow;
+ uniform mat4 world,actorSun;uniform float night;
+ void main(){
+  float z=texture2D(depth,U).r;
+  gl_FragDepth=z;
+  vec4 point=world*vec4(vec3(U,z)*2.-1.,1.);
+  vec3 a=(actorSun*vec4(point.xyz/point.w,1.)).xyz*.5+.5;
+  float shade=0.;
+  if(max(abs(a.x-.5),abs(a.y-.5))<.496&&a.z<1.&&a.z>.0){
+   for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)
+    shade+=step(texture2D(actorShadow,a.xy+vec2(float(i),float(j))*.0021).r,a.z-.0015);
+  }
+  vec3 color=texture2D(base,U).rgb;
+  gl_FragColor=vec4(color*(1.-shade*mix(vec3(.042,.039,.032),vec3(.039,.035,.028),night)),1.);
+ }
+ `
+})
+restoreScene.add(new T.Mesh(new T.PlaneGeometry(2,2),restore))
 function size(w,h){
  if(frameW===w&&frameH===h)return
  frameW=w;frameH=h
@@ -438,8 +500,11 @@ function draw([x,y,z,d,a,b],t,scroll=0,tile=null){
  post.uniforms.near.value=camera.near;post.uniforms.far.value=camera.far
  camera.position.copy(eye);camera.lookAt(center);camera.updateProjectionMatrix()
  const key=scroll+","+x+','+y+','+z+','+a+','+b+','+d+','+frameW+','+frameH+','+(tile||'')
- const show=()=>{for(let m of S.children){let bb=m.geometry.boundingBox
- m.visible=actor?.visible ? bb.distanceToPoint(eye)<48+d*.5 :
+ const walking=u.walker.value.w>.5
+ const show=()=>{for(let m of S.children){
+ if(m===dome||m===lamps){m.visible=u.night.value>.5;continue}
+ let bb=m.geometry.boundingBox
+ m.visible=walking ? bb.distanceToPoint(eye)<48+d*.5 :
  scroll||bb.distanceToPoint(center)<Math.max(62,d*.86)&&bb.distanceToPoint(eye)<d+84}}
  if(!cache||cache.distanceTo(center)>33||(d>165)!==zoom){
  cache=center.clone();zoom=d>165
@@ -447,9 +512,10 @@ function draw([x,y,z,d,a,b],t,scroll=0,tile=null){
  sun.left=sun.bottom=-span;sun.right=sun.top=span;sun.updateProjectionMatrix()
  sun.position.copy(center).addScaledVector(u.sunD.value,204);sun.lookAt(center);sun.updateMatrixWorld()
  u.lightM.value.multiplyMatrices(sun.projectionMatrix,sun.matrixWorldInverse)
- S.children.forEach(m=>m.visible=m!==wet)
+ S.children.forEach(m=>m.visible=m!==wet&&m!==dome&&m!==lamps)
  R.setRenderTarget(shadow);S.overrideMaterial=depthMat;R.render(S,sun);S.overrideMaterial=null
  }
+ if(walking)dry.setSize(frameW,frameH)
  if(key!==oldRef){
  show()
  oldRef=key
@@ -458,12 +524,23 @@ function draw([x,y,z,d,a,b],t,scroll=0,tile=null){
  u.reflecting.value=1;u.reflection.value=null
  R.setRenderTarget(lake);R.render(S,mirror)
  u.reflecting.value=0;u.reflection.value=lake.texture
- R.setRenderTarget(frame);R.render(S,camera)
+ R.setRenderTarget(walking?dry:frame);R.render(S,camera)
  }
  // Reuse the dry scene between frames. Water is depth tested against the terrain and hulls.
- R.setRenderTarget(frame);R.autoClear=false;R.render(moving,camera);R.autoClear=true
+ if(walking){
+  duo.illuminate(u.night.value,camera)
+  duo.project(R,center)
+  restore.uniforms.world.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse)
+  R.setRenderTarget(frame);R.render(restoreScene,pc)
+ }
+ R.setRenderTarget(frame);R.autoClear=false;R.render(moving,camera)
+ if(walking){
+  R.render(duo.cast,camera)
+  R.render(duo.effects,camera)
+ }
+ R.autoClear=true
  R.setRenderTarget(null);R.render(pp,pc)
 }
-return {size,draw,player,get camera(){return camera},stats}
+return {size,draw,player,setNight,get camera(){return camera},stats}
 }
 

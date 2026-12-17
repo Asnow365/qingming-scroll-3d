@@ -10,10 +10,19 @@ subprocess.run(['../node_modules/.bin/esbuild','app.js','--bundle','--minify','-
 h=Path("frame.html").read_text()
 if not Path('Guibian.mp4').is_file():
  h=re.sub('<!-- SHORT_START -->.*?<!-- SHORT_END -->','',h,flags=re.S)
-if not Path('Traveller.glb').is_file():h=re.sub('<a id="playerFile".*?</a>','',h)
+if not Path('TwinBlades.mp4').is_file():
+ h=re.sub('<!-- TWIN_START -->.*?<!-- TWIN_END -->','',h,flags=re.S)
+ h=h.replace('watch.html#blades','watch.html#guibian')
+for role in ('Xiaoqing','Xiaobai'):
+ data=Path(role+'.glb').read_bytes()
+ if data[:4]!=b'glTF':raise ValueError('Expected a binary glTF for '+role)
+ meta=json.loads(data[20:20+int.from_bytes(data[12:16],'little')])
+ clips={clip['name'] for clip in meta.get('animations',[])}
+ if not meta.get('skins') or not {'Idle','Walk','Run','Wave','Salute','Slash','Spin','Guard'}<=clips:
+  raise ValueError('Missing skeleton or animation in '+role)
+ h=h.replace(role+'DATA',base64.b64encode(data).decode('ascii'))
 if not Path('figures.html').is_file():h=re.sub('<a id="castFile".*?</a>','',h)
-if not Path('Swordswoman.mp4').is_file():h=re.sub('<a id="reelFile".*?</a>','',h)
-for link,file in [('reelFile','Swordswoman.mp4'),('shortFile','Guibian.mp4'),('playerFile','Traveller.glb'),('blendFile','Qingming.blend'),('modelFile','Qingming-Whole.glb'),('printFile','Qingming-32K.jpg'),('photosFile','Qingming-4K.zip'),('filmFile','Qingming.mp4')]:
+for link,file in [('duelFile','TwinBlades.mp4'),('shortFile','Guibian.mp4'),('playerFile','Xiaoqing.glb'),('sisterFile','Xiaobai.glb'),('blendFile','Qingming.blend'),('modelFile','Qingming-Whole.glb'),('printFile','Qingming-32K.jpg'),('photosFile','Qingming-4K.zip'),('filmFile','Qingming.mp4')]:
  if not Path(file).is_file():continue
  size=round(Path(file).stat().st_size/1e6)
  h=re.sub('(<a id="'+link+'"[^\n]*?<small>[^\n<]*?· )[0-9]+ MB',lambda m:m[1]+str(size)+' MB',h)

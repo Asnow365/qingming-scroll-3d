@@ -252,16 +252,123 @@ dd{margin:0;color:#6c563e}dt{font-weight:bold}
 @media(max-height:480px){.walking #notice{top:calc(70px + env(safe-area-inset-top))}}
 @media(max-height:385px){.walking #pad{bottom:91px;width:22vh} .walking #controls #walk{top:70px}}
 @media(max-height:440px) and (max-width:550px){.walking #notice{display:none}}
-#roles{display:none;position:fixed;z-index:5;right:3vw;top:calc(90px + env(safe-area-inset-top));padding:3px;gap:2px;background:var(--bg);border:1px solid #745e392e;box-shadow:0 4px 18px #2f250a27;border-radius:24px}
-.walking #roles{display:flex;pointer-events:auto}
-#roles button{transition:none;font:14px/1.2 var(--f);padding:8px 14px;border-radius:20px;color:#473425;letter-spacing:.04em;background:none;border:0}
-#roles button[aria-pressed=true]{background:#224f4c;color:#fffbed}
-#roles button:nth-child(2)[aria-pressed=true]{background:#216445}
-#roles button:nth-child(3)[aria-pressed=true]{background:#4a667c}
-@media(max-width:950px){#roles{top:calc(120px + env(safe-area-inset-top));right:16px}}
-@media(max-width:730px),(max-height:540px){#roles{top:calc(82px + env(safe-area-inset-top));right:16px}#roles button{font-size:13px;padding:8px 12px}}
-@media(max-height:385px){#roles{top:70px}}
-@media(max-width:370px){#roles{right:10px}#roles button{padding:8px}}
+#roles{display:none;position:fixed;z-index:5;right:3vw;top:calc(90px + env(safe-area-inset-top));gap:3px;padding:4px;background:var(--bg);border:1px solid #745e392e;box-shadow:0 4px 18px #2f250a27;border-radius:26px}
+.walking #roles{display:flex}
+#roles button{font:600 14px/1.2 var(--f);padding:8px 12px;min-height:36px;gap:5px;border-radius:20px;color:#473425;letter-spacing:.04em}
+#roles kbd{font:12px/1 system-ui,sans-serif;color:#927951;letter-spacing:0}
+#roles button:hover{background:#e9d7b6a8}
+#roles button[data-acting]{background:#913b2c;color:#fff4dc}
+#roles #reunion{background:#215653;color:#fff8e5;padding-inline:15px;gap:8px}
+#roles #reunion:hover{background:#153f40}
+#roles #reunion kbd,#roles button[data-acting] kbd{color:#ffdf9c}
+#controls #cinema{width:42px;height:42px;color:#fff8df;border-radius:50%;background:#215653;box-shadow:0 3px 16px #351a0215,0 0 0 1px #6d4c2321}
+#controls #cinema:hover{background:#123d3c}
+#night .sun,.night #night .moon{display:none}
+.night #night .sun{display:inline}
+.night:before{background:linear-gradient(180deg,#0c1d3b91 0%,transparent 23%,transparent 78%,#03102861)}
+.night #brand{text-shadow:0 1px 14px #0a1429}
+.night h1,.night #brandt,.night #placenames button{color:#ffe9bf}
+.night #brandt:before,.night #brandt:after{background:#f4d49a}
+.night #controls #night{background:#ecd9ae;color:#713f27}
+.night #notice{background:#0c1f36d4}
+.walking #notice{top:calc(92px + env(safe-area-inset-top));max-width:36vw}
+@media(min-width:951px) and (max-width:1200px){
+ #roles{top:calc(96px + env(safe-area-inset-top))}
+ .walking #notice{top:calc(150px + env(safe-area-inset-top));max-width:86vw}
+}
+@media(max-width:950px){
+ #controls{gap:7px}#controls button{padding-inline:10px}
+ #roles{top:calc(103px + env(safe-area-inset-top));right:16px}
+ .walking #notice{top:calc(156px + env(safe-area-inset-top));max-width:82vw}
+}
+@media(max-width:830px),(max-height:540px){
+ #controls button span{display:none}
+ #controls button,#controls .circle,#controls #cinema{width:37px;height:37px;padding:0}
+ .walking #roles{display:grid;grid-template-columns:1fr 1fr;gap:7px;top:auto;bottom:calc(110px + env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));box-shadow:none;border:0;background:none;padding:0}
+ #roles button{font-size:13px;padding:0;width:48px;height:48px;border-radius:50%;background:#fff7e9ec;box-shadow:0 0 0 1px #76582d54,inset 0 0 0 3px #fff9e8,inset 0 0 0 4px #bc9d6d73,0 4px 11px #3823042e;touch-action:manipulation}
+ #roles button:hover{background:#f6e1c1}
+ #roles button[data-acting]{box-shadow:inset 0 0 0 3px #963926,inset 0 0 0 4px #d8985c,0 2px 10px #48171677}
+ #roles #reunion{position:fixed;right:max(16px,env(safe-area-inset-right));top:calc(82px + env(safe-area-inset-top));box-shadow:0 0 0 1px #76645054;width:auto;height:37px;min-height:0;padding:0 14px;border-radius:23px}
+ #roles kbd{display:none}
+ .walking #tools{bottom:calc(237px + env(safe-area-inset-bottom));top:auto;transform:none}
+ .walking #controls #walk{left:max(16px,env(safe-area-inset-left));top:calc(82px + env(safe-area-inset-top));bottom:auto;position:fixed;width:auto;font-size:13px;gap:5px;padding:0 12px}
+ .walking #controls #walk span{display:inline}
+ .walking #notice{top:calc(125px + env(safe-area-inset-top));max-width:92vw}
+}
+@media(min-width:731px) and (max-width:830px) and (min-height:541px){
+ .walking #roles{bottom:calc(136px + env(safe-area-inset-bottom))}
+ .walking #tools{bottom:calc(260px + env(safe-area-inset-bottom))}
+ .walking #controls #walk,#roles #reunion{top:calc(110px + env(safe-area-inset-top))}
+ .walking #notice{top:calc(156px + env(safe-area-inset-top))}
+}
+@media(min-width:731px) and (max-width:830px) and (min-height:541px) and (max-height:620px){
+ .walking #tools{flex-direction:row;bottom:auto;top:calc(110px + env(safe-area-inset-top));right:110px}
+ .walking #tools button{width:37px;height:37px}
+ .walking #tools button+button:after{width:1px;height:auto;left:0;top:9px;bottom:9px}
+}
+@media(max-width:550px){
+ #brand{left:12px;top:calc(20px + env(safe-area-inset-top))}
+ #brand h1{font-size:26px}#brand h1 span{font-size:12px;margin-left:6px}
+ #brandt{font-size:10.5px;letter-spacing:.11em;padding-top:6px;gap:6px}
+ #controls{gap:5px;right:12px}
+ #controls button,#controls .circle,#controls #cinema{width:34px;height:34px}
+ #tools button{width:36px;height:38px}
+ #controls #walk{padding-inline:12px;width:auto}
+ #roles #reunion{height:34px}
+}
+@media(max-width:433px){
+ #brand h1{font-size:23px}
+ #brand h1 span{margin-left:4px}
+ #controls{gap:4px;right:9px}
+ #controls button,#controls .circle,#controls #cinema{width:31px;height:31px}
+ #controls svg{width:18px}
+ #roles #reunion{height:31px}
+}
+@media(max-width:394px){
+ #brandt:before,#brandt:after{width:5px}
+}
+@media(max-width:382px){
+ #controls #cinema{display:none}
+}
+@media(max-width:356px){
+ #brand h1{font-size:22px}
+ #brandt:before,#brandt:after{display:none}
+ #brandt{font-size:9px;letter-spacing:0;padding-left:0}
+}
+@media(max-width:338px){
+ #brand h1{font-size:19px}
+ #brand h1 span{font-size:10px}
+}
+@media(max-height:650px) and (max-width:730px){
+ .walking #tools{bottom:calc(226px + env(safe-area-inset-bottom))}
+ #tools button{width:34px;height:34px}
+}
+@media(max-height:540px){
+ #brand{top:12px;left:14px}#brand h1{font-size:25px}
+ #controls{top:12px;right:14px}
+ #brandt{display:none}
+ .walking #notice{display:none}
+ .walking #roles{bottom:calc(94px + env(safe-area-inset-bottom))}
+ #roles #reunion,.walking #controls #walk{top:calc(62px + env(safe-area-inset-top))}
+ .walking #tools{flex-direction:row;bottom:auto;top:calc(62px + env(safe-area-inset-top));right:max(106px,env(safe-area-inset-right))}
+ .walking #tools button{height:35px;width:35px}
+ .walking #tools button+button:after{width:1px;height:auto;left:0;top:9px;bottom:9px}
+ .walking #pad{bottom:calc(94px + env(safe-area-inset-bottom))}
+}
+@media(max-height:405px){
+ .walking #roles{gap:4px}#roles button{width:42px;height:42px}
+ .walking #pad{width:86px}
+}
+@media(max-height:540px) and (max-width:438px){
+ #brand{left:10px}#brand h1{font-size:19px}
+ #brand h1 span{font-size:10px}
+ #controls{right:9px}
+ .walking #controls #walk svg{display:none}
+}
+@media(max-height:540px) and (max-width:365px){
+ .walking #tools button{height:30px;width:30px}
+ .walking #tools{right:96px}
+}
 </style>
 </head>
 <body>
@@ -272,11 +379,18 @@ dd{margin:0;color:#6c563e}dt{font-weight:bold}
 <div id="guide"><b id="ratio"></b><span class="desktop">拖动平移　·　滚轮缩放　·　点选街巷进入漫游</span><span class="mobile">双指缩放　·　轻触入景</span></div>
 <button id="mini" title="点选长卷移动视野" aria-label="点选长卷移动视野" hidden><img alt="" draggable="false"><i id="locator"></i></button>
 </section>
-<div id="roles" role="group" aria-label="选择人物，按 C 键可切换">
-<button aria-pressed="true" title="青衣剑客">剑客</button><button aria-pressed="false">小青</button><button aria-pressed="false">小白</button></div>
+<div id="roles" role="group" aria-label="小青的动作与姐妹相会">
+<button id="reunion" aria-keyshortcuts="c"><span>找姐姐</span><kbd>C</kbd></button>
+<button data-key="e" data-move="Wave" aria-keyshortcuts="e" title="挥手致意 · E">招手<kbd>E</kbd></button>
+<button data-key="j" data-move="Slash" aria-keyshortcuts="j" title="挥剑斩落 · J">挥斩<kbd>J</kbd></button>
+<button data-key="k" data-move="Spin" aria-keyshortcuts="k" title="旋身出剑 · K">旋剑<kbd>K</kbd></button>
+<button data-key="l" data-move="Guard" aria-keyshortcuts="l" title="横剑格挡 · L">格挡<kbd>L</kbd></button>
+</div>
 <div id="pad" role="group" aria-label="拖动摇杆行走，推到底快跑"><svg viewBox="0 0 112 112"><path d="m50 15 6-5 6 5M15 50l-5 6 5 6m35 35 6 5 6-5m35-47 5 6-5 6"/></svg><i></i></div>
 <div id="controls">
-<button id="walk" title="人物漫游" aria-label="人物漫游" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="13.3" cy="5" r="2.15"/><path d="m8 4.5 5.5-3 4.7 4M5 14l2-4 5-2 3 4 4 1m-7-5-1.5 6 4.5 3 1 5M10.5 14 9 18l-4 3"/></svg><span>人物漫游</span></button>
+<button id="walk" title="操控小青" aria-label="操控小青" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="13.3" cy="5" r="2.15"/><path d="m8 4.5 5.5-3 4.7 4M5 14l2-4 5-2 3 4 4 1m-7-5-1.5 6 4.5 3 1 5M10.5 14 9 18l-4 3"/></svg><span>操控小青</span></button>
+<a id="cinema" href="watch.html#blades" title="观看影片" aria-label="观看影片"><svg viewBox="0 0 24 24"><path d="M3 9h18v10H3zM3 9l-1-4 18-3 1 4zM7 4l3 3m3-4 3 3M10 12l5 2.5-5 2.5z"/></svg></a>
+<button id="night" class="circle" aria-pressed="false" aria-label="切换到月夜 · N" title="切换到月夜 · N" aria-keyshortcuts="n"><svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10zM18 3v5m-2.5-2.5h5"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button>
 <button id="atlas" title="全城鸟瞰" aria-label="全城鸟瞰" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>全城鸟瞰</span></button>
 <button id="overview" title="原卷对照" aria-label="原卷对照"><svg viewBox="0 0 24 24"><rect x="2.5" y="3" width="3.5" height="18" rx="1.2"/><rect x="18" y="3" width="3.5" height="18" rx="1.2"/><path d="M6 6h12M6 18h12M6 15l4-5 5 6M13 13l2-2 3 4"/></svg><span>原卷对照</span></button>
 <button id="get" title="下载" aria-label="下载"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>下载</span></button>
@@ -298,23 +412,28 @@ dd{margin:0;color:#6c563e}dt{font-weight:bold}
 <dialog id="help"><article class="pane">
 <div><h2>游览指南</h2><button class="close"></button></div>
 <p>全城连为一卷。点「全城鸟瞰」或按 M，拖动、缩放全景，点选任一街巷即可入景。也可选下方六景，从郊外沿汴河过虹桥，穿城门入市。自动游览从画卷右端走向左端，可拖动进度条选段。点「原卷对照」查看原画。选溪桥、汴水、漕船、落桅、河市或城外，可点「临水近看」观察水纹。</p>
-<p style="margin-top:12px">也可以在原卷对照中选一景，点「从此处步行」。点「人物漫游」或按 G，选择青衣剑客、小青或小白，按 C 可在原地切换。点路面前往，也可用方向键或 W A S D 行走，按住 Shift 快跑，按 E 挥手。手机可拖动左下角摇杆，推到底快跑。拖动场景转向，点下方六景切换落脚点，按 Esc 或 G 退出行走。</p>
+<p style="margin-top:12px">点「操控小青」或按 G 进入行走。点路面、拖动摇杆或用方向键和 W A S D 移动，按住 Shift 或把摇杆推到底快跑。按 C 去街市找姐姐小白，点她或按 E 打招呼。按 J 挥斩、K 旋剑、L 格挡，靠近时小白会与你对练。手机上可直接轻触动作按钮。</p>
+<p style="margin-top:12px">点月亮或按 N 切换昼夜。拖动转向，缩放近看人物。按 Esc 或 G 退出行走。原卷对照中的「从此处步行」也可带小青入画。</p>
 <dl><dt>旋转</dt><dd>拖动鼠标或单指滑动</dd><dt>缩放</dt><dd>滚动滚轮或双指开合</dd><dt>平移</dt><dd>右键拖动或双指滑动</dd><dt>近看</dt><dd>双击地面或水面</dd><dt>沿卷移动</dt><dd>方向键或 W A S D</dd><dt>回到本景</dt><dd>按 R 或点击右侧定位图标</dd></dl>
 <small>参考北宋张择端《清明上河图》卷（故宫博物院藏）。建筑纵深、人物位置与色彩经过艺术化处理。原卷图像来自维基共享资源。</small>
 </article></dialog>
 <dialog id="save"><article class="pane">
 <div><h2>下载作品</h2><button class="close"></button></div>
+<!-- TWIN_START -->
+<a id="duelWatch" class="viewLink" href="watch.html#blades" style="color:#215653"><div><strong>观看《汴月双锋》</strong><small>姐妹练剑，日落汴河，月上虹桥</small></div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></a>
+<a id="duelFile" download="汴月双锋.mp4" href="TwinBlades.mp4"><div><strong>下载《汴月双锋》</strong><small>MP4 · 80 MB，36 秒，含原创配乐</small></div></a>
+<!-- TWIN_END -->
 <!-- SHORT_START -->
-<a id="watchFile" href="watch.html" style="color:#8d3921"><div><strong>观看《归汴》</strong><small>36 秒三维短片，含配乐与中文字幕</small></div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></a>
-<a id="shortFile" download="归汴.mp4" href="Guibian.mp4"><div><strong>下载《归汴》</strong><small>MP4 · 80 MB，1920 × 816，24 帧每秒</small></div></a>
-<a id="sourceFile" href="https://github.com/Asnow365/qingming-scroll-3d/archive/refs/heads/main.zip" download="归汴-完整工程.zip"><div><strong>完整工程</strong><small>ZIP · 含源码、模型、影片、原声及图集</small></div></a>
+<a id="watchFile" class="viewLink" href="watch.html#guibian" style="color:#8d3921"><div><strong>观看《归汴》</strong><small>一封家书，姐妹重逢</small></div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></a>
+<a id="shortFile" download="归汴.mp4" href="Guibian.mp4"><div><strong>下载《归汴》</strong><small>MP4 · 87 MB，36 秒，含配乐与中文字幕</small></div></a>
 <!-- SHORT_END -->
-<a id="castFile" href="figures.html#face" style="color:#23534a"><div><strong>汴京人物</strong><small>近看青衣剑客、小青、小白和七位汴京人物</small></div><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-<a id="reelFile" download="青衣剑客.mp4" href="Swordswoman.mp4"><div><strong>青衣剑客 · 角色短片</strong><small>MP4 · 8 MB，12 秒环绕展示</small></div></a>
+<a id="castFile" class="viewLink" href="figures.html#qing" style="color:#23534a"><div><strong>人物图鉴</strong><small>近看小青、小白的造型与动作</small></div><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a id="playerFile" href="Xiaoqing.glb" download="小青.glb"><div><strong>妹妹 · 小青</strong><small>GLB · 8 MB，含骨骼、贴图与剑招</small></div></a>
+<a id="sisterFile" href="Xiaobai.glb" download="小白.glb"><div><strong>姐姐 · 小白</strong><small>GLB · 8 MB，含骨骼、贴图与剑招</small></div></a>
+<a id="sourceFile" href="https://github.com/Asnow365/qingming-scroll-3d/archive/refs/heads/main.zip" download="归汴-完整工程.zip"><div><strong>完整工程</strong><small>ZIP · 含源码、模型、影片、原声及图集</small></div></a>
 <a id="htmlFile" download="清明上河图-三维游览.html"><div><strong>离线游览版</strong><small>HTML · 含动态水面，用支持 WebGL 2 的浏览器打开</small></div></a>
 <a id="blendFile" href="Qingming.blend" download="清明上河图-汴京.blend"><div><strong>Blender 场景工程</strong><small>BLEND · 30 MB，可分件编辑，第 1681 帧起游览 191 秒</small></div></a>
 <a id="modelFile" href="Qingming-Whole.glb" download="清明上河图-汴京全景.glb"><div><strong>下载完整三维模型</strong><small>GLB · 75 MB，单一网格，内嵌水面贴图</small></div></a>
-<a id="playerFile" href="Traveller.glb" download="青衣剑客.glb"><div><strong>青衣剑客</strong><small>GLB · 31 MB，行走、快跑、挥手与呼吸动作</small></div></a>
 <a id="printFile" download="清明上河图-三维长卷-32K.jpg" href="Qingming-32K.jpg"><div><strong>超清三维长卷</strong><small>JPG · 70 MB，32000 × 6784 像素</small></div></a>
 <a id="photosFile" download="清明上河图-二十景.zip" href="Qingming-4K.zip"><div><strong>汴京二十景</strong><small>ZIP · 60 MB，20 张 4K 渲染图，3840 × 2160 像素</small></div></a>
 <a id="scrollFile" download="清明上河图-全景.jpg"><div><strong>全景长图</strong><small>JPG · 8000 × 1696 像素</small></div></a>
@@ -333,6 +452,8 @@ dd{margin:0;color:#6c563e}dt{font-weight:bold}
 <div id="painting"><div id="strip"><div id="sourceArt"><img id="scrollImage" alt="北宋张择端清明上河图全卷" draggable="false" src="data:image/jpeg;base64,ORIGINALDATA"><span id="paperMark" hidden></span></div><nav id="pins" aria-label="原卷二十景"></nav></div></div>
 <footer><span class="note">横拖原卷，点选画下的地名查看对照。</span><button id="visit">前往此景　→</button></footer>
 </article></dialog>
+<script type="application/octet-stream" id="XiaoqingData">XiaoqingDATA</script>
+<script type="application/octet-stream" id="XiaobaiData">XiaobaiDATA</script>
 <script>APPDATA</script>
 <!-- LICENSES -->
 </body>

@@ -17,10 +17,10 @@ ROOT = WORK.parent
 OUT = SCENE / "Guibian.zip"
 LIMIT = 100 * 1024**2
 
-MEDIA = "index.html Guibian.mp4 Swordswoman.mp4 Qingming.glb Qingming-Whole.glb Qingming.blend Qingming-32K.jpg Qingming-4K.zip".split()
+MEDIA = "index.html TwinBlades.mp4 TwinBlades.jpg TwinBlades.glb TwinBlades-City.glb Guibian.mp4 Swordswoman.mp4 Qingming.glb Qingming-Whole.glb Qingming.blend Qingming-32K.jpg Qingming-4K.zip".split()
 INPUTS = "package.json package-lock.json chars.py brush.ttf head.ttf OFL.txt qing.jpg small.jpg".split()
 SCENE_FILES = """
-    app.js frame.html build.py watch.html film.woff hero.jpg poster.jpg actor.js Traveller.glb cast.js ensemble.js Figures.glb portrait-details.js cast-poster.py cast.jpg qa/player.mjs portraits.js portraits.py portraits.html figures.html
+    app.js frame.html build.py watch.html film.woff hero.jpg poster.jpg actor.js Traveller.glb cast.js ensemble.js Figures.glb portrait-details.js cast-poster.py cast.jpg qa/duet.mjs qa/master.py qa/player.mjs portraits.js portraits.py portraits.html figures.html
     v1/model.js assemble.py renderer.py engine.js model.js render.js chars.json t.js oars.json
     controls.js traveller.js xia-head.js legend.js legend-poster.py Xiaobai.glb Xiaoqing.glb QingBai.jpg QingBai-full.jpg hero-poster.py reel.js walkground.js bake-paths.js walkmap.json
     file.js exporter.js whole.py river_surface.py qa/check_whole.py blendscene.py check-native.py tourpath.cjs tourrig.py oarwater.py
@@ -62,6 +62,8 @@ def sources() -> dict[str, Path | bytes]:
     files.update(SCENE / name for name in MEDIA + SCENE_FILES)
     files.update((SCENE / "parts").glob("*.js"))
     files.add(SCENE / "parts/water.glsl")
+    files.update(src for src in (SCENE/"sisters").iterdir()
+                 if src.is_file() and src.suffix in {".py",".cpp",".js",".sh",".wav",".md"})
     for row in json.loads((SCENE / "details.json").read_text()):
         part = row["id"]
         for prefix in ("", "render-"):
@@ -120,7 +122,7 @@ def inspect(entries: dict[str, Path | bytes], dry: bool) -> None:
         with ZipFile(SCENE / "Qingming-4K.zip") as album:
             if len([n for n in album.namelist() if n.lower().endswith(".jpg")]) != 20:
                 raise SystemExit("Expected 20 album plates")
-        for name in ("Guibian.mp4", "Swordswoman.mp4"):
+        for name in ("TwinBlades.mp4", "Guibian.mp4", "Swordswoman.mp4"):
             with (SCENE / name).open("rb") as film:
                 if film.read(8)[4:] != b"ftyp":
                     raise SystemExit(f"Invalid MP4 header for {name}")

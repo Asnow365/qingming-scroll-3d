@@ -1,5 +1,6 @@
 import fieldViews from './details.json'
-import {controls} from './controls.js'
+import {controls,reunion} from './controls.js'
+import {modelBytes} from './sisters/game.js'
 import {studio} from './render.js'
 import {serialize} from './exporter.js'
 const $=id=>document.getElementById(id),el=$('scene'),tau=2*Math.PI
@@ -92,34 +93,39 @@ function playUI(){
 }
 function stop(){resume=null;tour=null;tween=null;playUI();$('tip').style.opacity=0}
 const walker=controls(()=>{locked=true;requestDraw()},tell)
-const roles=['walk','walk-qing','walk-bai'],roleNames=['青衣剑客','小青','小白']
-let role=0,walkHome=null,walkArea=2,viewOrigin=null
+const walks=['walk','walk-qing','walk-bai','reunion','moon']
+let night=false,walkHome=null,walkArea=2,viewOrigin=null
 function replaceAnchor(key){
  if(location.hash===(key?'#'+key:''))return
  try{history.replaceState(null,'',key?'#'+key:location.pathname+location.search)}catch{}
 }
 function rememberWalk(){
  const place=walkHome?'/'+walkHome.id:walkArea===2?'':'/'+(walkArea+1)
- replaceAnchor(roles[role]+place)
+ replaceAnchor(night?'moon'+place:walkHome===reunion?'reunion':'walk-qing'+place)
 }
 function atView(row){
  const pos=tween?.goal||now
  const near=c=>c&&Math.abs(c[0]-pos[0])<.07&&Math.abs(c[2]-pos[2])<.07
  return row&&!mapMode&&(near(row.camera)||near(row.waterCamera)||near(row.waterPortrait))
 }
-function setRole(i,update=true){
- role=i
- $all('#roles button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
- $('castFile').href='figures.html#'+['face','qing','bai'][i]
- if(update&&walker.active){
-  rememberWalk()
-  tell(roleNames[i]+[' · 仗剑归乡',' · 翠袖行剑',' · 持伞踏春'][i])
- }
+const moveButtons=$all('#roles button[data-key]')
+for(const b of moveButtons)b.onclick=()=>walker.key(b.dataset.key,true)
+$('reunion').onclick=()=>walkHome===reunion?startWalk(2):startWalk(5,reunion)
+function dayNight(value,changeView=true){
+ if(!st||night===value)return
+ night=value;st.setNight(night)
+ document.body.classList.toggle('night',night)
+ const b=$('night')
+ b.title=b.ariaLabel=night?'切换到白昼 · N':'切换到月夜 · N'
+ b.setAttribute('aria-pressed',String(night))
+ if(changeView&&walker.active){walker.moon(night);rememberWalk()}
  locked=true;requestDraw()
 }
-$all('#roles button').forEach((b,i)=>b.onclick=()=>setRole(i))
+$('night').onclick=()=>dayNight(!night)
 function walkUI(){
- const on=walker.active,name=on?'退出行走':'人物漫游'
+ const on=walker.active,name=on?'退出行走':'操控小青'
+ $('reunion').querySelector('span').textContent=walkHome===reunion?'回虹桥':'找姐姐'
+ $('reunion').title=walkHome===reunion?'返回虹桥 · C':'去街市找小白 · C'
  document.body.classList.toggle('walking',on)
  const b=$('walk')
  b.title=b.ariaLabel=b.querySelector('span').textContent=name
@@ -129,16 +135,16 @@ function walkUI(){
 function startWalk(i=cur,origin=null){
  stop();setMap(false)
  active(i);walkArea=i;walkHome=origin;viewOrigin=null
- walker.enter(i,origin?.walk);now=walker.focus();walkUI()
+ walker.enter(i,origin?.walk);if(night)walker.moon(true);now=walker.focus();walkUI()
  rememberWalk()
  const touch=matchMedia('(pointer:coarse)').matches||innerWidth<680
- const hint=origin?(origin.title+'　·　'+(touch?'摇杆行走，拖动转向':'W A S D 行走　·　C 换人　·　R 复位')):
-  (touch?'左侧摇杆行走，拖动画面转向':'W A S D 行走　·　Shift 快跑　·　点击路面前往　·　E 挥手')
+ const hint=origin===reunion?(touch?'轻触小白回礼，或与她一起练剑':'按 E 回礼　·　J K L 与小白对练'):
+  (origin?origin.title+'　·　':'')+(touch?'左侧摇杆控制小青，拖动转向':'W A S D 控制小青　·　Shift 快跑　·　点击路面前往')
  tell(hint)
 }
 function stopWalk(){
  if(!walker.active)return
- if(roles.includes(location.hash.slice(1).split('/')[0]))replaceAnchor(walkHome?.id||'')
+ if(walks.includes(location.hash.slice(1).split('/')[0]))replaceAnchor(walkHome&&walkHome!==reunion?walkHome.id:'city')
  walkHome=null
  walker.leave();st.player(null);walkUI()
  clearTimeout(timer);$('notice').style.opacity=0
@@ -270,7 +276,11 @@ function frame(time){
  let motion=Boolean(tween||tour&&!slow||time<until||onFoot)
  let update=traveling||motion||!clean||locked||!stamp||dt>(slow?690:41)
  if(update){
-  if(walking&&(motion||locked||!clean))st.player({...walker.pose(time),role},walker.goal)
+  if(walking){
+   const pose=walker.pose()
+   st.player(pose,walker.goal)
+   for(const b of moveButtons)b.toggleAttribute('data-acting',b.dataset.move===pose.move?.name)
+  }
   resize(motion);st.draw(now,time*.001,mapMode?atlasWidth:0);stamp=time;clean=!motion;locked=false
   el.style.opacity=1
  }
@@ -366,10 +376,11 @@ addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey)return
  let k=e.key.toLowerCase(),m={arrowup:[0,63],arrowdown:[0,-63],arrowleft:[65,0],arrowright:[-65,0],w:[0,63],s:[0,-63],a:[65,0],d:[-65,0]}
  if(k==='g'&&!e.repeat){$('walk').click();return}
+ if(k==='n'&&!e.repeat){$('night').click();return}
  if(walker.active){
-  if(k==='c'&&!e.repeat){setRole((role+1)%3);return}
+  if(k==='c'&&!e.repeat){$('reunion').click();return}
   if(k==='escape'){stopWalk();return}
-  if(walker.key(k,true)){e.preventDefault();return}
+  if(walker.key(k,true,e.repeat)){e.preventDefault();return}
  }
  if(m[k]){stop();pan(...m[k]);edited();e.preventDefault()}
  if(k==='m'||(k==='escape'&&mapMode))setMap(!mapMode)
@@ -491,7 +502,7 @@ function compareAt(i,row){
  select(i,row)
 }
 $('overview').onclick=()=>{
- const nearStart=walker.active&&walkHome&&Math.hypot(now[0]-walkHome.walk[0],now[2]-walkHome.walk[1])<8
+ const nearStart=walker.active&&walkHome&&walkHome!==reunion&&Math.hypot(now[0]-walkHome.walk[0],now[2]-walkHome.walk[1])<8
  const row=nearStart?walkHome:fieldViews.find(q=>q.section===cur&&atView(q))
  compareAt(row?.section??cur,row||null)
 }
@@ -526,14 +537,20 @@ function save(blob,name){
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),45000)
 }
-for(let a of $all('#save a:not(#watchFile):not(#castFile),#capture'))a.insertAdjacentHTML('beforeend',$('get').querySelector('svg').outerHTML)
+for(let a of $all('#save a:not(.viewLink),#capture'))a.insertAdjacentHTML('beforeend',$('get').querySelector('svg').outerHTML)
 $('scrollFile').href=$('models').querySelector('img').src
 $('htmlFile').href=location.href.split('#')[0]
 $('mini').querySelector('img').src=$('scrollFile').href
-if(location.protocol==='file:'||location.protocol==='blob:')for(let k of ['printFile','blendFile','photosFile','filmFile','shortFile','sourceFile','watchFile','playerFile','castFile'])$(k)?.remove()
+if(location.protocol==='file:'||location.protocol==='blob:')for(let k of ['printFile','blendFile','photosFile','filmFile','shortFile','sourceFile','watchFile','castFile','duelWatch','duelFile','cinema'])$(k)?.remove()
 // The served viewer downloads the finished mesh. A standalone offline
 // HTML can still export its source geometry without a neighbouring GLB.
 if(location.protocol==='file:'||location.protocol==='blob:'){
+ for(const [id,name] of [['playerFile','Xiaoqing'],['sisterFile','Xiaobai']]){
+  $(id).onclick=e=>{
+   e.preventDefault()
+   save(new Blob([modelBytes(name)],{type:'model/gltf-binary'}),$(id).download)
+  }
+ }
  const link=$('modelFile')
  link.querySelector('strong').textContent='本地导出场景'
  link.querySelector('small').textContent='GLB · 分件模型，保留原始顶点色'
@@ -547,16 +564,20 @@ function init(){
  if(!context)throw Error('WebGL 2')
  let info=context.getExtension('WEBGL_debug_renderer_info')
  slow=info&&/swiftshader|llvmpipe|software|lavapipe/i.test(context.getParameter(info.UNMASKED_RENDERER_WEBGL))
- st=studio(el)
+ st=studio(el,message=>{
+  if(message)tell(message)
+  locked=true;requestDraw()
+ })
  $('trip').max=duration
  function openDetail(){
   if($('compare').open&&!location.hash.startsWith('#compare-'))$('compare').close()
   const [roleKey,site]=location.hash.slice(1).split('/')
-  const costume=roles.indexOf(roleKey)
-  if(costume>=0){
-   const origin=fieldViews.find(v=>v.id===site)
+  if(!roleKey||walks.includes(roleKey)){
+   dayNight(roleKey==='moon',false)
+   const meet=roleKey==='reunion'||roleKey==='walk-bai'||site==='reunion'
+   const origin=meet?reunion:fieldViews.find(v=>v.id===site)
    const area=origin?.section??(/^[1-6]$/.test(site)?Number(site)-1:2)
-   setRole(costume,false);startWalk(area,origin);return
+   startWalk(area,origin);return
   }
   stopWalk()
   if(location.hash==='#all'){if(mapMode)mapReset();else setMap(true);locked=true;requestDraw();return}
@@ -574,14 +595,14 @@ function init(){
   const key={'#rescue':79,'#alley':157,'#incense':164,'#wells':177}[location.hash]
   if(key!=null){
    stop();setMap(false);now=riverCam(key);dragTarget();locked=true;requestDraw()
-  }else if(location.hash===''){stop();setMap(false);now=view(2);active(2);locked=true;requestDraw()}
+  }else if(location.hash==='#city'){stop();setMap(false);now=view(2);active(2);locked=true;requestDraw()}
  }
  openDetail();addEventListener('hashchange',openDetail);requestDraw()
  setTimeout(()=>{if(!tour&&!tween&&!mapMode&&!walker.active&&!paused)$('tip').style.opacity=1},900)
  setTimeout(()=>$('tip').style.opacity=0,6500)
  }catch(e){
  console.error(e);$('tip').textContent='请开启 WebGL 2 体验三维游览';$('tip').style.opacity=1
- $('walk').style.display=$('atlas').style.display=$('dock').style.display=$('tools').style.display=$('capture').style.display='none'
+ $('night').style.display=$('walk').style.display=$('atlas').style.display=$('dock').style.display=$('tools').style.display=$('capture').style.display='none'
  $('visit').textContent='返回';$('visit').onclick=()=>$('compare').close()
  $('enterDetail').ariaLabel='关闭对照';$('enterCaption').textContent='关闭对照'
  function staticDetail(){

@@ -1,74 +1,57 @@
-# 归汴 · 清明上河图三维长卷
+# 汴月双锋 · 清明上河图三维长卷
 
-**[下载完整单体模型 Qingming-Whole.glb](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb)**（75 MB）。从郊外到城内，所有景物合在一个静态网格中。在 Blender 里导入 glTF 2.0 文件，选中「清明上河图 · 汴京全景」即可一起移动、缩放或旋转。材质预览下可看顶点色。
+[**下载《汴月双锋》MP4**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades.mp4)　·　[**下载全城与双人对练 GLB**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades-City.glb)　·　[仅下载双人动作 GLB](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades.glb)　·　[完整工程 ZIP](https://github.com/Asnow365/qingming-scroll-3d/archive/refs/heads/main.zip)
 
-[观看或下载《归汴》](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Guibian.mp4)　·　[下载完整工程](https://github.com/Asnow365/qingming-scroll-3d/archive/refs/heads/main.zip)　·　[查看全卷](work/next/full.jpg)　·　[下载 GLB](work/next/Qingming.glb)　·　[打开 Blender 工程](work/next/Qingming.blend)
+[![虹桥上空，姐妹双剑相接](work/next/TwinBlades.jpg)](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades.mp4)
 
-[![《归汴》青衣剑客剧照](work/next/poster.jpg)](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Guibian.mp4)
+妹妹小青在虹桥拔剑，姐姐小白从城楼跃下。入夜，一剑落空，白衣反手一托，青衣借势腾空。二人回望，才一同转向汴河。
 
-> “儿，清明将至。回家吃碗面吧。”
+这部 36 秒无对白短片在连续的三维汴京里取景。画幅 1920 × 816，24 帧每秒，共 864 帧。H.264 视频，48 kHz AAC 立体声。配乐、瓦面轻响、破风声和江上水声均由程序合成。
 
-一封家书，让女扮男装的青衣少女踏上归途。她走到虹桥，一艘来不及落桅的船正向桥洞漂去。
+### 从试剑到合剑
 
-《归汴》从张择端《清明上河图》中取景，使用这个工程的三维场景和人物逐帧渲染。36 秒内，镜头从春郊小桥切到汴河，穿过桥上人群，又从桥洞中迎向船头。片中有原创笛筝配乐、水声、脚步、拉索和马铃。家书与对白用字幕呈现。
+| 时间 | 动作和机位 |
+| --- | --- |
+| 5.6 秒 | 小青跨步下压，桥面横移镜头保留双脚与剑锋 |
+| 9.5 秒 | 小白先沉后挑，蹬离城楼。镜头跟过屋檐，拉开见汴河 |
+| 14.65 秒与 18.75 秒 | 夕照下交剑，月色下踏瓦借力，脚下先收再放 |
+| 21.32 秒 | 硬接近景，小青屈膝，小白俯冲 |
+| 22.62 秒 | 小青仰身避刺，叶片分开。只留破风声，不加撞击音 |
+| 24.8 秒 | 小白低位托剑，小青借势收腿腾翻，两人同向 |
+| 28.2 秒 | 双剑合势，镜头追随剑气切进汴河的月影 |
 
-| 成片 | 图像 | 声音 |
-| --- | --- | --- |
-| [Guibian.mp4](work/next/Guibian.mp4) · 36 秒 | H.264 · 1920 × 816 · 24 帧每秒 · 864 帧 | 双声道 AAC · 48 kHz |
+## 影片和模型
 
-## 青白 · 传说人物
+| 文件 | 适用场景 |
+| --- | --- |
+| [全城与对练](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades-City.glb) | 一个 GLB，含汴京全卷、两位持剑角色和跟拍相机。导入后切到相机视角即可定位角色 |
+| [双人动作](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades.glb) | 只保留姐妹、双剑和相机，方便改动作、检查握剑或重新配光 |
+| [小青](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Xiaoqing.glb) 和 [小白](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Xiaobai.glb) | 两个独立角色文件，每人有八套循环或单次动作 |
+| [单网格汴京](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb) | 整座静态城池可作为一个对象移动，水面贴图内嵌 |
+| [《归汴》](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Guibian.mp4) | 早期剧情短片。小青收到姐姐小白的家书，循着汴河回到城中，片长 36 秒，含中文字幕 |
 
-[![青白 · 小青与小白](work/next/QingBai.jpg)](work/next/QingBai-full.jpg)
+两份对练模型共用电影第 20.50 至 28.33 秒的动作，合为一条连续的双人动画。用 Blender 导入 glTF 2.0，把帧率设成 24，设置画幅为 1920 × 816，播放第 0 至 188 帧。两套骨架分别名为 Xiaoqing 与 Xiaobai。相机保留运动轨迹，采用固定焦距和距离补偿。电影的变焦、景深、夜灯、剑气、破水和音乐由离线渲染器完成。GLB 可直接编辑人物、剑和相机。
 
-[小青动画模型](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Xiaoqing.glb)　·　[小白动画模型](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Xiaobai.glb)　·　[查看全身造型](work/next/QingBai-full.jpg)
+小青和小白以委托方提供的两份 Tripo T 姿模型为基础。重新制作了手掌、手指、指甲、腕口与双剑，手腕旋转由前臂和腕部共同承担。每人 106 个关节，含 30 个指关节和 9 个面部关节。双腿通过双骨骼反向运动学求解。程序以髋和脚踝的位置计算屈膝方向，再用膝盖与脚踝带动分片裙摆。出剑时压低重心，胸腰随肩转动。衣袖、下摆与系带随骨骼摆动。急转时仍可能看到局部布料穿插，表情受原有贴图和网格限制。原始高模没有放进仓库。小青有 119,055 个三角面，小白有 119,790 个三角面。
 
-小青和小白是取材于民间故事《白蛇传》的原创造型，为长卷漫游增添了一段想象中的相遇。小青梳双环髻，翠色窄袖，手持入鞘的剑。小白簪栀子花，披水色长绸，握着收起的纸伞。两位传说人物仅在图鉴和可玩漫游中登场。《归汴》、角色短片和原有八人合模仍保留青衣剑客。
+《归汴》沿用较早的角色变形方案。《汴月双锋》和可操作场景使用新版骨架。旧版独立试片、人物照与 Traveller 模型仅供历史对照。
 
-| 角色 | 顶点 | 三角面 | 动画 |
-| --- | ---: | ---: | --- |
-| [小青](work/next/Xiaoqing.glb) | 42,959 | 71,336 | 行走、快跑、挥手、呼吸 |
-| [小白](work/next/Xiaobai.glb) | 47,076 | 78,509 | 行走、快跑、挥手、呼吸 |
+## 离线使用
 
-进入[人物图鉴](work/next/figures.html)后，点下方姓名即可在三位可控角色之间对比同一视角和动作。点「入画行走」带当前角色到虹桥。行走中点画面上方的「剑客」「小青」「小白」或按 C 键，可原地换人。立体脸型、发髻、衣饰及道具均由工程生成，详见 [legend.js](work/next/legend.js)。
-
-## 青衣剑客与汴京人物
-
-[![青衣剑客 · 近景与全身](work/next/hero.jpg)](work/next/Traveller.glb)
-
-青衣剑客是为这个故事设计的原创人物。她换上男装，戴一顶青玉小冠，把家书收进腰间的皮囊。右手握着入鞘长剑，左手留着向阿娘挥手。交领窄袖沿用宋人装束的线条，羽纹披肩、金饰和高马尾则取意于仙侠故事。
-
-解压后打开[汴京人物](work/next/figures.html)。点放大镜看眉眼，拖动可转到侧面，滚轮、双指缩放或加减键能调节远近。切换到行走或快跑，能看到发带、衣摆和剑穗随步幅摆动。右侧的下载按钮可保存当前姿态的独立 GLB。
-
-[12 秒角色短片](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Swordswoman.mp4)　·　[下载青衣剑客动画模型](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Traveller.glb)　·　[查看上一版人物与短片](https://github.com/Asnow365/qingming-scroll-3d/tree/8bdc1ea966cceee3d3e506d2c09d2f61412a41e1)
-
-[Traveller.glb](work/next/Traveller.glb) 包含 60,905 个三角面、38,192 个顶点及 68 个形变目标。行走、快跑、挥手和呼吸均为原地动画，移动路线由场景程序控制。在 Blender 中导入时请保留形态键和顶点色。图鉴另有为皮肤、发丝、衣料和金属编写的光照效果，各软件里看到的光泽会有差异。
-
-[![汴京人物 · 八人群像](work/next/cast.jpg)](work/next/Figures.glb)
-
-[Figures.glb](work/next/Figures.glb) 收录八位人物的静态造型。每人脚下有独立原点，可在 Blender 中逐一移动、转向。配角沿用城中人物的造型代码，服色与姿势为图鉴单独选配。
-
-青衣剑客版重拍了影片中与主角相关的 522 帧，沿用原有配乐和剪辑节奏。长卷漫游、人物图鉴与电影共用[头部造型](work/next/xia-head.js)及[服饰与动作](work/next/traveller.js)代码。市井人物的衣帽和姿态定义在 [parts/people.js](work/next/parts/people.js)。
-
-## 看电影，或自己走一遍
-
-完整下载并解压工程后，可以直接播放 `work/next/Guibian.mp4`，也可用 [放映页](work/next/watch.html) 按六个段落跳转。用支持 WebGL 2 的浏览器打开 `work/next/index.html` 即可离线游览。GitHub 文件页只展示 HTML 源码。若浏览器限制本地文件，或想从游览页下载独立模型和图集，在项目根目录启动本地服务。
+解压后，双击 `work/next/TwinBlades.mp4` 即可看电影。游览版为 `work/next/index.html`，需要 WebGL 2。若要加载人物图鉴中的独立模型，在项目根目录运行以下命令。
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory work/next
 ```
 
-[近看小青](http://127.0.0.1:8000/figures.html#qing)　·　[近看小白](http://127.0.0.1:8000/figures.html#bai)　·　[小青登桥](http://127.0.0.1:8000/#walk-qing)　·　[小白登桥](http://127.0.0.1:8000/#walk-bai)
+[小青登桥](http://127.0.0.1:8000/#walk-qing)　·　[月下重逢](http://127.0.0.1:8000/#moon/reunion)　·　[图鉴中的小青](http://127.0.0.1:8000/figures.html#qing)　·　[图鉴中的小白](http://127.0.0.1:8000/figures.html#bai)　·　[全城](http://127.0.0.1:8000/#city)
 
-[近看青衣剑客](http://127.0.0.1:8000/figures.html#face)　·　[从虹桥开始步行](http://127.0.0.1:8000/#walk)　·　[俯瞰全城](http://127.0.0.1:8000/#all)　·　[看桥下的船](http://127.0.0.1:8000/#underarch)
-
-| 想做什么 | 操作 |
+| 操作 | 用法 |
 | --- | --- |
-| 进入人物漫游 | 点「人物漫游」或按 G。再按 G 或 Esc 退出 |
-| 走路与快跑 | 使用 W、A、S、D 或方向键，按住 Shift 快跑，按 E 挥手。手机用左侧摇杆 |
-| 到附近某处 | 点按路面或桥面，角色沿可通行区域寻路。下方六景可切换出发地点 |
-| 环顾与拉近 | 拖动旋转，滚轮或双指开合缩放，按 R 回到本次出发位置 |
-| 看完整条游览路线 | 点「自动游览」，拖动进度条选段。按 M 查看全城鸟瞰 |
-| 与原画比对 | 点「原卷对照」，从六个地段中选一处分景，点原画看它在卷中的位置，点三维图进入对应机位 |
+| 移动与运镜 | WASD 或方向键行走，Shift 快跑，点地寻路。拖动环顾，滚轮缩放 |
+| 相会与切磋 | C 到小白身边，E 挥手，J 斩击，K 回旋，L 格挡。小白在近处会回礼或接招 |
+| 光照与视角 | N 切换昼夜，G 进出漫游，R 回到出发点，M 鸟瞰 |
+| 人物图鉴 | 切换八种动作，暂停、慢放、逐帧看动作。切到脸部可眨眼和微笑，切到手部可调手指开合 |
 
 溪桥两侧的芦草已移到桥板外，网页、GLB 和 Blender 工程同步更新。长卷静帧、图集及影片保留此前的取景，近看桥面草叶会有细微差异。
 
@@ -76,11 +59,11 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory work/next
 
 ## 从原画中的二十处景物出发
 
-打开「原卷对照」，选一个分景，点「从此处步行」。如果先点三维图进入观景机位，也可按 G 从附近起步。漕船和拱下等水面镜头的起点设在岸边。进入后用 C 换人，按 R 回到出发点。下方六个地段仍可直接切换。
+打开「原卷对照」，选一个分景，点「从此处步行」。如果先点三维图进入观景机位，也可按 G 从附近起步。漕船和拱下等水面镜头的起点设在岸边。按 R 回到出发点，按 C 到城里与姐姐相会。
 
-[小青望落桅](http://127.0.0.1:8000/#walk-qing/mast)　·　[小白过溪桥](http://127.0.0.1:8000/#walk-bai/ford)　·　[剑客游正店](http://127.0.0.1:8000/#walk/tavern)
+[望落桅](http://127.0.0.1:8000/#walk-qing/mast)　·　[过溪桥](http://127.0.0.1:8000/#walk-qing/ford)　·　[游正店](http://127.0.0.1:8000/#walk-qing/tavern)
 
-分景步行链接由人物和地点组成，例如 `#walk-bai/ford`。人物可用 `walk`、`walk-qing` 或 `walk-bai`，地点取 [分景表](work/next/details.json) 中的 `id`。表中 `walk` 依次记录水平坐标 x、z、相机方位角、俯角和跟随距离。角度单位为弧度，落脚高度按地面或桥面计算。
+分景步行链接为 `#walk-qing/地点`，地点取 [分景表](work/next/details.json) 的 `id`。表中 `walk` 依次记录水平坐标 x、z、相机方位角、俯角和跟随距离。角度单位为弧度，落脚高度按地面或桥面计算。
 
 ## 原卷与三维分景
 
@@ -133,7 +116,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory work/next
 
 在 Blender 中打开时间轴，跳到第 **1681 帧**，按空格沿卷游览。到第 6264 帧为止共 191 秒，每秒 24 帧。编辑「08 · 全卷游览」可修改相机轨迹，移动「游览 · 取景中心」可改变镜头朝向。渲染模式能看到水面波纹。前七个机位从第 1 帧起每隔 240 帧切换一次。
 
-本版 GLB 含 799 位人物、126 座建筑、24 艘船、366 棵树和 41 头牲畜，约 232 万个三角面。可控少女、影片中的表演和剪辑由代码生成，静态 GLB 和 Blender 场景中的人群保留原姿态。影片、网页与 Blender 各自使用独立的灯光和材质实现，画面会有差异。
+本版 GLB 含 799 位人物、126 座建筑、24 艘船、366 棵树和 41 头牲畜，约 232 万个三角面。角色动作和影片剪辑由程序驱动，静态 GLB 和 Blender 场景中的人群保留原姿态。影片、网页与 Blender 各自使用独立的灯光和材质实现，画面会有差异。
 
 ## 从源码制作
 
@@ -147,50 +130,43 @@ mkdir -p tests/walk
 python3 build.py
 ```
 
-### 人物与动作
+### 人物、武打和镜头
 
-在 `work/next` 中执行下列命令，重建十人图鉴、原八人合模和三个独立动画文件，检查 12 条动画及 3 座桥的行走路径。图鉴页面的字形从附带的字体中提取。
-
-```sh
-python3 -m pip install fonttools
-python3 portraits.py
-../node_modules/.bin/esbuild actor.js --platform=node --bundle --outfile=tests/walk/actor.cjs
-for role in traveller qing bai
-do
-  node tests/walk/actor.cjs "$role"
-  node qa/player.mjs "$role"
-done
-bash qa/walk.sh
-python3 build.py
-```
-
-[红梅团扇和书册](work/next/portrait-details.js) 是图鉴与八人合模中的近景道具。在装有 Chromium 的 Linux 环境中，可用图鉴的灯光和字体重绘人物海报和青白双人像。主角图直接渲染动画网格，八人合照读取 `Figures.glb`。
+安装 g++、FFmpeg 和 ffprobe。FFmpeg 需包含 libx264、AAC 和 drawtext。下面的命令使用仓库内的 GLB 和贴图。打包的小青、小白各带 2048 像素的基础色贴图。首发影片从原始模型读取 4096 像素贴图，复算时发丝和衣纹精度会有差异。
 
 ```sh
-python3 -m pip install playwright
-python3 hero-poster.py
-python3 cast-poster.py
-python3 legend-poster.py
+python3 -m pip install numpy scipy Pillow fonttools
+bash sisters/compile.sh skin city aura cluster
+python3 sisters/unpack.py
+python3 sisters/duet.py
+python3 sisters/duet.py --city
+node qa/duet.mjs
+node qa/duet.mjs TwinBlades-City.glb
+node qa/player.mjs qing
+node qa/player.mjs bai
 ```
 
-安装 FFmpeg 后，执行 `python3 hero-poster.py --film` 可以重新渲染 [Swordswoman.mp4](work/next/Swordswoman.mp4)。[reel.js](work/next/reel.js) 用一段连续镜头展示侧脸、行走时的全身和最后的挥手。配乐节选自《归汴》。使用 `--proof` 可在 `tests/portraits` 查看九个关键画面。
+[骨骼与权重](work/next/sisters/rig.py) 和 [关节曲线](work/next/sisters/motion.py) 驱动角色。[双人调度](work/next/sisters/choreography.py) 记录落脚、视线、对剑、镜位和焦距。[动作导出](work/next/sisters/duet.py) 每秒取 48 组姿态，两个角色共用同一条时间轴。动作自检直接读取导出的 GLB，在第 512、543 和 595 电影帧检查交剑、空招和托剑。
 
-### 重剪影片
+若改了单人骨架或权重，先执行 `python3 sisters/export.py`，核对 `tests/rig/` 下的新模型，再将两个 GLB 移到 `work/next` 替换旧文件，重建双人动画。角色图鉴用 `python3 portraits.py` 构建，最后运行 `python3 build.py` 更新离线游览版。
 
-修改 [demo/shot.js](work/next/demo/shot.js) 的镜头时长、相机坐标和角色动作，用 [demo/score.py](work/next/demo/score.py) 调整乐器、环境声和混音。人物几何数据逐帧传给渲染器，完整重拍时无需保存所有帧的网格。
-
-准备支持 C++17 的 g++，以及带 `drawtext`、H.264 和 AAC 编码的 FFmpeg。建议在 Python 虚拟环境里安装依赖。
+### 渲染《汴月双锋》
 
 ```sh
-python3 -m pip install numpy scipy
-# 仅检查分镜时，可先运行 bash demo/check.sh。
-python3 qa/clearance.py
-bash demo/produce.sh
+mkdir -p demo/cache
+node demo/extract.cjs
+node demo/cache/shot.cjs set-only
+export OPENBLAS_NUM_THREADS=1
+WIDTH=960 python3 sisters/film.py test 14.65 18.75 21.32 22.62 24.8 29.375
+python3 sisters/keyart.py
+python3 -u sisters/render_movie.py
 ```
 
-[lantern.cpp](work/next/demo/lantern.cpp) 是为本片编写的 CPU 三角形光栅化渲染器，包含动态阴影、船体转向、落桅、倒影、波纹和景深。为保证主角近景清楚，镜头前方少量遮挡视线的群众演员在两处特写中暂时离开画面。剪辑字幕与最终编码由 [finish.py](work/next/demo/finish.py) 完成。
+试帧在 `tests/rig/rush/`。成片先在 2320 × 986 下渲染，再缩至 1920 × 816。城景和人物分层采样，剑光取自真实剑刃的运动轨迹。逐帧的灯光、水面与剑气分别见 [light.cpp](work/next/sisters/light.cpp)、[city.cpp](work/next/sisters/city.cpp)、[aura.cpp](work/next/sisters/aura.cpp)。
 
-中间文件写入 `demo/cache/`，成片为当前目录下的 `Guibian.mp4`。单独运行 `python3 demo/score.py` 可重新合成 `demo/score.wav`。修改配乐代码后先执行这一步，否则会沿用已有的音轨。
+每 72 帧验证并缓存一次。中断后同一命令可续算。修改镜头后可指定需要重拍的缓存起始帧，例如 `python3 sisters/render_movie.py 432 504`。若需整片重算，请先移走 `tests/rig/negative/`。默认使用仓库里的配乐。用 `python3 sisters/score.py` 可重新生成混音，再用 `python3 sisters/render_movie.py mux` 合成。完成时会核对总帧数并整片解码。
+
+此前的 `demo/produce.sh` 只重建旧版《归汴》样片，输出到 `demo/cache/`。它与当前发行的姐妹版剧情片有造型和字幕差异。
 
 ### 改动街巷和水面
 
@@ -258,6 +234,7 @@ python3 build.py
 
 ```sh
 python3 qa/verify.py --decode
+python3 qa/master.py
 python3 release/package.py --dry-run
 python3 release/package.py
 ```
@@ -267,4 +244,4 @@ python3 release/package.py
 - 参考北宋张择端《清明上河图》卷，故宫博物院藏。[原卷图像来自维基共享资源](https://commons.wikimedia.org/wiki/File:Alongtheriver_QingMing.jpg)，随附 [38,414 × 1,800 像素原图](work/qing.jpg) 及网页使用的缩略图、局部裁图。原画已进入公有领域，数字图像的来源和权利说明请查阅其文件页。
 - 主标题和招牌字形使用 [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng)，附原字体与网页子集。版权归 The Ma Shan Zheng Project Authors 所有，遵循 [SIL Open Font License 1.1](work/OFL.txt)。
 - 网页使用 [three.js](https://github.com/mrdoob/three.js)（MIT）和 [earcut](https://github.com/mapbox/earcut)（ISC）。授权文本随网页内嵌。工程用 [esbuild](https://github.com/evanw/esbuild)（MIT）打包，依赖版本见 [package-lock.json](work/package-lock.json)。
-- 短片配乐与环境音由程序合成。青衣少女的家书和重逢情节为创作。画卷采用散点透视，模型中的建筑纵深、背街、遮挡区域、颜色和人物位置经过推演，未作考古测绘认证。
+- 短片配乐与环境音由程序合成。姐妹重逢与武打情节均为虚构。画卷采用散点透视，模型中的建筑纵深、背街、遮挡区域、颜色和人物位置经过推演，未作考古测绘认证。

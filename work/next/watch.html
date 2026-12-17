@@ -1,105 +1,427 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#151914">
-<title>归汴 · 清明上河图三维短片</title>
+<meta name="theme-color" content="#091518">
+<meta name="description" content="清明上河图三维短片《汴月双锋》与《归汴》。看小青和小白在汴京相逢，月下比剑。">
+<title>汴月双锋 · 清明上河图</title>
 <link rel="icon" href="data:,">
 <style>
-@font-face{font-family:ma;src:url('film.woff') format('woff');font-display:swap}
-:root{--warm:#fff0cd;--faint:#cbbda1;--rule:#fff4d02e;--red:#ae422e;color-scheme:dark}
+@font-face{font-family:brush;src:url(data:font/woff;base64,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) format('woff');font-display:swap}
+:root{color-scheme:dark;--ink:#f8edda;--muted:#a4bbb9;--tea:#edce98;--line:#b7d9ce37;--base:#091518;--wash:#22464a;--halo:#527172;--seal:#ad4334}
 *{box-sizing:border-box}
-body{margin:0;color:var(--warm);background:radial-gradient(120% 95% at 50% 20%,#393325 0,#1d201c 58%,#101511 100%);font:16px/1.6 'Songti SC','Noto Serif CJK SC','SimSun',serif;min-height:100svh;display:grid;place-items:center}
-main{width:min(1340px,92vw,max(750px,calc(215svh - 420px)));padding:34px 0}
-header,.title,nav,footer,a,button{display:flex;align-items:center}
-header,footer{justify-content:space-between;gap:1em}
-header{margin-bottom:22px}.title{gap:12px}
-h1{margin:0;font:54px/1 ma,serif;letter-spacing:3px}
-b{font:15px/1 ma,serif;writing-mode:vertical-rl;letter-spacing:2px;background:var(--red);border:1px solid #e596746b;box-shadow:0 0 0 2px var(--red);padding:5px 3px 2px;border-radius:2px}
-small{font-size:13px;color:var(--faint);letter-spacing:.17em;margin-left:14px}
-svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-button,a{font:inherit;color:inherit;background:none;text-decoration:none;border:none;cursor:pointer;gap:9px;padding:0}
-a:hover,button:hover,a:focus-visible,button:focus-visible{color:white;outline-color:#e4a56c}
-#save{padding:8px 17px;border-radius:3px;border:1px solid #e9d6a575;font-size:14px;letter-spacing:.08em}
-#save:hover{background:#fff4cc14}
-section{position:relative;background:#090d09;box-shadow:0 12px 32px #120e0b50}
-video{display:block;aspect-ratio:40/17;width:100%;height:auto}
-#start{position:absolute;inset:0;justify-content:center;width:100%;padding-right:51%;background:linear-gradient(170deg,#151c1133,#19170811 40%,#25190957)}
-#start svg{width:72px;height:72px;padding:20px;background:#1f1914ae;border:1px solid #fff0cae3;backdrop-filter:blur(5px);border-radius:50%;fill:currentColor;stroke:none;transition:.25s}
-#start:hover svg{background:#942c1dd9;transform:scale(1.06)}
 [hidden]{display:none!important}
-nav{margin:23px 0 29px;justify-content:space-between;gap:8px;padding-bottom:21px;border-bottom:1px solid var(--rule)}
-nav button{color:#eee0c5;letter-spacing:.13em}
-time{font:12px/1.5 ui-monospace,monospace;letter-spacing:.02em;color:#ac9d7e}
-nav button[aria-current] time,nav button:hover time{color:#ffb07e}
-nav button[aria-current]{text-decoration:underline;text-decoration-color:#cc6c45;text-underline-offset:9px}
-footer{font-size:15px;flex-wrap:wrap}
-p{margin:0;color:var(--faint);letter-spacing:.09em}
-footer a{letter-spacing:.08em;white-space:nowrap}
-#walk{margin-left:auto;color:#ffdaa2}
-#alert{font-size:14px;color:#ecbaa1;padding:13px 0}
-@media(max-width:850px){
- main{width:92vw;padding:20px 0}
- .title{gap:6px}h1{font-size:41px}small{display:none}b{font-size:12px}
- #save{font-size:13px;padding:7px 11px}
- nav{margin:19px 0 20px;padding-bottom:23px;justify-content:space-around}
- nav button{flex-direction:column;font-size:14px;letter-spacing:.08em;gap:3px}
- time{font-size:11px}
- footer{flex-wrap:wrap;font-size:14px;gap:17px}
- p{flex-basis:100%;font-size:14px;line-height:2.1}#walk{margin-left:0}
- #start svg{width:50px;height:50px;padding:13px}
+html{background:var(--base)}
+body{margin:0;background:radial-gradient(80% 60% at 22% -13%,var(--wash),transparent),linear-gradient(0deg,#050d10a6,transparent 44%),var(--base);color:var(--ink);font:16px/1.55 'Songti SC','Noto Serif CJK SC',STSong,SimSun,serif;min-height:100svh;display:flex}
+body.warm{--muted:#c7bb9f;--base:#191813;--line:#d7c8a338;--wash:#573c29;--halo:#af7440}
+button,a,input{font:inherit;color:inherit;cursor:pointer;outline-offset:5px;accent-color:var(--tea);touch-action:manipulation}
+button,a{padding:0;background:none;border:none;text-decoration:none;white-space:nowrap;transition:color .18s}
+button:hover,a:hover{color:var(--tea)}
+:focus-visible{outline:2px solid var(--tea)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
+main{margin:auto;width:min(92vw,1480px,max(820px,calc((100svh - 302px) * 2.353)));padding:max(25px,env(safe-area-inset-top)) 0 max(26px,env(safe-area-inset-bottom))}
+header,nav,.logo,.filmlist,.title,.tray,.details,footer,.links,.title a,nav a,.tray button,#moments button{display:flex;align-items:center}
+header,footer,.title{justify-content:space-between;gap:22px}
+.logo{font:clamp(24px,2.1vw,34px)/1 brush,serif;letter-spacing:.08em;gap:10px}
+.logo b{font:13px/1 brush,serif;padding:3px 2px;background:var(--seal);outline:1px solid var(--seal);outline-offset:2px;letter-spacing:.14em;writing-mode:vertical-rl;border-radius:1px;line-height:1.12}
+nav,.links{gap:28px;font-size:15px;letter-spacing:.09em}
+nav a,.links a{gap:6px}
+nav a svg{height:16px;width:16px}
+.title{margin:25px auto 17px;align-items:flex-end}
+h1{font:clamp(44px,4.3vw,70px)/1.1 brush,serif;letter-spacing:.055em;margin:0}
+.filmlist{gap:26px;font-size:17px;color:var(--muted);letter-spacing:.12em}
+.filmlist a{padding:9px 0;position:relative;transition:color .2s}
+.filmlist a[aria-current]{color:var(--tea)}
+.filmlist a[aria-current]:after{content:'';position:absolute;height:2px;left:0;right:.12em;bottom:1px;background:var(--tea)}
+.filmlist span{width:1px;height:15px;background:var(--line)}
+.filmlist i{font:italic 13px Georgia,serif;padding-right:6px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#player{position:relative;isolation:isolate;background:#030506;box-shadow:0 14px 60px #02070955;aspect-ratio:40/17;overflow:hidden}
+#player:after{content:'';position:absolute;inset:0;pointer-events:none;border:1px solid #fff1cd10}
+#player:fullscreen{width:100%;height:100vh;aspect-ratio:auto;background:#000}
+video{display:block;object-fit:contain;width:100%;height:100%;background:#030506}
+#start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(56px,5.3vw,77px);aspect-ratio:1;border-radius:50%;border:1px solid #fff0cfc9;display:grid;place-items:center;color:#fff3d9;background:#05101065;box-shadow:0 0 0 6px #e3d5ad12,0 9px 32px #0003;transition:background .22s,scale .22s;backdrop-filter:blur(6px)}
+#start svg{width:40%;height:40%;fill:currentColor;stroke:none;transform:translateX(5%)}
+#start:hover{background:#9e3f30cc}
+#deck{position:absolute;inset:auto 0 0;padding:32px 22px 8px;color:#fff9e9;background:linear-gradient(0deg,#030c11dd,#030c1177 66%,transparent);transition:opacity .25s}
+#player.away #deck:not(:focus-within){opacity:0;pointer-events:none}
+#player.away,#player.away video{cursor:none}
+#scrub{margin:0;appearance:none;display:block;height:18px;width:100%;background:linear-gradient(to right,var(--tea) 0 var(--pos),#eee6d976 var(--pos) 100%) center / 100% 3px no-repeat;--pos:0%;border:0;padding:0}
+#scrub::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:var(--tea);border:0}
+#scrub::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--tea);border:0}
+.tray{gap:12px;margin:0 -6px}
+.tray button{width:38px;height:36px;justify-content:center}
+.tray button svg{height:21px;width:21px}
+#toggle svg{width:17px;height:17px;stroke:none;fill:currentColor}
+.tray time{display:flex;gap:12px;align-items:center;font:13px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.tray time em{height:12px;width:1px;background:#eee7d484;transform:rotate(21deg)}
+#sound{margin-left:auto}
+#speed{font:14px system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:49px}
+#notice{position:absolute;left:50%;top:50%;max-width:90%;width:max-content;transform:translate(-50%,-50%);padding:10px 20px;margin:0;background:#07161ce8;color:#fff3d5;font-size:14px}
+#moments{display:flex;justify-content:space-between;gap:6px;margin-top:9px;border-bottom:1px solid var(--line);padding:2px 0 10px}
+#moments button{gap:12px;color:#e0e0d3;position:relative;letter-spacing:.12em;padding:10px 0;font-size:16px}
+#moments time{font:12px/1.5 ui-monospace,monospace;letter-spacing:.01em;color:var(--muted);font-variant-numeric:tabular-nums}
+#moments button[aria-current],#moments button:hover,#moments button[aria-current] time{color:var(--tea)}
+#moments button[aria-current]:after{content:'';position:absolute;bottom:-11px;left:0;right:.1em;height:2px;background:var(--tea)}
+footer{padding-top:20px}
+.details{align-items:flex-start;flex-direction:column;gap:6px}
+#synopsis{margin:0;letter-spacing:.055em;color:#d9e2d8}
+.warm #synopsis{color:#ebdcc0}
+#credits{font:13px/1.6 system-ui,sans-serif;letter-spacing:.055em;color:var(--muted)}
+.links a{display:flex;align-items:center}
+.links{font-size:15px;flex-shrink:0;gap:24px}
+.links svg{width:17px;height:17px}
+#save{border:1px solid #dbbd87aa;padding:10px 18px;color:var(--tea);border-radius:3px;transition:background .2s}
+#save:hover{background:#e9cf9221}
+#visit{color:#ece1c7}
+@media(max-width:900px){
+ main{width:91vw}
+ footer{align-items:flex-start;flex-direction:column;gap:15px}
+ .links{flex-direction:row-reverse}
+ #moments button{gap:5px;font-size:15px}
 }
-@media(max-width:480px){main{width:100%}header,nav,footer,#alert{margin-inline:5vw}footer{column-gap:12px;font-size:13px}footer a{letter-spacing:.025em}nav button{font-size:13px}nav{gap:4px}#start svg{background:#281b0cad}}
-@media(orientation:landscape) and (max-height:500px){main{padding-top:10px;width:min(100vw,218svh)}header{margin:0 0 12px}h1{font-size:32px}}
+@media(max-width:680px){
+ main{width:100%;padding-top:max(24px,env(safe-area-inset-top));margin-top:0}
+ header,footer,.title,#moments{margin-inline:5%}
+ header{gap:12px}
+ .logo{font-size:23px;gap:8px;letter-spacing:.03em}
+ .logo b{font-size:11px}
+ nav{font-size:14px;gap:16px;letter-spacing:.04em}
+ nav a svg{display:none}
+ .title{flex-wrap:wrap;gap:12px;margin-top:30px;margin-bottom:16px}
+ h1{font-size:39px}
+ .filmlist{gap:13px;font-size:15px;letter-spacing:.06em}
+ .filmlist i{display:none}
+ #moments{gap:4px;padding:0 0 10px;margin-top:7px}
+ #moments button{flex-direction:column-reverse;letter-spacing:.04em;gap:3px;font-size:14px}
+ #moments time{font-size:11px}
+ #deck{padding:24px 13px 2px}
+ #scrub{height:20px}
+ .tray{gap:3px}
+ .tray time{font-size:12px}
+ .tray button{height:33px}
+ #start{width:46px}
+ #notice{font-size:12px;padding:6px 10px}
+ .links{justify-content:space-between;width:100%}
+ #synopsis{font-size:15px;line-height:1.85}
+ #credits{font-size:12px;letter-spacing:.03em}
+ #save{padding:9px 15px}
+ footer{gap:22px}
+}
+@media(max-width:385px){
+ header,.title,#moments,footer{margin-inline:4%}
+ .logo{font-size:21px}nav{font-size:13px;gap:11px}.title{gap:6px}h1{font-size:33px}.filmlist{gap:9px;font-size:14px}
+ #moments button{font-size:13px}
+ .links{font-size:14px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ main{width:min(95vw,202svh);padding:12px 0 20px}
+ header{margin-top:0}.title{margin:9px 0 12px}h1{font-size:33px}.filmlist{font-size:15px}
+ #moments{margin-top:0;padding-bottom:6px}
+ #moments button[aria-current]:after{bottom:-7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header><div class="title"><h1>归汴</h1><b>清明</b><small>清明上河图三维短片</small></div>
-<a id="save" href="Guibian.mp4" download="归汴.mp4"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 MP4</a></header>
-<section>
-<video playsinline controls preload="metadata" poster="poster.jpg" aria-label="归汴，时长三十六秒，含中文字幕、配乐和环境音" src="Guibian.mp4"></video>
-<button id="start" aria-label="播放归汴" hidden><svg viewBox="0 0 24 24"><path d="M6 3L22 12 6 21Z"/></svg></button>
+<header>
+<a class="logo" href="index.html#city">清明上河图<b>汴京</b></a>
+<nav aria-label="其他作品"><a href="figures.html#qing">人物图鉴</a><a href="index.html#city">游览长卷<svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></nav>
+</header>
+<div class="title">
+<h1>汴月双锋</h1>
+<div class="filmlist" aria-label="选择影片"><a href="#blades" aria-current="page"><i>01</i>汴月双锋</a><span></span><a href="#guibian"><i>02</i>归汴</a></div>
+</div>
+<section id="player" aria-label="影片播放">
+<video controls playsinline preload="none" poster="TwinBlades.jpg" src="TwinBlades.mp4" aria-label="汴月双锋"></video>
+<button id="start" aria-label="播放影片" hidden><svg viewBox="0 0 24 24"><path d="M5 3L21 12 5 21Z"/></svg></button>
+<p id="notice" role="status" hidden></p>
+<div id="deck" hidden>
+<input type="range" id="scrub" min="0" max="36" step="0.01" value="0" aria-label="影片进度">
+<div class="tray">
+<button id="toggle" aria-label="播放影片"><svg viewBox="0 0 24 24"><path d="M4 1L23 12 4 23Z"/></svg></button>
+<time><span id="position">00:00</span><em></em><span id="duration">00:36</span></time>
+<button id="sound" aria-label="静音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+<button id="speed" aria-label="切换倍速">1×</button>
+<button id="full" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</div>
+</div>
 </section>
-<p id="alert" role="alert" hidden>当前浏览器无法播放，下载 MP4 后即可用本地播放器观看。</p>
-<nav aria-label="镜头选段">
-<button data-t="0"><time>00:00</time>春郊</button>
-<button data-t="5.5"><time>00:05</time>家书</button>
-<button data-t="11.25"><time>00:11</time>虹桥</button>
-<button data-t="15"><time>00:15</time>落桅</button>
-<button data-t="22"><time>00:22</time>入城</button>
-<button data-t="27.5"><time>00:27</time>重逢</button>
-</nav>
-<footer><p>春水初涨。少女束发执剑，循着一封家书归汴。</p>
-<a id="walk" href="index.html#walk">走上虹桥 <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-<a href="figures.html#face">汴京人物</a>
-<a href="Swordswoman.mp4" aria-label="播放十二秒青衣剑客短片">青衣剑客</a>
-<a href="https://github.com/Asnow365/qingming-scroll-3d" rel="noopener noreferrer">GitHub 工程</a></footer>
+<div id="moments" aria-label="跳转镜头"></div>
+<footer>
+<div class="details"><p id="synopsis">日落汴河，月上虹桥。姐妹二人拔剑相迎。</p><div id="credits">36 秒　·　1920 × 816　·　原创配乐</div></div>
+<div class="links"><a id="visit" href="index.html#walk-qing">小青登桥<svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a id="save" href="TwinBlades.mp4" download="汴月双锋.mp4"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 MP4</a></div>
+</footer>
 </main>
 <script>
-const v=document.querySelector('video'),start=document.querySelector('#start'),alertText=document.querySelector('#alert'),chapters=[...document.querySelectorAll('nav button')]
-function fail(){start.hidden=true;alertText.hidden=false;v.controls=true}
-function mark(){
- let c=chapters.filter(b=>v.currentTime>=Number(b.dataset.t)).at(-1)
- chapters.forEach(b=>{if(b===c)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})
+const films={
+ blades:{name:'汴月双锋',movie:'TwinBlades.mp4',poster:'TwinBlades.jpg',story:'日落汴河，月上虹桥。姐妹二人拔剑相迎。',sound:'原创配乐 · 无对白',route:'walk-qing',visit:'小青登桥',
+  cues:[[0,'汴河'],[4,'小青'],[8,'小白'],[12,'暮色'],[20,'交锋'],[28.2,'双剑']]},
+ guibian:{name:'归汴',movie:'Guibian.mp4',poster:'poster.jpg',story:'「阿妹，清明将至。回家吃碗面吧。」小青循着家书回到汴京。',sound:'原创配乐 · 中文字幕',route:'reunion',visit:'姐妹重逢',
+  cues:[[0,'春郊'],[5.6,'家书'],[14,'虹桥'],[22,'进城'],[27.5,'相见'],[30.4,'重逢']]}
 }
-v.addEventListener('timeupdate',mark)
-v.addEventListener('error',fail)
-v.addEventListener('playing',()=>{start.hidden=true;v.controls=true;alertText.hidden=true})
-v.addEventListener('ended',()=>{v.controls=false;start.hidden=false;start.ariaLabel='重播归汴'})
-function play(t){
- if(t!=null)v.currentTime=t
- v.play().catch(err=>{if(err.name!=='AbortError')fail()})
+const $=id=>document.getElementById(id),v=document.querySelector('video'),player=$('player'),start=$('start'),scrub=$('scrub')
+const time=t=>'00:'+String(Math.floor(t)).padStart(2,'0')
+const set=(id,key,text)=>$(id).setAttribute(key,text)
+const label=(id,t)=>{set(id,'aria-label',t);$(id).title=t}
+let current,timer,waiting,request=0,pending=null,scrubbing=false,wasPlaying=false,failed=false
+let probe,blobURL,converting,rangeOK
+function reveal(){
+ player.classList.remove('away');clearTimeout(timer)
+ if(!v.paused&&!scrubbing)timer=setTimeout(()=>player.classList.add('away'),2350)
 }
-start.onclick=()=>play(0)
-chapters.forEach(b=>b.onclick=()=>play(+b.dataset.t))
-document.addEventListener('keydown',e=>{
- if(e.code!=='Space'||e.target!==document.body)return
- e.preventDefault();if(v.paused)play();else v.pause()
+function note(t){$('notice').textContent=t;$('notice').hidden=!t}
+function wait(){
+ clearTimeout(waiting)
+ waiting=setTimeout(()=>{if(!v.paused&&v.readyState<3)note('影片载入中…')},650)
+}
+function ready(){clearTimeout(waiting);if(!failed&&!converting)note('')}
+function reflect(){
+ const t=pending??v.currentTime,max=Number.isFinite(v.duration)?v.duration:36
+ if(!scrubbing)scrub.value=String(t)
+ scrub.max=String(max);scrub.style.setProperty('--pos',100*t/max+'%')
+ $('position').textContent=time(t);$('duration').textContent=time(Math.round(max))
+ scrub.setAttribute('aria-valuetext',time(t)+' / '+time(Math.round(max)))
+ const active=Array.from($('moments').children).filter(b=>+b.dataset.t<=t).at(-1)
+ for(const b of $('moments').children){if(b===active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')}
+}
+function status(){
+ start.hidden=failed||!!converting||!v.paused||scrubbing||v.currentTime>.03&&!v.ended
+ label('toggle',v.paused?'播放影片':'暂停影片')
+ $('toggle').querySelector('path').setAttribute('d',v.paused?'M4 1L23 12 4 23Z':'M5 3h5v18H5zm9 0h5v18h-5z')
+ reveal();reflect()
+}
+function load(){
+ const key=location.hash==='#guibian'?'guibian':'blades'
+ if(key===current)return
+ const film=films[key];current=key;request++;pending=null;scrubbing=false;failed=false
+ if(probe)probe.abort()
+ if(blobURL)URL.revokeObjectURL(blobURL)
+ blobURL=null;converting=null;rangeOK=!/^https?:$/.test(location.protocol)
+ v.pause();ready();v.preload='none';v.poster=film.poster
+ if(v.getAttribute('src')!==film.movie){v.src=film.movie;v.load()}
+ document.body.classList.toggle('warm',key==='guibian')
+ document.title=film.name+' · 清明上河图'
+ document.querySelector('h1').textContent=film.name
+ v.setAttribute('aria-label',film.name+'，'+film.sound)
+ for(const a of document.querySelectorAll('.filmlist a')){
+  if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+ }
+ $('save').href=film.movie;$('save').download=film.name+'.mp4'
+ $('visit').firstChild.nodeValue=film.visit;$('visit').href='index.html#'+film.route
+ $('synopsis').textContent=film.story
+ $('credits').textContent='36 秒　·　1920 × 816　·　'+film.sound
+ $('moments').replaceChildren(...film.cues.map(([t,text])=>{
+  const b=document.createElement('button'),tag=document.createElement('time')
+  tag.textContent=time(t);b.dataset.t=t;b.append(tag,text)
+  b.onclick=()=>play(t)
+  return b
+ }))
+ status()
+}
+// Simple file servers often stream from the beginning for every seek. Probe only
+// on the first jump, then reuse that response as a local, seekable video if needed.
+async function prepareSeek(signal){
+ const movie=films[current].movie
+ try{
+  const response=await fetch(movie,{headers:{Range:'bytes=0-1'},signal})
+  if(!response.ok)throw Error('Unavailable video')
+  if(response.status===206){
+   await response.body?.cancel()
+  }else{
+   const file=await response.blob()
+   if(signal.aborted)return
+   blobURL=URL.createObjectURL(new Blob([file],{type:'video/mp4'}))
+   v.src=blobURL
+  }
+  if(signal.aborted)return
+  rangeOK=true
+ }catch(e){
+  if(signal.aborted)return
+  // The native player may still support playback if the server rejects fetch.
+  rangeOK=true
+ }finally{
+  if(!signal.aborted){
+   converting=null;note('')
+   if(pending!=null)seek(pending)
+   status()
+  }
+ }
+}
+function seek(t){
+ t=Math.max(0,Math.min(+scrub.max,t))
+ pending=t
+ if(!rangeOK&&t>0&&(!v.seekable.length||v.seekable.end(v.seekable.length-1)<t)){
+  if(!converting){
+   const resume=!v.paused
+   v.pause();probe=new AbortController()
+   converting=prepareSeek(probe.signal)
+   note('正在准备镜头跳转…')
+   if(resume)play()
+  }
+ }else if(!converting){
+  if(v.readyState>=1){pending=null;v.currentTime=t}
+  else if(t>0){v.preload='auto';if(!v.networkState||v.networkState===v.NETWORK_IDLE)v.load()}
+  else pending=null
+ }
+ reflect()
+}
+function fail(){failed=true;start.hidden=true;note('影片暂时无法播放，可下载 MP4 后观看。');reveal()}
+async function play(t){
+ const r=++request
+ if(t!==undefined)seek(t)
+ if(converting)await converting
+ if(r!==request)return
+ try{await v.play()}catch(e){
+  if(r!==request||e.name==='AbortError')return
+  if(e.name==='NotAllowedError'){start.hidden=false;note('')}else fail()
+ }
+}
+function toggle(){if(v.paused)play();else v.pause()}
+function mute(){v.muted=!v.muted}
+async function full(){
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen()
+  else if(player.requestFullscreen)await player.requestFullscreen()
+  else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()
+ }catch{note('当前设备不支持全屏播放。')}
+}
+v.controls=false;$('deck').hidden=false
+start.onclick=()=>play();$('toggle').onclick=toggle
+v.onclick=()=>{if(player.classList.contains('away')&&matchMedia('(pointer:coarse)').matches)reveal();else toggle()}
+v.addEventListener('loadedmetadata',()=>{if(pending!=null)seek(pending);reflect()})
+v.addEventListener('timeupdate',reflect)
+v.addEventListener('waiting',wait)
+v.addEventListener('playing',()=>{ready();status()})
+v.addEventListener('canplay',ready)
+v.addEventListener('play',status)
+v.addEventListener('pause',status)
+v.addEventListener('ended',status)
+v.addEventListener('error',()=>{if(v.error)fail()})
+window.addEventListener('pagehide',e=>{if(!e.persisted){if(probe)probe.abort();if(blobURL)URL.revokeObjectURL(blobURL)}})
+v.addEventListener('volumechange',()=>{
+ label('sound',v.muted?'打开声音':'静音')
+ $('sound').querySelector('path').setAttribute('d',v.muted?'M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6':'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14')
 })
-if(v.error)fail()
-else {v.controls=false;start.hidden=false;mark()}
+$('sound').onclick=mute
+$('speed').onclick=()=>{
+ const rates=[1,.5,.25,1.5],rate=rates[(rates.indexOf(v.playbackRate)+1)%rates.length]
+ v.defaultPlaybackRate=rate;v.playbackRate=rate;$('speed').textContent=rate+'×'
+ label('speed','当前播放速度 '+rate+' 倍，点击切换')
+}
+if(!player.requestFullscreen&&!v.webkitEnterFullscreen)$('full').hidden=true
+$('full').onclick=full
+document.addEventListener('fullscreenchange',()=>{label('full',document.fullscreenElement?'退出全屏':'全屏');reveal()})
+player.addEventListener('pointermove',reveal)
+player.addEventListener('focusin',reveal)
+scrub.addEventListener('pointerdown',e=>{scrubbing=true;wasPlaying=!v.paused;v.pause();scrub.setPointerCapture(e.pointerId)})
+scrub.addEventListener('input',()=>seek(+scrub.value))
+scrub.addEventListener('lostpointercapture',()=>{scrubbing=false;if(wasPlaying)play();status()})
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target===scrub)return
+ if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(v.currentTime+(e.key==='ArrowRight'?2:-2))}
+ if(e.code==='KeyM')mute()
+ if(e.code==='KeyF')full()
+})
+addEventListener('hashchange',load)
+load()
 </script>
-</body>
-</html>
+<!-- WATCHLICENSE
+Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+</body></html>

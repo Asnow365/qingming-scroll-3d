@@ -72,17 +72,38 @@ main=actor['meshes'][0]['primitives'][0]
 assert len(main['targets'])==68
 assert actor['accessors'][main['indices']]['count']==60905*3
 assert actor['accessors'][main['attributes']['POSITION']]['count']==38192
-for filename,hero,verts,faces in [('Xiaoqing.glb','小青',42959,71336),('Xiaobai.glb','小白',47076,78509)]:
+def verify_rig(filename,triangles):
     model=load_scene(filename)
-    assert model['nodes'][0]['name']==hero
-    mesh=model['meshes'][0]['primitives'][0]
-    assert len(mesh['targets'])==68 and model['accessors'][mesh['indices']]['count']==faces*3
-    assert model['accessors'][mesh['attributes']['POSITION']]['count']==verts
-    assert len(model['animations'])==4
-    assert all(a['channels'][0]['target']['path']=='weights' for a in model['animations'])
-    print(hero,verts,'vertices',faces,'faces')
+    assert len(model['skins'])==1 and len(model['meshes'])==2
+    skin=model['skins'][0]
+    names=[model['nodes'][i]['name'] for i in skin['joints']]
+    assert len(set(names))==len(names)==model['accessors'][skin['inverseBindMatrices']]['count']==106
+    assert {'Blade','Cord','Hips','Spine','Chest','Neck','Head','Jaw'}<=set(names)
+    for hand in ('_L','_R'):
+        assert {k+hand for k in ['Brow','Lid','LowerLid','Smile','Twist','Hand','Foot','Toe']}<=set(names)
+        for digit in ['Pinky','Ring','Middle','Index','Thumb']:
+            assert {digit+str(i)+hand for i in range(1,4)}<=set(names)
+    assert len(model['images'])==3 and len(model['textures'])==3
+    total=0
+    for body in model['meshes']:
+        for prim in body['primitives']:
+            total+=model['accessors'][prim['indices']]['count']
+            fields=prim['attributes']
+            assert {'POSITION','NORMAL','JOINTS_0','WEIGHTS_0'}<=fields.keys()
+            assert len({model['accessors'][v]['count'] for v in fields.values()})==1
+    assert total==triangles*3
+    assert {a['name'] for a in model['animations']}=={'Idle','Walk','Run','Wave','Salute','Slash','Spin','Guard'}
+    assert all(c['target']['path'] in ('rotation','translation') for a in model['animations'] for c in a['channels'])
+    print(filename,len(names),'joints and',triangles,'triangles')
+verify_rig('Xiaoqing.glb',119055)
+verify_rig('Xiaobai.glb',119790)
+for f in ["TwinBlades.glb","TwinBlades-City.glb"]:
+    duet=load_scene(f)
+    assert len(duet["scenes"])==len(duet["animations"])==len(duet["cameras"])==1
+    assert [len(k["joints"]) for k in duet["skins"]]==[106,106]
+    assert len(duet["meshes"])==(5 if "-City" in f else 4)
 print('Scene',stats,'clips',[a['name'] for a in actor['animations']])
-for path,size in [('Qingming-32K.jpg',(32000,6784)),('full.jpg',(8000,1696)),('poster.jpg',(1920,816)),('QingBai.jpg',(3200,1800)),('QingBai-full.jpg',(3200,1800)),('hero.jpg',(2880,1560)),('cast.jpg',(3600,1240))]:
+for path,size in [('Qingming-32K.jpg',(32000,6784)),('full.jpg',(8000,1696)),('poster.jpg',(1920,816)),('TwinBlades.jpg',(1920,816)),('QingBai.jpg',(3200,1800)),('QingBai-full.jpg',(3200,1800)),('hero.jpg',(2880,1560)),('cast.jpg',(3600,1240))]:
     with open(path,'rb') as f:assert dimensions(f)==size,path
 with ZipFile('Qingming-4K.zip') as album:
     assert len(album.namelist())==20 and not album.testzip()
@@ -121,24 +142,25 @@ with ZipFile('Qingming-4K.zip') as album:
             assert base64.b64encode(image).decode() in tag,key
 print('Six sections, twenty cameras and forty embedded images passed')
 assert 'APPDATA' not in html and 'LICENSES -->' not in html
-for key in ['id="onFoot"','walk-qing','walk-bai','id="roles"']:
+for key in ['id="onFoot"','walk-qing','reunion','id="roles"']:
     assert key in html
 gallery=P('figures.html').read_text()
-for path in ['Xiaoqing.glb','Xiaobai.glb','Traveller.glb']:
+for path in ['Xiaoqing.glb','Xiaobai.glb']:
     assert path in gallery
-for route in ['Swordswoman.mp4','figures.html#face','watch.html','Guibian.mp4','Traveller.glb','Qingming.blend','Qingming-32K.jpg','Qingming-4K.zip','Qingming-Whole.glb']:
+for route in ['TwinBlades.mp4','figures.html#qing','watch.html','Guibian.mp4','Xiaoqing.glb','Xiaobai.glb','Qingming.blend','Qingming-32K.jpg','Qingming-4K.zip','Qingming-Whole.glb']:
     assert route in html and P(route.split('#')[0]).stat().st_size>0,route
-for route in ['film.woff','poster.jpg','Guibian.mp4','figures.html','index.html#walk']:
+for route in ['TwinBlades.jpg','TwinBlades.mp4','poster.jpg','Guibian.mp4','figures.html','index.html#walk-qing']:
     assert route in P('watch.html').read_text() and P(route.split('#')[0]).is_file()
 assert 'id="modelFile" href="Qingming-Whole.glb"' in html
 print('Viewer and screening links passed')
-v,a=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json','Guibian.mp4']))['streams']
-assert (v['codec_name'],v['width'],v['height'],v['r_frame_rate'],v['nb_frames'],v['pix_fmt'])==('h264',1920,816,'24/1','864','yuv420p')
-assert (a['codec_name'],a['channels'],a['sample_rate'])==('aac',2,'48000')
-assert all(abs(float(d['duration'])-36)<.025 and abs(float(d['start_time']))<.025 for d in [v,a])
-if '--decode' in sys.argv:
-    subprocess.run(['ffmpeg','-loglevel','error','-xerror','-threads','1','-i','Guibian.mp4','-f','null','-'],check=True)
-print('36 s MP4 passed')
+for film in ['TwinBlades.mp4','Guibian.mp4']:
+    v,a=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',film]))['streams']
+    assert (v['codec_name'],v['width'],v['height'],v['r_frame_rate'],v['nb_frames'],v['pix_fmt'])==('h264',1920,816,'24/1','864','yuv420p')
+    assert (a['codec_name'],a['channels'],a['sample_rate'])==('aac',2,'48000')
+    assert all(abs(float(d['duration'])-36)<.025 and abs(float(d['start_time']))<.025 for d in [v,a])
+    if '--decode' in sys.argv:
+        subprocess.run(['ffmpeg','-loglevel','error','-xerror','-threads','1','-i',film,'-f','null','-'],check=True)
+    print(film,'36 s MP4 passed')
 
 v,a=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json','Swordswoman.mp4']))['streams']
 assert (v['codec_name'],v['width'],v['height'],v['r_frame_rate'],v['nb_frames'],v['pix_fmt'])==('h264',1600,900,'24/1','288','yuv420p')
