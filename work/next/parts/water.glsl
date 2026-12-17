@@ -1,5 +1,16 @@
 uniform sampler2D reflection;
 uniform vec2 size;
+// World-space depth cues at the waterline. x = banks and piles, y = hulls.
+// Only low, broken reflections travel outward; moored craft have no speed wake.
+uniform sampler2D waterlineMap;
+uniform vec4 waterlineUV;
+uniform float waterlineRange;
+vec2 waterDistances(vec2 p){
+ vec2 uv=(p-waterlineUV.xy)*waterlineUV.zw;
+ float border=max(abs(uv.x-.5),abs(uv.y-.5));
+ return waterlineRange*mix(texture2D(waterlineMap,uv).rg,vec2(1.),smoothstep(.491,.499,border));
+}
+
 
 // 以像素足迹滤去远景细浪，避免长卷缩小时高光在相邻像素间跳动。
 float riverRibbon(float slope,float fw){
@@ -58,6 +69,21 @@ void main(){
  float broken=breaker*midView;
  float ripple=cos(a)*s1*(.69+fleck)+cos(b)*s2*(.54+broken);
  vec2 jitter=vec2(.47*criss+.28*wave+.24*roll,.62*wave+.38*roll+.19*ripple+.26*fleck*s2+.19*details*s2);
+ vec2 distances=waterDistances(p);
+ // The dark foot of the reflected hull is interrupted by a thin line of light.
+ // Short capillary ripples attenuate as they leave the sheltered edge.
+ float wet=min(distances.x,distances.y);
+ float hull=1.-smoothstep(.0,.34,distances.y-distances.x+.17);
+ float around=1.-smoothstep(.11,1.44,wet);
+ float grounding=(1.-smoothstep(.03,.6,wet))*mix(.58,1.,hull);
+ float lap=wet+.089*wave+.062*criss+.048*roll;
+ float phase=lap*17.8-2.68*t+2.1*swell+.55*sin(q.x*2.2-.6*t);
+ float width=clamp(span*18.,.24,5.);
+ float lines=riverRibbon(phase,width)*(1.-smoothstep(1.2,4.,width));
+ float cover=around*mix(.47,1.,hull);
+ float gaps=smoothstep(-.23,.34,.53*breaker+.43*roll+.7*fleck+.69*wave+.33*details);
+ float fold=cos(phase-.99)*cover*(1.-smoothstep(.046,.17,span));
+ jitter=mix(jitter,.68*jitter+vec2(.09,.18)*fold,around);
  vec2 wake=scullCrests(p,t,span,.46*criss+.31*wave+.26*roll);
  jitter+=vec2(.212,.617)*wake.y;
  vec2 uv=gl_FragCoord.xy/size;uv.x=1.-uv.x;
@@ -94,6 +120,15 @@ void main(){
  color=mix(color,vec3(1.041,1.,.864),clamp((.68+.32*band)*(gleam+glint),0.,1.));
  color+=vec3(.062,.053,.03)*sunBreak*vis;
  color=mix(color,vec3(.914,.89,.698),edge*(.03+.22*spark+.17*streak+.28*bright));
+ // Warm shallows over ochre gravel. Keep the general river glints offshore.
+ float shoal=(1.-smoothstep(.16,1.57,distances.x))*(1.-hull);
+ color=mix(color,vec3(.51,.52,.295)+.09*criss,shoal*(.085+.17*vis));
+ color*=1.-vec3(.29,.209,.155)*grounding;
+ color+=vec3(.063,.081,.064)*fold*(.56+.45*vis);
+ float rim=1.-smoothstep(.033,.115+.29*min(.16,span),abs(lap-.116));
+ float lace=cover*lines*(.068+.74*gaps)*(.52+.48*vis);
+ lace+=rim*mix(.18,.58,hull)*(.27+.73*gaps)*midView;
+ color=mix(color,vec3(.982,.936,.766),min(.84,lace));
  color+=vec3(.072,.102,.094)*wake.y;
  color=mix(color,vec3(.928,.897,.726),wake.x*(.54+.33*vis));
  gl_FragColor=vec4(finish(color),1.);

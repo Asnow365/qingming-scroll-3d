@@ -104,7 +104,8 @@ function rememberWalk(){
 }
 function atView(row){
  const pos=tween?.goal||now
- return row&&!mapMode&&Math.abs(row.camera[0]-pos[0])<.07&&Math.abs(row.camera[2]-pos[2])<.07
+ const near=c=>c&&Math.abs(c[0]-pos[0])<.07&&Math.abs(c[2]-pos[2])<.07
+ return row&&!mapMode&&(near(row.camera)||near(row.waterCamera)||near(row.waterPortrait))
 }
 function setRole(i,update=true){
  role=i
@@ -350,9 +351,11 @@ addEventListener('resize',()=>{
   const target=tween?.goal||now
   const near=(cam)=>Math.abs(cam[0]-target[0])<.025&&Math.abs(cam[2]-target[2])<.025
   const row=fieldViews.find(v=>near(v.camera))
+  const dock=fieldViews.find(v=>v.waterCamera&&(near(v.waterCamera)||(v.waterPortrait&&near(v.waterPortrait))))
   const region=stops.findIndex(v=>near(v[2]))
   tween=null
   if(tour)seekTrip(tour.sec)
+  else if(dock)now=waterView(dock)
   else if(row)now=frameDetail(row.camera)
   else if(region!==-1){active(region);now=view(region)}
   else now=target.slice()
@@ -432,6 +435,12 @@ function frameDetail(view){
  if(aspect()<1.22){cam[3]*=Math.min(1.53,(1.22/aspect())**.43);cam[5]+=.092}
  return cam
 }
+function waterView(row){
+ if(!row.waterPortrait||aspect()>1)return frameDetail(row.waterCamera)
+ const cam=row.waterPortrait.slice()
+ cam[3]*=clamp(.5/aspect(),.84,1.23)
+ return cam
+}
 function chooseDetail(row,focus=null){
  detail=row||null;located=focus
  $('pair').hidden=!row
@@ -446,6 +455,8 @@ function chooseDetail(row,focus=null){
  $('visit').textContent=st?'前往此景　→':'返回'
  const site=row||focus
  $('onFoot').hidden=!st||!site
+ $('waterside').hidden=!st||!row?.waterCamera
+ if(row?.waterCamera)$('waterside').ariaLabel='临水近看'+row.title
  if(site)$('onFoot').ariaLabel='从「'+site.title+'」附近步行'
  if(!row){
   scrollFocus=focus?paperCenter(focus):stops[selected][3]
@@ -500,12 +511,15 @@ $('onFoot').onclick=()=>{
  $('compare').close()
  startWalk(site.section,site)
 }
-$('visit').onclick=()=>{
+$('visit').onclick=()=>visit(false)
+$('waterside').onclick=()=>visit(true)
+function visit(closeWater){
+ if(closeWater&&!detail?.waterCamera)return
  $('compare').close();stopWalk()
  const goal=detail||located
  if(!goal){go(selected);return}
- stop();setMap(false);active(goal.section);viewOrigin=goal;replaceAnchor(goal.id)
- const cam=frameDetail(goal.camera),dist=Math.abs(cam[0]-now[0])
+ stop();setMap(false);active(goal.section);viewOrigin=goal;replaceAnchor((closeWater?'water/':'')+goal.id)
+ const cam=closeWater?waterView(goal):frameDetail(goal.camera),dist=Math.abs(cam[0]-now[0])
  fly(cam,clamp(810+dist*7,870,2200),Math.min(33,dist*.37))
 }
 function save(blob,name){
@@ -541,11 +555,12 @@ function init(){
   stopWalk()
   if(location.hash==='#all'){if(mapMode)mapReset();else setMap(true);locked=true;requestDraw();return}
   const compare=location.hash.startsWith('#compare-')
-  const id=location.hash.slice(compare?9:1)
+  const waterside=roleKey==='water'&&site
+  const id=waterside||location.hash.slice(compare?9:1)
   const row=fieldViews.find(q=>q.id===id)
-  const sideView=row?.camera||(id==='bridgewalk'?[-3.4,3.413,12.53,27,.605,.614]:null)
+  const sideView=(waterside&&row?.waterCamera)||row?.camera||(id==='bridgewalk'?[-3.4,3.413,12.53,27,.605,.614]:null)
   if(sideView){
-   stop();setMap(false);viewOrigin=row||null;now=frameDetail(sideView)
+   stop();setMap(false);viewOrigin=row||null;now=waterside&&row?.waterCamera?waterView(row):frameDetail(sideView)
    dragTarget();locked=true;requestDraw()
    if(compare&&row)compareAt(row.section,row)
    return
@@ -564,7 +579,7 @@ function init(){
  $('visit').textContent='返回';$('visit').onclick=()=>$('compare').close()
  $('enterDetail').ariaLabel='关闭对照';$('enterCaption').textContent='关闭对照'
  function staticDetail(){
-  const row=fieldViews.find(q=>'#compare-'+q.id===location.hash)
+  const row=fieldViews.find(q=>'#compare-'+q.id===location.hash||'#water/'+q.id===location.hash)
   if(row)compareAt(row.section,row)
  }
  staticDetail();addEventListener('hashchange',staticDetail)

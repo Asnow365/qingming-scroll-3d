@@ -88,6 +88,12 @@ dd{margin:0;color:#6c563e}dt{font-weight:bold}
 #pair img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#f1e4cc}
 #pair button{display:block;width:100%}
 #pair #enterDetail{cursor:zoom-in}
+#pair .riverView{position:relative}
+#pair #waterside{display:inline-flex;position:absolute;right:9px;bottom:9px;width:auto;gap:6px;padding:7px 12px;color:#fffae9;background:#184e4bef;border:1px solid #fff5dca1;border-radius:20px;font-size:14px;line-height:1.25;box-shadow:0 1px 5px #2a261a38}
+#pair #waterside[hidden]{display:none}
+#pair #waterside:where(:hover,:focus-visible){background:#103f3e}
+#pair #waterside svg{width:19px;height:16px;stroke-width:1.55}
+@media(max-width:620px){#pair #waterside{font-size:13px;right:5px;bottom:5px;gap:4px;padding:6px 10px}}
 #pair .caption{display:flex;justify-content:space-between}
 #pair .caption span{color:var(--red);letter-spacing:.02em;font-size:12px}
 #pair button:hover img{outline:1px solid var(--red)}
@@ -291,7 +297,7 @@ dd{margin:0;color:#6c563e}dt{font-weight:bold}
 <div id="notice" role="status"></div>
 <dialog id="help"><article class="pane">
 <div><h2>游览指南</h2><button class="close"></button></div>
-<p>全城连为一卷。点「全城鸟瞰」或按 M，拖动、缩放全景，点选任一街巷即可入景。也可选下方六景，从郊外沿汴河过虹桥，穿城门入市。自动游览从画卷右端走向左端，可拖动进度条选段。点「原卷对照」查看原画。</p>
+<p>全城连为一卷。点「全城鸟瞰」或按 M，拖动、缩放全景，点选任一街巷即可入景。也可选下方六景，从郊外沿汴河过虹桥，穿城门入市。自动游览从画卷右端走向左端，可拖动进度条选段。点「原卷对照」查看原画。选溪桥、汴水、漕船、落桅、河市或城外，可点「临水近看」观察水纹。</p>
 <p style="margin-top:12px">也可以在原卷对照中选一景，点「从此处步行」。点「人物漫游」或按 G，选择青衣剑客、小青或小白，按 C 可在原地切换。点路面前往，也可用方向键或 W A S D 行走，按住 Shift 快跑，按 E 挥手。手机可拖动左下角摇杆，推到底快跑。拖动场景转向，点下方六景切换落脚点，按 Esc 或 G 退出行走。</p>
 <dl><dt>旋转</dt><dd>拖动鼠标或单指滑动</dd><dt>缩放</dt><dd>滚动滚轮或双指开合</dd><dt>平移</dt><dd>右键拖动或双指滑动</dd><dt>近看</dt><dd>双击地面或水面</dd><dt>沿卷移动</dt><dd>方向键或 W A S D</dd><dt>回到本景</dt><dd>按 R 或点击右侧定位图标</dd></dl>
 <small>参考北宋张择端《清明上河图》卷（故宫博物院藏）。建筑纵深、人物位置与色彩经过艺术化处理。原卷图像来自维基共享资源。</small>
@@ -321,7 +327,7 @@ dd{margin:0;color:#6c563e}dt{font-weight:bold}
 <nav id="ruralPick" aria-label="分景"></nav>
 <div id="pair" hidden>
 <figure><button id="locate" aria-label="在原卷上定位"><span class="caption">原卷局部<span>查看原位 ↗</span></span><img id="paperView" alt=""></button></figure>
-<figure><button id="enterDetail" aria-label="进入此处三维场景"><span class="caption">三维分景<span id="enterCaption">进入场景 ↗</span></span><img id="liveView" alt=""></button></figure>
+<figure class="riverView"><button id="enterDetail" aria-label="进入此处三维场景"><span class="caption">三维分景<span id="enterCaption">进入场景 ↗</span></span><img id="liveView" alt=""></button><button id="waterside" hidden><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 8q3 3.6 7.3 0t7.4 0T23 8M1 14q3 3.6 7.3 0t7.4 0T23 14M5 3q3-2 6 0"/></svg>临水近看</button></figure>
 </div>
 <div hidden id="sources">RURALDATA</div>
 <div id="painting"><div id="strip"><div id="sourceArt"><img id="scrollImage" alt="北宋张择端清明上河图全卷" draggable="false" src="data:image/jpeg;base64,ORIGINALDATA"><span id="paperMark" hidden></span></div><nav id="pins" aria-label="原卷二十景"></nav></div></div>

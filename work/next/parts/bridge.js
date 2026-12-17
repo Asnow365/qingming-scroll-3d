@@ -85,7 +85,7 @@ function boat(x,z,l,type=0,reverse=0,skew=0){
     const k=a+yaw
     waterEvents.push([hit[0],hit[2],sin(k),cos(k)])
   }
-  wherryWake(P[0],P[2],.26,.43,1,0xc8c89b)
+  if(!hierarchy?.waterShader)wherryWake(P[0],P[2],.26,.43,1,0xc8c89b)
  }
  for(let f=1;f<stations.length;f++){
   let A=stations[f-1],B=stations[f]
@@ -111,7 +111,8 @@ function boat(x,z,l,type=0,reverse=0,skew=0){
      quad([i+j*.008,h+.018,m-.018],[i+j*.008,h+.018,m+.018],[i+j*.008,h-.018,m+.018],[i+j*.008,h-.018,m-.018],dark)
     }
    }
-   for(let q=0;q<2;q++){
+   // Keep painted highlights for static exports. WebGL supplies moving crests.
+   if(!hierarchy?.waterShader)for(let q=0;q<2;q++){
     const start=hull(A,.154,j),end=hull(B,.154,j),d=.063+q*.132
     start[0]+=d*j;end[0]+=j*(d+.018*sin(f*1.224));start[1]=end[1]=.017
     let w=.014+(1+sin(f*4.9))*.019
@@ -366,7 +367,42 @@ function boat(x,z,l,type=0,reverse=0,skew=0){
    rod(-1,.866,-3.546,1,.866,-3.546,.14,wood)
   }
   scull(type===5?-.118:-.537,type===5?-4.59:-5.424,-2.591,3.24,pick([0xe7c490,0x7d5b3b,0xad754a]))
-  if(s>.61)prop(-.057,4.932,.264,pick(['look','point','pull','oar']),pick([0x725036,0xb8875e,0xe7cda2]))
+  if(s>.61){
+   const role=pick(['look','point','pull','oar']),color=pick([0x725036,0xb8875e,0xe7cda2])
+   const u=role==='oar'&&s>.9?.375:-.057,v=4.932,heading=.264,g=1/s
+   const shoal=xBoat===-19.96
+   if(role==='pull'||role==='oar'){
+    // Keep both grips in the worker's local frame. The deck has variable
+    // freeboard, but the sailor and the span of the arms are human scale.
+    const hands=role==='pull'?[[-.152,1.104,.413],[.134,1.025,.338]]:
+                            [[-.128,1.41,.358],[.238,shoal?1.12:s>1.1?1.212:1.18,type===1?.54:.501]]
+    prop(u,v,heading,role,color,{hands})
+    const [A,B]=hands.map(pToParent(u,floor(v),v,heading,g))
+    const convert=pToParent(xBoat,water,zBoat,a,s)
+    if(role==='pull'){
+     // Take a turn around the port bitt. Lead the slack to the starboard coil.
+     const post=station(5.56),cx=-post[1],cy=post[2]*face+.24
+     const turn=k=>[cx+.112*cos(k),cy-.009*k,5.56+.112*sin(k)]
+     const heel=[.674,floor(5.46)+.047,5.46],scale=.884
+     const coil=[heel[0]+scale*.127,heel[1],heel[2]],w=.029*g
+     for(let k=0;k<21;k++)beam(turn(k*.42),turn((k+1)*.42),w,ropeFlax,w,5)
+     dockRope(turn(0),A,.048,w,ropeFlax)
+     beam(A,B,w,ropeFlax,w,6)
+     dockRope(B,coil,.185,w,ropeFlax,9)
+     dockCoil(...heel,scale,3)
+     hierarchy?.boatRig?.(role,[turn(0),A,B,coil].map(convert))
+    }else{
+     // A tapered punting pole, bound at its foot and capped below the water.
+     const along=t=>pMix(A,B,t)
+     const end=(A[1]+(shoal?.068:.128)*g)/(A[1]-B[1])
+     const pole0=along(-1.59),pole1=along(end)
+     beam(pole0,pole1,.032*g,0xc49a59,.046*g,8)
+     for(let k=-1.47;k<end-.29;k+=.86)beam(along(k),along(k+.041),.046*g,0x845429,.046*g,7)
+     for(let k of [-.33,-.244,-.159])beam(along(end+k),along(end+k+.055),.052*g,stain,.052*g,7)
+     hierarchy?.boatRig?.(role,[pole0,A,B,pole1].map(convert))
+    }
+   }else prop(u,v,heading,role,color)
+  }
   dockCoil(.577,floor(-5.421)+.043,-5.421,.956,2)
  }
  })

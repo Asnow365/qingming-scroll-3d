@@ -1,6 +1,7 @@
 import {traveller} from './traveller.js'
 import * as T from 'three'
 import {world,water} from './model.js'
+import {waterline} from './parts/waterline.js'
 export function studio(canvas){
 const V=T.Vector3,R=new T.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance',alpha:false})
 const S=new T.Scene(),moving=new T.Scene(),pers=new T.PerspectiveCamera(33,1,.6,660),ortho=new T.OrthographicCamera(),mirrorP=new T.PerspectiveCamera(),mirrorO=new T.OrthographicCamera(),sun=new T.OrthographicCamera(-96,96,96,-96,5,410)
@@ -194,13 +195,15 @@ function player(pose,goal){
  oldRef=''
 }
 const waterEvents=[]
+const contact=waterline(water,R.capabilities.maxTextureSize)
 // Keep the same spatial batches. Untextured figures carry their common
 // anchor in unused UV slots so the camera never slices a passerby in half.
 function streets(consume,waterEvents){
- const stack=[]
+ const stack=[],vessel=[]
  const hierarchy={
-  enter(tag,name,anchor){stack.push(/^(人物|牲畜|车舆)/.test(name)?[...anchor,/撑伞|牲畜|车舆/.test(name)]:null)},
-  leave(){stack.pop()}
+  waterShader:true,
+  enter(tag,name,anchor){vessel.push(name.startsWith("舟船 "));stack.push(/^(人物|牲畜|车舆)/.test(name)?[...anchor,/撑伞|牲畜|车舆/.test(name)]:null)},
+  leave(){stack.pop();vessel.pop()}
  }
  const P=new Float32Array(1200000),C=new Uint8Array(1600000),U=new Int16Array(800000)
  let tag=null,wet,count=0
@@ -209,6 +212,7 @@ function streets(consume,waterEvents){
   count=0
  }
  const totals=world((name,pos,col,uv,isWater)=>{
+  if(!isWater)contact.cut(pos,vessel.at(-1))
   const n=pos.length/3
   if(tag!==name||isWater!==wet||n+count>400000)flush()
   tag=name;wet=isWater
@@ -250,6 +254,13 @@ let stats=streets((name,pos,colors,uv,isWater)=>{
  make(p,c,a)
  }
 },waterEvents)
+// Build once, before the first draw. No dependence on camera, crop or frame rate.
+const contactMap=new T.DataTexture(contact.field,contact.w,contact.h,T.RGFormat,T.UnsignedByteType)
+contactMap.minFilter=contactMap.magFilter=T.LinearFilter
+contactMap.needsUpdate=true
+u.waterlineMap={value:contactMap}
+u.waterlineUV={value:new T.Vector4(contact.originX,contact.originZ,contact.density/contact.w,contact.density/contact.h)}
+u.waterlineRange={value:contact.reach}
 if(waterEvents.length!==4)throw Error('虹桥桨位异常')
 u.dippers={value:waterEvents.map(q=>new T.Vector4(...q))}
 console.log(JSON.stringify(stats))

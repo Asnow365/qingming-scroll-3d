@@ -27,7 +27,7 @@ SCENE_FILES = """
     opening.jpg full.jpg details.json thumbnails.cjs ruralRefs.cjs buildRefs.cjs
     test.js print.py stitch.cjs paper.cjs album.py film/shots.py
     demo/score.wav demo/score.py demo/produce.sh demo/extract.cjs demo/shot.js
-    qa/seams.cjs qa/clearance.py qa/verify.py qa/cross.js qa/controls.js qa/walk.sh release/package.py
+    qa/seams.cjs qa/waterline.js qa/clearance.py qa/verify.py qa/cross.js qa/controls.js qa/walk.sh release/package.py
 """.split()
 DEMO_SOURCE = set(".js .cjs .mjs .py .cpp .cc .c .h .hpp .sh .txt .md .json .glsl .ass .srt .svg".split())
 PRECOMPRESSED = {".mp4", ".zip", ".jpg", ".blend", ".png"}

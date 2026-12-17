@@ -95,6 +95,15 @@ views=json.loads(P('details.json').read_text())
 assert sorted(v['plate'] for v in views)==list(range(1,21))
 assert len({v['id'] for v in views})==20
 assert {v['section'] for v in views}==set(range(6))
+water_views={v['id'] for v in views if 'waterCamera' in v}
+assert water_views=={'ford','quay','cargo','mast','riverside','moat'}
+assert 'id="waterside"' in html and 'waterlineMap' in html
+for v in views:
+    if v['id'] not in water_views:continue
+    cam=v['waterCamera']
+    assert len(cam)==6 and all(math.isfinite(q) for q in cam)
+    assert 8.5<=cam[3]<=32 and .16<=cam[5]<=.82 and cam[1]+cam[3]*math.sin(cam[5])>0
+print('Six waterside cameras passed')
 with ZipFile('Qingming-4K.zip') as album:
     for v in views:
         key=v['id']
