@@ -64,6 +64,9 @@ def sources() -> dict[str, Path | bytes]:
     files.add(SCENE / "parts/water.glsl")
     files.update(src for src in (SCENE/"sisters").iterdir()
                  if src.is_file() and src.suffix in {".py",".cpp",".js",".sh",".wav",".md"})
+    for folder, pattern in (("lotus","*.mp4"),("lotus","*.py"),("lotus","README.md"),
+                            ("lotus/frames","*.png"),("lotus/scouts","*.jpg")):
+        files.update((SCENE / folder).glob(pattern))
     for row in json.loads((SCENE / "details.json").read_text()):
         part = row["id"]
         for prefix in ("", "render-"):

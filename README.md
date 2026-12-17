@@ -1,5 +1,15 @@
 # 汴月双锋 · 清明上河图三维长卷
 
+## 汴河拾莲 · 新版电影分镜
+
+[**有声分镜 MP4**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Lotus-Storyboard.mp4)　·　[**三维运镜底片 MP4**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Bian-Layout.mp4)　·　[原始三维取景与 AI 关键帧对照](work/next/lotus/)
+
+小青追过屋脊，小白从船上提剑。月下双剑一合，夺回了被黑线牵走的莲花。
+
+这版沿用三维汴京，取景时移除了两位主角的旧三维模型。13 秒有声分镜用八幅 AI 关键帧确定表演和节奏，人物动作尚未连续生成。下方保留早先的三维版及其可操作角色。
+
+## 汴月双锋 · 原三维版
+
 [**下载《汴月双锋》MP4**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades.mp4)　·　[**下载全城与双人对练 GLB**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades-City.glb)　·　[仅下载双人动作 GLB](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades.glb)　·　[完整工程 ZIP](https://github.com/Asnow365/qingming-scroll-3d/archive/refs/heads/main.zip)
 
 [![虹桥上空，姐妹双剑相接](work/next/TwinBlades.jpg)](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades.mp4)
