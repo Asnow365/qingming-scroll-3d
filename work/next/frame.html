@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>清明上河图 · 汴京三维长卷</title>
+<style>
+@font-face{font-family:ma;src:url(data:font/ttf;base64,BRUSHDATA) format('truetype')}
+:root{--ink:#382b20;--red:#a33421;--paper:#fff6df;--soft:#806b4d;--line:#85663c4a;--bg:#fff7e6eb;--f:'Songti SC','Source Han Serif SC','Noto Serif CJK SC','SimSun',serif;font:15px var(--f);color:var(--ink)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,html{background:#f8edda;margin:0;overscroll-behavior:none;overflow:hidden;user-select:none;height:100%}
+body{background:center/cover no-repeat url(data:image/jpeg;base64,POSTERDATA)}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 500px 186px at 0 0,#fff4dbd9,transparent),linear-gradient(180deg,#f8efdc5c 0%,transparent 18%,transparent 76%,#291b1029)}
+button,a{font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:color .15s,background .18s;text-decoration:none}
+button{padding:0;background:transparent;border:none}
+button:hover,a:hover,button:focus-visible{color:var(--red)}
+button:focus-visible,a:focus-visible{outline:2px solid #b95f42;outline-offset:3px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#scene{display:block;touch-action:none;cursor:grab;width:100%;height:100%;opacity:0;transition:opacity .45s}
+#scene:active{cursor:grabbing}
+#brand,#controls,#tools,#dock,#tip,#notice{z-index:3;position:fixed}
+#brand{left:clamp(22px,3vw,65px);top:calc(30px + env(safe-area-inset-top));pointer-events:none;text-shadow:0 0 12px #fff5d9}
+h1{font:clamp(39px,3.28vw,66px)/1.1 ma,var(--f);letter-spacing:.025em;margin:0;color:#372a1b;display:flex;align-items:center}
+h1 span{font:15px/1.06 ma;border-radius:4px 2px 4px 3px;margin-left:10px;writing-mode:vertical-rl;text-orientation:upright;color:#fff4df;background:#ac3224;outline:1px solid #fce4c4;outline-offset:-3px;padding:5px 4px 5px 5px;letter-spacing:.06em;transform:rotate(3deg);text-shadow:none}
+#brandt{font-size:13px;letter-spacing:.2em;padding:9px 0 0 4px;font-weight:600;display:flex;gap:10px;align-items:center;color:#66543b}
+#brandt:before,#brandt:after{content:'';width:24px;height:1px;background:#a28a63}
+#controls{top:calc(30px + env(safe-area-inset-top));right:3vw;display:flex;gap:10px;align-items:center}
+#controls button,#tools,#dock,.pane {box-shadow:0 3px 16px #351a0215,0 0 0 1px #6d4c2321;background:var(--bg);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+#controls button{padding:0 17px;height:42px;border-radius:28px;font-weight:600;font-size:14px;letter-spacing:.065em}
+#controls .circle{width:42px;padding:0}
+#controls button:hover,#tools button:hover{background:#fff8e9}
+#tools{top:50%;transform:translateY(-50%);right:2.55vw;display:flex;flex-direction:column;border-radius:27px;overflow:hidden}
+#tools button{height:46px;width:46px;position:relative}
+#tools button+button:after{content:'';position:absolute;top:0;left:12px;right:12px;height:1px;background:var(--line)}
+#dock{bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;padding:9px 20px 10px 15px;gap:15px;border-radius:8px;max-width:96vw;background:#fdf4e0f5;box-shadow:0 9px 32px #3c1d0829,0 0 0 1px #81643548,inset 0 0 0 3px #fff9e8,inset 0 0 0 4px #bc9d6d57}
+#route{display:flex;gap:clamp(2px,1vw,24px);align-items:center}
+#route button{position:relative;flex-direction:column;font:600 15px/1.3 var(--f);height:68px;min-width:clamp(82px,7.07vw,140px);gap:3px;letter-spacing:.09em}
+#route svg{height:33px;width:56px;stroke-width:1.38}
+#route button[aria-current=true]{color:var(--red)}
+#route button[aria-current=true]:after{content:'';position:absolute;bottom:-4px;width:31px;height:2px;border-radius:100%;background:var(--red);transform:rotate(-2deg)}
+#route button+button:before{content:'';position:absolute;top:47%;left:calc(-.5vw - 2px);width:4px;height:4px;transform:rotate(45deg);background:#b39c78}
+#play{padding:0 17px 0 7px;align-self:center;height:58px;border-right:1px solid var(--line);gap:10px;font-weight:600;letter-spacing:.12em}
+#play i{height:43px;width:43px;display:grid;place-items:center;background:#a33725;color:#fff7e0;border-radius:50%;box-shadow:inset 0 0 0 3px #a33725,inset 0 0 0 4px #f3ce9477}
+#play:hover i{background:#8a2412}#play svg{height:18px;fill:currentColor;stroke:none}
+#tip,#notice{pointer-events:none;left:50%;transform:translate(-50%);white-space:nowrap;border-radius:18px;font-size:13px;letter-spacing:.05em;bottom:calc(131px + env(safe-area-inset-bottom));color:#fff8e9;background:#2b211bb0;padding:6px 17px 7px;transition:opacity .5s}
+#notice{bottom:auto;top:21%;opacity:0}
+#tip{opacity:0}
+dialog{outline:none;border:none;color:inherit;padding:0;background:none;max-width:min(92vw,1000px);overflow:visible}
+dialog::backdrop{background:#24170961;backdrop-filter:blur(4px)}
+.pane{border-radius:8px;padding:28px 30px 26px;width:min(90vw,460px);max-height:86dvh;overflow:auto;background:#fff7e8;box-shadow:0 24px 96px #1e120826}
+.pane>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:26px;margin-bottom:20px}
+.pane h2{font:600 24px/1.3 var(--f);letter-spacing:.12em;margin:0}
+.close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+.pane p,.note{font-size:14px;color:#685338;line-height:1.85;margin:0}
+#help dl{display:grid;grid-template-columns:1fr 1.6fr;row-gap:10px;margin:21px 0 19px;border-top:1px solid var(--line);padding-top:17px;font-size:14px}
+dd{margin:0;color:#6c563e}dt{font-weight:bold}
+#help small{font-size:12px;color:#846948}
+#save a,#save button:not(.close){display:flex;width:100%;text-align:left;padding:14px 2px;justify-content:space-between;border-top:1px solid var(--line)}
+#save .pane{scrollbar-width:thin;scrollbar-color:#b7946a #f7ebd2}#save strong{display:block;letter-spacing:.08em;padding-bottom:4px}
+#save small{display:block;font:13px/1.5 var(--f);color:#775f41;white-space:normal}
+#save :last-child{padding-bottom:3px}
+#compare .pane{width:min(92vw,1000px);padding:24px 28px}
+#compare h3{font-size:15px;margin:0 0 8px;letter-spacing:.1em}
+#models{display:block;position:relative;cursor:crosshair;margin-bottom:14px;width:100%}
+#models img,#painting img{display:block;width:100%;height:auto}
+#mark{position:absolute;top:0;bottom:0;left:50%;width:13%;border:1.4px solid var(--red);box-shadow:0 0 0 1px #fff4dc99;transition:left .3s}
+#mark:after{content:'';position:absolute;left:50%;bottom:-5px;width:8px;height:8px;transform:rotate(45deg);background:var(--red)}
+#painting{overflow:auto;scrollbar-color:#9b775d #e7d6b9;cursor:grab;touch-action:pan-x;scrollbar-width:thin}
+#painting img{height:clamp(112px,23vh,255px);width:auto;max-width:none}
+#ruralPick:not([hidden]){display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line);margin:0 0 12px}
+#ruralPick button{flex:1;padding:8px 0 7px;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
+#ruralPick button[aria-pressed=true]{color:var(--red);border-bottom-color:currentColor;font-weight:600}
+#pair:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin:0 auto}
+#pair figure{margin:0;min-width:0}
+#pair figcaption{font-size:13px;letter-spacing:.12em;margin-bottom:6px;color:var(--soft)}
+#pair img{display:block;width:100%;aspect-ratio:1.98;object-fit:cover}
+#pair button{cursor:zoom-in;display:block;width:100%}
+@media(max-width:620px) and (min-height:540px){#pair:not([hidden]){grid-template-columns:1fr;max-width:min(43vh,420px)}#ruralPick button{font-size:13px}}
+#compare footer{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:8px}
+#visit{background:var(--red);color:#fff6de;border-radius:24px;padding:10px 20px;font-weight:600;letter-spacing:.04em}
+#origNav{display:flex;justify-content:space-between;align-items:center}
+#origNav>span{display:inline-flex;gap:8px;align-items:center}
+#origNav button{height:34px;width:34px}
+#thumb{display:none}
+.mobile{display:none}
+@media(max-width:940px){
+#play span{display:none}#route button{min-width:9.85vw;font-size:14px;letter-spacing:.04em}#dock{gap:8px;padding:8px 14px}#play{padding:0 13px 0 0}
+}
+@media(max-width:730px),(max-height:540px){
+#brand{left:18px;top:calc(20px + env(safe-area-inset-top))}h1{font-size:32px}h1 span{font-size:10px;margin-left:5px}#brandt{font-size:10px;gap:6px;padding:6px 0 0 2px;letter-spacing:.1em}#brandt:before,#brandt:after{width:14px}
+#controls{right:15px;top:calc(19px + env(safe-area-inset-top));gap:7px}
+#controls button,#controls .circle{width:37px;height:37px;padding:0}
+#controls button span{display:none}
+#tools{right:15px;top:auto;bottom:calc(105px + env(safe-area-inset-bottom));transform:none}
+#tools button{width:40px;height:41px}
+#dock{bottom:calc(16px + env(safe-area-inset-bottom));gap:4px;padding:7px 6px 7px 9px;width:min(96vw,550px)}
+#route{flex:1;justify-content:space-evenly;gap:0}#route button{min-width:0;flex:1;height:53px;gap:0;letter-spacing:.02em;font-size:14px}
+#route button+button:before{display:none}#route svg{width:min(10.36vw,46px);height:27px}
+#route button[aria-current=true]:after{bottom:-3px;width:19px}
+#play{padding-right:8px;height:42px}#play i{height:35px;width:35px}
+#tip{bottom:calc(98px + env(safe-area-inset-bottom));font-size:12px}
+.pane,#compare .pane{padding:20px}
+.note{font-size:12px}
+#compare footer{align-items:center}
+#visit{padding:10px 15px;font-size:13px}
+.mobile{display:inline}.desktop{display:none}
+}
+@media(max-width:375px){h1{font-size:27px}#brand{left:11px}#controls{right:10px;gap:6px}#controls button,#controls .circle{width:34px;height:34px}}
+@media(max-height:540px){#tools{bottom:18px}#dock{bottom:13px}#tip{display:none}}
+@media(max-height:440px) and (max-width:680px){#dock{width:82vw;left:45%}#tools{right:8px}}
+#controls #atlas{color:#fff5dd;background:#9d341ff2}
+#controls #atlas:hover{background:#842917}
+#atlasInfo{display:none}
+.atlas #atlasInfo{display:flex;position:fixed;top:calc(110px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2;align-items:center;flex-direction:column;gap:14px;pointer-events:none}
+.atlas #guide{display:flex;align-items:center;white-space:nowrap;gap:1.1em;letter-spacing:.09em;color:#58452d;background:#fff5dfde;padding:8px 16px;border:1px solid var(--line);border-radius:24px;font-size:14px}
+#ratio{color:var(--red);padding-right:1em;border-right:1px solid var(--line);font-variant-numeric:tabular-nums}
+#mini:not([hidden]){pointer-events:auto;display:block;border:1px solid #927959a8;position:relative;box-shadow:0 3px 12px #2f1d101a;cursor:crosshair}
+#mini[hidden]{display:none}
+#mini img{width:clamp(210px,19vw,340px);display:block}
+#locator{position:absolute;top:0;bottom:0;border:1.7px solid var(--red);box-shadow:inset 0 0 0 1px #fff9d3}
+.atlas #route button[aria-current=true]{color:inherit}
+.atlas #route button[aria-current=true]:after,.atlas #tip{display:none}
+.atlas #tools{right:1.4vw}
+@media(min-width:731px) and (min-height:630px){.atlas #tools{top:auto;bottom:1.6vh;flex-direction:row;transform:none}.atlas #tools button+button:after{top:11px;bottom:11px;left:0;height:auto;width:1px}.atlas #tools{bottom:calc(136px + env(safe-area-inset-bottom))}}
+@media(max-width:940px),(max-height:630px){.atlas #atlasInfo{top:calc(90px + env(safe-area-inset-top));gap:9px}.atlas #guide{font-size:12px;padding:6px 12px}.atlas #tools{right:12px}}
+@media(min-width:731px) and (max-width:800px){#controls button{padding:0 11px}}
+@media(max-width:370px){#brand h1{font-size:24px}#controls button,#controls .circle{width:31px;height:31px}#controls{gap:4px}}
+@media(max-height:545px){.atlas #atlasInfo{top:18px}.atlas #guide{display:none}#mini img{width:143px}}
+@media(max-height:545px) and (max-width:550px){.atlas #atlasInfo{display:none}}
+#placenames{display:none}
+@media (min-width:940px) and (min-height:690px) and (max-aspect-ratio:19/10){
+.atlas.titles #placenames{position:fixed;display:block;inset:calc(50% + 10.6vw) 0 auto 0;width:100%;height:1px;pointer-events:none;z-index:2}
+#placenames button{pointer-events:auto;font:clamp(19px,1.45vw,30px) ma,var(--f);color:#654d30;position:absolute;transform:translateX(-50%);padding:1.26em .3em .3em;letter-spacing:.065em}
+#placenames button:before{content:'';position:absolute;width:1px;height:1.5em;background:linear-gradient(#ad684e,#d2ae7e);left:50%;top:-.62em}
+#placenames button:after{content:'';position:absolute;top:-.79em;left:calc(50% - .14em);width:.28em;height:.28em;transform:rotate(45deg);background:var(--red)}
+#placenames button:hover{color:var(--red)}
+.atlas.titles #tools{right:2.2vw;top:46%;transform:translateY(-50%);bottom:auto;flex-direction:column}
+.atlas.titles #tools button+button:after{top:0;bottom:auto;left:11px;right:11px;height:1px;width:auto}
+.atlas.titles #tools{top:auto;bottom:27px;right:1.75vw;transform:none;flex-direction:row}
+.atlas.titles #tools button{width:38px;height:42px}
+.atlas.titles #tools button+button:after{top:11px;bottom:11px;left:0;height:auto;width:1px}
+}
+@media(max-width:1230px) and (min-width:941px){.atlas.titles #tools{bottom:auto;top:113px}}
+@media(min-width:731px) and (max-width:914px) and (min-height:630px){.atlas #atlasInfo{top:110px}}
+@media(max-height:728px) and (min-width:941px) and (min-aspect-ratio:17/10){.atlas.titles #placenames{display:none}}
+@media(min-width:376px) and (max-width:414px){#brand h1{font-size:28px}#brand{left:14px}#controls{gap:6px;right:12px}}
+@media(max-width:336px){#brand h1{font-size:22px}#brandt{letter-spacing:0;gap:3px;padding-left:0}#controls{right:7px}}
+#trip{position:absolute;bottom:calc(100% + 2px);left:1.6%;width:96.8%;margin:0;height:20px;cursor:ew-resize;accent-color:var(--red);background:transparent;appearance:none}
+#trip::-webkit-slider-runnable-track{height:4px;background:#fff4dade;box-shadow:0 0 4px #4633174d;border-radius:3px}
+#trip::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border:2px solid #fff2d7;background:var(--red);border-radius:50%;margin-top:-4.5px;box-shadow:0 0 4px #4633176d}
+#trip::-moz-range-track{height:4px;background:#fff4dade;border-radius:3px}
+#trip::-moz-range-thumb{border:2px solid #fff2d7;background:var(--red);border-radius:50%}
+#compare:has(#pair:not([hidden])) .pane{padding-top:15px;padding-bottom:15px}
+#compare:has(#pair:not([hidden])) .pane>div:first-child{margin-bottom:9px}
+#compare:has(#pair:not([hidden])) footer{margin-top:10px}
+@media(min-width:621px){
+ #compare:has(#pair:not([hidden])) #models img{max-height:clamp(56px,15vh,186px);object-fit:cover}
+ #compare:has(#pair:not([hidden])) #models{margin-bottom:7px}
+ #compare:has(#pair:not([hidden])) .pane{width:min(92vw,134vh,1000px)}
+}
+@media(max-width:620px){
+ #compare:has(#pair:not([hidden])) .pane{padding:14px}
+ #compare:has(#pair:not([hidden])) #models{margin-bottom:4px}
+ #compare:has(#pair:not([hidden])) .note{font-size:12px}
+ #pair:not([hidden]){max-width:min(40vh,334px)}
+}
+
+#controls #walk{color:#1f5456;background:#fff8e8f5}
+#controls #walk:hover{background:#fffff5}
+#controls #walk[aria-pressed=true]{background:#194c4eea;color:#fff9e6}
+#walk svg{stroke-width:1.65}
+#pad{display:none}
+.walking #scene{cursor:crosshair}
+.walking #scene:active{cursor:grabbing}
+.walking #tip{display:none}
+.walking #notice{width:max-content;max-width:90vw;text-align:center;white-space:normal;line-height:1.6}
+@media(max-width:950px),(max-height:540px){
+ #controls #walk{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:calc(136px + env(safe-area-inset-bottom));width:auto;padding:0 15px}
+ #controls #walk span{display:inline}
+}
+@media(max-width:730px),(max-height:540px){
+ #controls #walk{bottom:calc(105px + env(safe-area-inset-bottom));font-size:13px;padding:0 12px;gap:5px}
+ #tip{bottom:calc(157px + env(safe-area-inset-bottom))}
+}
+@media(pointer:coarse),(max-width:730px){
+ .walking #pad{position:fixed;bottom:calc(142px + env(safe-area-inset-bottom));left:max(28px,env(safe-area-inset-left));display:grid;place-items:center;width:112px;aspect-ratio:1;touch-action:none;cursor:grab;z-index:4;background:radial-gradient(circle,#fff3da66,#fff7e18a);box-shadow:inset 0 0 0 1px #f8ead789,inset 0 0 0 4px #83532f27,0 2px 13px #351a022b;border-radius:50%;color:#5d432f9e}
+ #pad svg{position:absolute;width:100%;height:100%;stroke-width:2.3}
+ #pad i{width:41%;height:41%;background:radial-gradient(circle at 44% 32%,#fff9ea,#f7e5c4);box-shadow:0 4px 8px #351e143c,inset 0 0 0 3px #fff3dc,inset 0 0 0 4px #c09769;border-radius:50%}
+ #pad:active{cursor:grabbing}
+}
+@media(max-width:950px) and (pointer:coarse),(max-width:730px){
+ .walking #controls #walk{bottom:auto;top:calc(120px + env(safe-area-inset-top))}
+}
+@media(max-width:730px),(max-height:540px){
+ .walking #controls #walk{bottom:auto;top:calc(82px + env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left))}
+ .walking #pad{left:max(22px,env(safe-area-inset-left));bottom:calc(112px + env(safe-area-inset-bottom));width:min(112px,25vh)}
+ .walking #notice{top:calc(141px + env(safe-area-inset-top))}
+}
+@media(max-height:480px){.walking #notice{top:calc(70px + env(safe-area-inset-top))}}
+@media(max-height:385px){.walking #pad{bottom:91px;width:22vh} .walking #controls #walk{top:70px}}
+@media(max-height:440px) and (max-width:550px){.walking #notice{display:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="汴京三维场景，可拖动旋转，滚轮缩放，右键平移"></canvas>
+<header id="brand"><h1>清明上河图<span>汴京</span></h1><div id="brandt">北宋 · 张择端　 三维长卷</div></header>
+<nav id="placenames" aria-label="图中地标"></nav>
+<section id="atlasInfo">
+<div id="guide"><b id="ratio"></b><span class="desktop">拖动平移　·　滚轮缩放　·　点选街巷进入漫游</span><span class="mobile">双指缩放　·　轻触入景</span></div>
+<button id="mini" title="点选长卷移动视野" aria-label="点选长卷移动视野" hidden><img alt="" draggable="false"><i id="locator"></i></button>
+</section>
+<div id="pad" role="group" aria-label="拖动摇杆行走，推到底快跑"><svg viewBox="0 0 112 112"><path d="m50 15 6-5 6 5M15 50l-5 6 5 6m35 35 6 5 6-5m35-47 5 6-5 6"/></svg><i></i></div>
+<div id="controls">
+<button id="walk" title="人物漫游" aria-label="人物漫游" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="13.3" cy="5" r="2.15"/><path d="m8 4.5 5.5-3 4.7 4M5 14l2-4 5-2 3 4 4 1m-7-5-1.5 6 4.5 3 1 5M10.5 14 9 18l-4 3"/></svg><span>人物漫游</span></button>
+<button id="atlas" title="全城鸟瞰" aria-label="全城鸟瞰" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>全城鸟瞰</span></button>
+<button id="overview" title="原卷对照" aria-label="原卷对照"><svg viewBox="0 0 24 24"><rect x="2.5" y="3" width="3.5" height="18" rx="1.2"/><rect x="18" y="3" width="3.5" height="18" rx="1.2"/><path d="M6 6h12M6 18h12M6 15l4-5 5 6M13 13l2-2 3 4"/></svg><span>原卷对照</span></button>
+<button id="get" title="下载" aria-label="下载"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>下载</span></button>
+<button class="circle" id="about" title="游览指南" aria-label="游览指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.78 2.78 0 0 1 5.55 0c0 2.1-2.85 2.2-2.85 4.4M12 16.5v.3"/></svg></button>
+</div>
+<aside id="tools">
+<button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+<button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+<button id="reset" title="回到本景" aria-label="回到本景"><svg viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.3"/></svg></button>
+<button id="expand" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+</aside>
+<div id="dock">
+<input id="trip" type="range" min="0" max="191" step=".1" value="0" title="拖动浏览全卷" aria-label="游览进度（秒）" hidden>
+<button id="play" title="从郊野开始自动游览" aria-label="自动游览"><i></i><span>自动游览</span></button>
+<nav id="route" aria-label="六景"></nav>
+</div>
+<div id="tip"><span class="desktop">拖动旋转　·　滚轮缩放　·　右键平移</span><span class="mobile">单指旋转　·　双指缩放和平移</span></div>
+<div id="notice" role="status"></div>
+<dialog id="help"><article class="pane">
+<div><h2>游览指南</h2><button class="close"></button></div>
+<p>全城连为一卷。点「全城鸟瞰」或按 M，拖动、缩放全景，点选任一街巷即可入景。也可选下方六景，从郊外沿汴河过虹桥，穿城门入市。自动游览从画卷右端走向左端，可拖动进度条选段。点「原卷对照」查看原画。</p>
+<p style="margin-top:12px">点「人物漫游」或按 G，化身青衣旅人。点路面前往，也可用方向键或 W A S D 行走，按住 Shift 快跑，按 E 挥手。手机可拖动左下角摇杆，推到底快跑。拖动场景转向，点下方六景切换落脚点，按 Esc 或 G 退出行走。</p>
+<dl><dt>旋转</dt><dd>拖动鼠标或单指滑动</dd><dt>缩放</dt><dd>滚动滚轮或双指开合</dd><dt>平移</dt><dd>右键拖动或双指滑动</dd><dt>近看</dt><dd>双击地面或水面</dd><dt>沿卷移动</dt><dd>方向键或 W A S D</dd><dt>回到本景</dt><dd>按 R 或点击右侧定位图标</dd></dl>
+<small>参考北宋张择端《清明上河图》卷（故宫博物院藏）。建筑纵深、人物位置与色彩经过艺术化处理。原卷图像来自维基共享资源。</small>
+</article></dialog>
+<dialog id="save"><article class="pane">
+<div><h2>下载作品</h2><button class="close"></button></div>
+<a id="htmlFile" download="清明上河图-三维游览.html"><div><strong>离线游览版</strong><small>HTML · 含动态水面，用支持 WebGL 2 的浏览器打开</small></div></a>
+<a id="blendFile" href="Qingming.blend" download="清明上河图-汴京.blend"><div><strong>Blender 场景工程</strong><small>BLEND · 30 MB，可分件编辑，第 1681 帧起游览 191 秒</small></div></a>
+<a id="modelFile" download="清明上河图.glb"><div><strong>三维场景模型</strong><small>GLB · 42 MB，分件静态模型，含顶点色</small></div></a>
+<a id="printFile" download="清明上河图-三维长卷-32K.jpg" href="Qingming-32K.jpg"><div><strong>超清三维长卷</strong><small>JPG · 70 MB，32000 × 6784 像素</small></div></a>
+<a id="photosFile" download="清明上河图-二十景.zip" href="Qingming-4K.zip"><div><strong>汴京二十景</strong><small>ZIP · 60 MB，20 张 4K 渲染图，3840 × 2160 像素</small></div></a>
+<a id="scrollFile" download="清明上河图-全景.jpg"><div><strong>全景长图</strong><small>JPG · 8000 × 1696 像素</small></div></a>
+<button id="capture"><div><strong>保存当前视角</strong><small>PNG · 无界面截图</small></div></button>
+</article></dialog>
+<dialog id="compare"><article class="pane">
+<div><h2>原卷对照</h2><button class="close"></button></div>
+<h3>三维全景</h3><button id="models" aria-label="点选全景中的位置"><img alt="全景长卷，从右向左依次为郊野、汴河、虹桥、河市、城门与街巷" draggable="false" src="data:image/jpeg;base64,PANODATA"><span id="mark"></span></button>
+<div id="origNav"><h3>张择端原卷 · <span id="region"></span></h3><span><button aria-label="上一景" id="prev">〈</button><button aria-label="下一景" id="next">〉</button></span></div>
+<nav id="ruralPick" aria-label="郊野分景" hidden><button>全段</button><button>驮队</button><button>溪桥</button><button>花轿</button><button>骑驴</button></nav>
+<div id="pair" hidden><figure><figcaption>原卷局部</figcaption><img id="paperView" alt=""></figure><figure><figcaption>三维近景</figcaption><button id="enterDetail" aria-label="进入此处三维场景"><img id="liveView" alt=""></button></figure></div>
+<div hidden id="sources">RURALDATA</div>
+<div id="painting"><img alt="北宋张择端清明上河图全卷" draggable="false" src="data:image/jpeg;base64,ORIGINALDATA"></div>
+<footer><span class="note">点选上方全景切换地段，也可横向拖动原卷。</span><button id="visit">前往此景　→</button></footer>
+</article></dialog>
+<script>APPDATA</script>
+<!-- LICENSES -->
+</body>
+</html>

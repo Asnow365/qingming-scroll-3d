@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+*.blend[0-9]*
+/work/next/tests/
+/work/next/tiles/
+/work/next/album/
+/work/next/bundle.js
+/work/next/file.cjs
+/work/next/test.bundle.js
+/work/next/Guibian.zip
+/work/next/demo/cache/
