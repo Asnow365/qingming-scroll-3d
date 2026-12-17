@@ -1,6 +1,6 @@
 # 归汴 · 清明上河图三维长卷
 
-**[下载完整单体模型 Qingming-Whole.glb](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb)**（70.6 MB）。从郊外到城内，所有景物合在一个静态网格中。在 Blender 里导入 glTF 2.0 文件，选中「清明上河图 · 汴京全景」即可一起移动、缩放或旋转。材质预览下可看顶点色。
+**[下载完整单体模型 Qingming-Whole.glb](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb)**（75 MB）。从郊外到城内，所有景物合在一个静态网格中。在 Blender 里导入 glTF 2.0 文件，选中「清明上河图 · 汴京全景」即可一起移动、缩放或旋转。材质预览下可看顶点色。
 
 [观看或下载《归汴》](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Guibian.mp4)　·　[下载完整工程](https://github.com/Asnow365/qingming-scroll-3d/archive/refs/heads/main.zip)　·　[查看全卷](work/next/full.jpg)　·　[下载 GLB](work/next/Qingming.glb)　·　[打开 Blender 工程](work/next/Qingming.blend)
 
@@ -112,11 +112,19 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory work/next
 
 本次按船工双手的位置补了六根竹篙和三组缆绳。工具形制、握持方式及吃水深度属于三维推演。网页、GLB 和 Blender 工程同步更新船工姿势及船具。网页根据船舷、桨、竹篙、岸石和木桩与水面的交线，绘制接触处的暗部、倒影和细浪。船只仍停在各自的位置。静态模型保留绘制的高光，Blender 沿用独立水面材质。静态长卷、图集、对照缩图和已完成的影片保留上一版取景。
 
+## 单体模型中的汴水
+
+[下载完整单体 GLB](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb) 后即可独立导入，无需另存材质。模型里的水面保持静止，观察方向与光线改变时，波峰的高光也会移动。Blender 中请切换至「材质预览」，在视口中旋转观察虹桥附近的水面。
+
+合并工具从河岸、桥桩和 24 艘船的几何中求出水线，按四个桨叶入水点补上涟漪。第一套 UV 对应内嵌的 4096 × 2048 水面颜色贴图，第二套 UV 以米为单位铺设 1024 × 1024 风纹法线贴图。两张贴图都由 [river_surface.py](work/next/river_surface.py) 生成。网页仍使用实时波纹和倒影，静态 GLB 的效果会有所不同。网页版下载菜单直接提供合并模型。单独保存的离线 HTML 仍支持在本地生成保留分件的原始场景。
+
+在 `work/next` 下执行 `python qa/check_whole.py` 可对照分件源模型核对全卷的三角面、顶点、非水面颜色和水纹接缝。
+
 ## 可编辑的汴京
 
 | 文件 | 内容 |
 | --- | --- |
-| [Qingming-Whole.glb](work/next/Qingming-Whole.glb) | 单文件、单对象、单网格。水面与陆地分用两个材质，包含 2,312,431 个三角面，所有颜色均内嵌 |
+| [Qingming-Whole.glb](work/next/Qingming-Whole.glb) | 单文件、单对象、单网格。水面与陆地分用两个材质，包含 2,312,431 个三角面，内嵌顶点色和水面材质 |
 | [Qingming.blend](work/next/Qingming.blend) | Blender 4.3.2 工程，含分组场景、灯光、动态水纹、七个固定机位和一台游览相机 |
 | [Qingming.glb](work/next/Qingming.glb) | 单场景 glTF 2.0 静态模型，保留物件层级与顶点色。若导入后显示灰白，请启用顶点色 `COLOR_0` |
 | [Qingming-32K.jpg](work/next/Qingming-32K.jpg) | 32,000 × 6,784 像素的正交长卷，适合局部放大 |
@@ -205,7 +213,7 @@ node tests/walk/waterline.cjs
 
 ### 导出新模型
 
-已有分件模型 `Qingming.glb` 时，安装 NumPy 后从 `work/next` 运行 `python whole.py` 即可单独生成合并版。脚本逐层累计平移量，将顶点转换到同一坐标系，同时去掉双面材质中顶点索引完全相同的重复三角面。
+已有分件模型 `Qingming.glb` 时，安装 NumPy、SciPy 和 Pillow 后从 `work/next` 运行 `python whole.py` 即可单独生成合并版。脚本逐层累计平移量，将顶点转换到同一坐标系，同时去掉双面材质中顶点索引完全相同的重复三角面。
 
 ```sh
 ../node_modules/.bin/esbuild file.js --bundle --platform=node --outfile=file.cjs

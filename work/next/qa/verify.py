@@ -126,10 +126,11 @@ for key in ['id="onFoot"','walk-qing','walk-bai','id="roles"']:
 gallery=P('figures.html').read_text()
 for path in ['Xiaoqing.glb','Xiaobai.glb','Traveller.glb']:
     assert path in gallery
-for route in ['Swordswoman.mp4','figures.html#face','watch.html','Guibian.mp4','Traveller.glb','Qingming.blend','Qingming-32K.jpg','Qingming-4K.zip','Qingming.glb']:
+for route in ['Swordswoman.mp4','figures.html#face','watch.html','Guibian.mp4','Traveller.glb','Qingming.blend','Qingming-32K.jpg','Qingming-4K.zip','Qingming-Whole.glb']:
     assert route in html and P(route.split('#')[0]).stat().st_size>0,route
 for route in ['film.woff','poster.jpg','Guibian.mp4','figures.html','index.html#walk']:
     assert route in P('watch.html').read_text() and P(route.split('#')[0]).is_file()
+assert 'id="modelFile" href="Qingming-Whole.glb"' in html
 print('Viewer and screening links passed')
 v,a=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json','Guibian.mp4']))['streams']
 assert (v['codec_name'],v['width'],v['height'],v['r_frame_rate'],v['nb_frames'],v['pix_fmt'])==('h264',1920,816,'24/1','864','yuv420p')

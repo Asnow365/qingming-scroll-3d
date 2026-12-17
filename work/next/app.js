@@ -531,8 +531,14 @@ $('scrollFile').href=$('models').querySelector('img').src
 $('htmlFile').href=location.href.split('#')[0]
 $('mini').querySelector('img').src=$('scrollFile').href
 if(location.protocol==='file:'||location.protocol==='blob:')for(let k of ['printFile','blendFile','photosFile','filmFile','shortFile','sourceFile','watchFile','playerFile','castFile'])$(k)?.remove()
-$('modelFile').href='Qingming.glb'
-if(location.protocol==='file:'||location.protocol==='blob:')$('modelFile').onclick=e=>{e.preventDefault();save(serialize(),'清明上河图.glb')}
+// The served viewer downloads the finished mesh. A standalone offline
+// HTML can still export its source geometry without a neighbouring GLB.
+if(location.protocol==='file:'||location.protocol==='blob:'){
+ const link=$('modelFile')
+ link.querySelector('strong').textContent='本地导出场景'
+ link.querySelector('small').textContent='GLB · 分件模型，保留原始顶点色'
+ link.onclick=e=>{e.preventDefault();save(serialize(),'清明上河图.glb')}
+}
 $('capture').onclick=()=>{if(!st)return;resize(false);st.draw(now,stamp*.001,mapMode?atlasWidth:0);el.toBlob(blob=>{if(blob)save(blob,(mapMode?'全城鸟瞰':stops[cur][0])+'.png')});$('save').close()}
 function init(){
  active(cur);playUI()
