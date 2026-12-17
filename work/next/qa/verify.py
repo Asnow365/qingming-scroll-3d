@@ -48,8 +48,17 @@ main=actor['meshes'][0]['primitives'][0]
 assert len(main['targets'])==68
 assert actor['accessors'][main['indices']]['count']==60905*3
 assert actor['accessors'][main['attributes']['POSITION']]['count']==38192
+for filename,hero,verts,faces in [('Xiaoqing.glb','小青',42959,71336),('Xiaobai.glb','小白',47076,78509)]:
+    model=load_scene(filename)
+    assert model['nodes'][0]['name']==hero
+    mesh=model['meshes'][0]['primitives'][0]
+    assert len(mesh['targets'])==68 and model['accessors'][mesh['indices']]['count']==faces*3
+    assert model['accessors'][mesh['attributes']['POSITION']]['count']==verts
+    assert len(model['animations'])==4
+    assert all(a['channels'][0]['target']['path']=='weights' for a in model['animations'])
+    print(hero,verts,'vertices',faces,'faces')
 print('Scene',stats,'clips',[a['name'] for a in actor['animations']])
-for path,size in [('Qingming-32K.jpg',(32000,6784)),('full.jpg',(8000,1696)),('poster.jpg',(1920,816)),('hero.jpg',(2880,1560)),('cast.jpg',(3600,1240))]:
+for path,size in [('Qingming-32K.jpg',(32000,6784)),('full.jpg',(8000,1696)),('poster.jpg',(1920,816)),('QingBai.jpg',(3200,1800)),('QingBai-full.jpg',(3200,1800)),('hero.jpg',(2880,1560)),('cast.jpg',(3600,1240))]:
     with open(path,'rb') as f:assert dimensions(f)==size,path
 with ZipFile('Qingming-4K.zip') as album:
     assert len(album.namelist())==20 and not album.testzip()
@@ -59,6 +68,11 @@ with ZipFile('Qingming-4K.zip') as album:
 print('Long scroll and all twenty plates passed')
 html=P('index.html').read_text()
 assert 'APPDATA' not in html and 'LICENSES -->' not in html
+for key in ['walk-qing','walk-bai','id="roles"']:
+    assert key in html
+gallery=P('figures.html').read_text()
+for path in ['Xiaoqing.glb','Xiaobai.glb','Traveller.glb']:
+    assert path in gallery
 for route in ['Swordswoman.mp4','figures.html#face','watch.html','Guibian.mp4','Traveller.glb','Qingming.blend','Qingming-32K.jpg','Qingming-4K.zip','Qingming.glb']:
     assert route in html and P(route.split('#')[0]).stat().st_size>0,route
 for route in ['film.woff','poster.jpg','Guibian.mp4','figures.html','index.html#walk']:

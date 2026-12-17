@@ -5,7 +5,9 @@ import {buildSync} from 'esbuild'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
-const raw=readFileSync('Traveller.glb')
+const role=['traveller','qing','bai'].indexOf(process.argv[2]||'traveller')
+assert.ok(role>=0)
+const raw=readFileSync(['Traveller.glb','Xiaoqing.glb','Xiaobai.glb'][role])
 assert.ok(raw.length<90*1024**2)
 assert.equal(raw.readUInt32LE(8),raw.length)
 const {scene,animations,parser}=await new GLTFLoader().parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'')
@@ -36,7 +38,7 @@ for(let t=0;t<sourceTriangles;t++)if(!skip.has(t))for(let k=0;k<3;k++)corners[wr
 assert.equal(written,indices.length)
 const srgb=Array.from({length:256},(_,i)=>Math.fround(i<=10?i/3294.6:((i/255+.055)/1.055)**2.4))
 function verify(params,target){
- const src=body.pose({x:0,y:0,z:0,dir:0,flat:true,...params})
+ const src=body.pose({x:0,y:0,z:0,dir:0,flat:true,role,...params})
  assert.equal(src.n,sourceTriangles*3)
  const p=src.pos
  // A triangle may be dropped only if one pair stays coincident for every key.

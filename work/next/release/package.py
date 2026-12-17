@@ -21,7 +21,7 @@ INPUTS = "package.json package-lock.json chars.py brush.ttf head.ttf OFL.txt qin
 SCENE_FILES = """
     app.js frame.html build.py watch.html film.woff hero.jpg poster.jpg actor.js Traveller.glb cast.js ensemble.js Figures.glb portrait-details.js cast-poster.py cast.jpg qa/player.mjs portraits.js portraits.py portraits.html figures.html
     v1/model.js assemble.py renderer.py engine.js model.js render.js chars.json t.js oars.json
-    controls.js traveller.js xia-head.js hero-poster.py reel.js walkground.js bake-paths.js walkmap.json
+    controls.js traveller.js xia-head.js legend.js legend-poster.py Xiaobai.glb Xiaoqing.glb QingBai.jpg QingBai-full.jpg hero-poster.py reel.js walkground.js bake-paths.js walkmap.json
     file.js exporter.js blendscene.py check-native.py tourpath.cjs tourrig.py oarwater.py
     opening.jpg full.jpg thumbnails.cjs ruralRefs.cjs buildRefs.cjs
     test.js print.py stitch.cjs paper.cjs album.py film/shots.py

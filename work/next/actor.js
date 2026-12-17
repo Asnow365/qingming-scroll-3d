@@ -4,6 +4,9 @@
 import {traveller} from './traveller.js'
 import {writeFileSync} from 'node:fs'
 
+const role=['traveller','qing','bai'].indexOf(process.argv[2]||'traveller')
+if(role<0)throw Error('Use traveller, qing or bai')
+const label=['青衣剑客','小青','小白'][role],file=['Traveller','Xiaoqing','Xiaobai'][role]+'.glb'
 const clips=[
  ['行走 Walk',16,.82,(r,t)=>({time:t,phase:Math.PI*2*r,amount:1})],
  ['快跑 Run',16,.61,(r,t)=>({time:t,phase:Math.PI*2*r,amount:1,run:1})],
@@ -11,7 +14,7 @@ const clips=[
  ['呼吸 Idle',12,Math.PI*2/2.6,(r,t)=>({time:t,look:.084*Math.sin(r*Math.PI*2)})]
 ]
 const body=traveller(),samples=[],names=[]
-const pose=params=>body.pose({x:0,y:0,z:0,dir:0,flat:true,...params})
+const pose=params=>body.pose({x:0,y:0,z:0,dir:0,flat:true,role,...params})
 const bind=pose({}),n=bind.n,color=bind.col.slice(0,n*4)
 if(!n||n%3||color.length!==n*4)throw Error('Invalid traveller mesh')
 function sample(p){
@@ -82,9 +85,9 @@ for(let v=0;v<vertices;v++){
 }
 
 const doc={asset:{version:'2.0',generator:'Qingming · Guibian'},scene:0,
- scenes:[{nodes:[0],name:'青衣剑客'}],nodes:[{name:'旅人',mesh:0}],
+ scenes:[{nodes:[0],name:label}],nodes:[{name:role?label:'旅人',mesh:0}],
  meshes:[],accessors:[],bufferViews:[],animations:[],
- materials:[{name:'青衣 · 仗剑',doubleSided:true,pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.86}}],
+ materials:[{name:role?label:'青衣 · 仗剑',doubleSided:true,pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.86}}],
  extras:{sourceTriangles:n/3,omitted}}
 const parts=[]
 let total=0
@@ -142,7 +145,7 @@ for(let k=1;k<samples.length;k++){
  primitive.targets.push({POSITION:add(delta,3,34962,true,true)})
  samples[k]=null
 }
-doc.meshes.push({name:'青衣剑客',primitives:[primitive],weights:names.map(()=>0),extras:{targetNames:names}})
+doc.meshes.push({name:label,primitives:[primitive],weights:names.map(()=>0),extras:{targetNames:names}})
 let offset=0
 for(const [name,count,duration] of clips){
  const time=new Float32Array(count+1),weight=new Float32Array((count+1)*names.length)
@@ -160,4 +163,4 @@ const length=28+size+total
 console.log(n/3,'source triangles',used/3,'faces',vertices,'indexed vertices',names.length,'shapes',length,'bytes')
 if(length>=90*1024**2)throw Error('Traveller exceeds 90 MiB. Check for disconnected triangle or colour seams before publishing.')
 const out=Buffer.concat([u32(0x46546c67,2,length,size,0x4e4f534a),json,padding,u32(total,0x004e4942),...parts])
-writeFileSync('Traveller.glb',out)
+writeFileSync(file,out)

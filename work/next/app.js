@@ -91,6 +91,19 @@ function playUI(){
 }
 function stop(){resume=null;tour=null;tween=null;playUI();$('tip').style.opacity=0}
 const walker=controls(()=>{locked=true;requestDraw()},tell)
+const roles=['walk','walk-qing','walk-bai'],roleNames=['青衣剑客','小青','小白']
+let role=0
+function setRole(i,update=true){
+ role=i
+ $all('#roles button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ $('castFile').href='figures.html#'+['face','qing','bai'][i]
+ if(update&&walker.active){
+  if(roles.includes(location.hash.slice(1)))try{history.replaceState(null,'','#'+roles[i])}catch{}
+  tell(roleNames[i]+[' · 仗剑归乡',' · 翠袖行剑',' · 持伞踏春'][i])
+ }
+ locked=true;requestDraw()
+}
+$all('#roles button').forEach((b,i)=>b.onclick=()=>setRole(i))
 function walkUI(){
  const on=walker.active,name=on?'退出行走':'人物漫游'
  document.body.classList.toggle('walking',on)
@@ -232,7 +245,7 @@ function frame(time){
  let motion=Boolean(tween||tour&&!slow||time<until||onFoot)
  let update=traveling||motion||!clean||locked||!stamp||dt>(slow?690:41)
  if(update){
-  if(walking&&(motion||locked||!clean))st.player(walker.pose(time),walker.goal)
+  if(walking&&(motion||locked||!clean))st.player({...walker.pose(time),role},walker.goal)
   resize(motion);st.draw(now,time*.001,mapMode?atlasWidth:0);stamp=time;clean=!motion;locked=false
   el.style.opacity=1
  }
@@ -322,6 +335,7 @@ addEventListener('keydown',e=>{
  let k=e.key.toLowerCase(),m={arrowup:[0,63],arrowdown:[0,-63],arrowleft:[65,0],arrowright:[-65,0],w:[0,63],s:[0,-63],a:[65,0],d:[-65,0]}
  if(k==='g'&&!e.repeat){$('walk').click();return}
  if(walker.active){
+  if(k==='c'&&!e.repeat){setRole((role+1)%3);return}
   if(k==='escape'){stopWalk();return}
   if(walker.key(k,true)){e.preventDefault();return}
  }
@@ -428,7 +442,8 @@ function init(){
  st=studio(el)
  $('trip').max=duration
  function openDetail(){
-  if(location.hash==='#walk'){startWalk(2);return}
+  const costume=roles.indexOf(location.hash.slice(1))
+  if(costume>=0){setRole(costume,false);startWalk(2);return}
   stopWalk()
   if(location.hash==='#all'){if(mapMode)mapReset();else setMap(true);locked=true;requestDraw();return}
   const rural=fieldViews.find(q=>location.hash==='#'+q[0])

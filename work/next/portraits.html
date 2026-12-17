@@ -44,7 +44,7 @@ nav button[aria-current]:after{content:"";position:absolute;left:0;right:0;top:-
  main{inset:16% 3% 23% 0}article{top:10%;left:6%;width:auto;transform:none}h1{font-size:36px;margin:0}
  p,#count{display:none}
  #tools{right:4%;top:51%}#tools button{height:41px;width:41px}
- nav{left:4%;right:4%;display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;padding-top:8px;bottom:max(12px,env(safe-area-inset-bottom))}
+ nav{left:4%;right:4%;display:grid;grid-template-columns:repeat(5,1fr);gap:0 6px;padding-top:8px;bottom:max(12px,env(safe-area-inset-bottom))}
  nav button{font-size:14px;line-height:1.6;padding:6px 0;letter-spacing:.055em}
  nav button[aria-current]:after{width:15px;margin:auto;top:auto;bottom:0}
  aside{top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 91px);left:0;right:0;justify-content:center;gap:27px}
@@ -59,9 +59,14 @@ nav button[aria-current]:after{content:"";position:absolute;left:0;right:0;top:-
 #routes{display:flex;align-items:center;gap:26px}#clip{gap:8px}#clip svg{height:18px;width:18px}
 @media(max-width:600px){#routes{gap:14px}#clip{gap:4px;font-size:12px}header a{letter-spacing:.03em;gap:4px}#brand{font-size:24px;gap:6px}#routes a svg{width:15px}header{left:4%;right:4%}}
 @media(max-width:350px){#clip svg{display:none}}
+body[data-actor=qing]{background:radial-gradient(ellipse at 58% 41%,#ffffef,#f1edd6 56%,#c6d9c1)}
+body[data-actor=bai]{background:radial-gradient(ellipse at 58% 40%,#fbf8ee,#e8e9e0 56%,#c8d7d7)}
+@media(max-width:810px) and (orientation:landscape){nav{left:4%;right:4%;gap:3px}nav button{font-size:12px;letter-spacing:.03em}}
+@media(max-width:560px) and (orientation:landscape){nav button{font-size:10.5px}}
+@media(max-width:360px) and (orientation:portrait){nav button{font-size:12px;letter-spacing:0}}
 </style></head><body>
 <main><canvas aria-label="可旋转的三维人物"></canvas></main>
-<header><div id="brand">汴京人物<b>清明</b></div><div id="routes"><a id="clip" href="Traveller.glb" download="青衣剑客.glb" title="下载青衣剑客的四段动画 GLB"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>动画模型</a><a href="index.html#walk">入画行走<svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></header>
+<header><div id="brand">汴京人物<b>清明</b></div><div id="routes"><a id="clip" href="Traveller.glb" download="青衣剑客.glb" title="下载青衣剑客的四段动画 GLB"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>动画模型</a><a id="enter" href="index.html#walk">入画行走<svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></header>
 <article><div id="count"></div><h1></h1><p></p></article>
 <aside aria-label="动作"></aside>
 <div id="tools">

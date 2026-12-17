@@ -1,3 +1,4 @@
+import {ornaments} from './legend.js'
 // Local portrait sculpture. The face and the eyes use the same curved reference surface.
 // Colour gradients are baked into vertices so the features survive a plain GLB import.
 const {PI,cos,sin,sqrt,exp,pow,abs,min,max}=Math,T=PI*2
@@ -17,7 +18,8 @@ export function spline(nodes,t){
  const a=nodes[max(j-1,0)],b=nodes[j],c=nodes[j+1],d=nodes[min(j+2,nodes.length-1)]
  return b.map((v,i)=>v+.5*u*((c[i]-a[i])+u*((2*a[i]-5*v+4*c[i]-d[i])+u*(3*(v-c[i])+d[i]-a[i]))))
 }
-export function portrait(){
+export function portrait(role=0){
+ const bai=role===2,qing=role===1
  const xyz=[],rgb=[]
  function put(v){if(!Number.isFinite(v[0]+v[1]+v[2]))throw Error("bad face vertex "+v);xyz.push(v[0],v[1],v[2]);rgb.push(v[3]>>16,v[3]>>8&255,v[3]&255,v[4]||253)}
  function tri(a,b,c){put(a);put(b);put(c)}
@@ -56,6 +58,11 @@ export function portrait(){
   [-.032,.102,.12,-.001],[-.008,.106,.122,-.004],[.019,.107,.123,-.006],
   [.047,.108,.121,-.007],[.074,.106,.114,-.009],[.103,.095,.106,-.017],
   [.126,.072,.084,-.026],[.142,.041,.05,-.034],[.149,.006,.009,-.037]]
+ if(role)for(const row of rings){
+  const f=1-smooth((row[0]+.126)/.118)
+  row[1]*=bai?1-.068*f:1+.047*f
+  row[2]*=bai?1+.023*f:1-.01*f
+ }
  function section(y){
   let j=0
   while(j<rings.length-2&&y>rings[j+1][0])j++
@@ -102,23 +109,23 @@ export function portrait(){
  }
  for(const i of [-1,1]){
   const eyeX=t=>.017+.056*t
-  const line=t=>-.0048+.006*t
+  const line=t=>-.0048+(qing?.0103:bai?.004:.006)*t
   const arch=t=>max(.0005,sin(PI*t))**.81
-  const upper=t=>line(t)+.01045*arch(t)
+  const upper=t=>line(t)+(bai?.0096:qing?.0116:.01045)*arch(t)
   const lower=t=>line(t)-.00752*arch(t)
   const high=(t,v)=>.00145+.0032*arch(t)*sin(v*PI)
   patch(30,6,(t,v)=>face(eyeX(t)*i,blend(lower(t),upper(t),v),high(t,v),glaze(0xfff9ee,0x995e62,.43*v**4+.25*(2*t-1)**4)))
   // Clip the amber iris to the curved lids, with a fine dark limbus.
-  const iris=.043,cy=-.0004,R=.0103
+  const iris=.043,cy=qing?.0014:bai?-.001:-.0004,R=qing?.0106:bai?.0099:.0103
   patch(26,19,(a,b)=>{
    const x=iris+R*(2*a-1)*.9999,t=(x-.017)/.056
    const h=sqrt(max(0,R*R-(x-iris)**2))
    const y=blend(max(lower(t),cy-h),min(upper(t),cy+h),b)
    let r=Math.hypot(x-iris,y-cy)/R
    const v=sat((y-lower(t))/(upper(t)-lower(t)))
-   let c=glaze(0xb77334,0x361d25,smooth((y+.011)/.015))
+   let c=glaze(qing?0x39b799:bai?0x7a85a0:0xb77334,qing?0x122536:bai?0x1e1727:0x361d25,smooth((y+.011)/.015))
    c=glaze(c,0x1a121d,1-smooth((r-.51)/.13)+smooth((r-.83)/.12))
-   c=glaze(c,0xffdb91,.46*G((x-iris-.003*i)/.005,(y+.0064)/.0017))
+   c=glaze(c,qing?0xb8ffcd:bai?0xe6cbe1:0xffdb91,.46*G((x-iris-.003*i)/.005,(y+.0064)/.0017))
    return face(i*x,y,high(t,v)+.00057,c)
   })
   disc(i*iris-.0035,.0027,.0021,.0019,0xfffdf2,.0055)
@@ -138,8 +145,8 @@ export function portrait(){
   }
   // Swept, brush-tapered brows.
   patch(23,2,(u,v)=>{
-   let x=.016+.069*u,y=.024+.0083*sin(PI*u*.82)-.002*u
-   let w=.00328*sat(.27+u*4)*(1-u**2.6)
+   let x=.016+.069*u,y=qing?.021+.0098*sin(PI*u*.71)+.002*u:bai?.0255+.0073*sin(PI*u*.91)-.0027*u:.024+.0083*sin(PI*u*.82)-.002*u
+   let w=(bai?.00254:qing?.00347:.00328)*sat(.27+u*4)*(1-u**2.6)
    return face(i*x,y+w*(v*2-1),.0015,glaze(0x382132,0xab6256,(1-u)**8*.65+v*.17))
   })
   patch(12,1,(u,v)=>face(i*(.004+.011*u),-.0475+.0013*sin(PI*u)-v*.00145*sin(PI*u),.00098,0xb46861))
@@ -148,12 +155,12 @@ export function portrait(){
   stone([.111*i,-.046,-.003],.006,.006,.006,glint)
   stone([.111*i,-.056,-.003],.004,.008,.004,jade)
  }
- const lips=t=>-.075+.0032*abs(t)**2+.00041*cos(PI*t*2.3)
+ const lips=t=>(qing?-.072:-.075)+(qing?.005:bai?.002:.0032)*abs(t)**2+.00041*cos(PI*t*2.3)
  for(const i of [-1,1]){
   patch(32,5,(u,v)=>{
    const t=2*u-1,p=1-t*t
    const y=lips(t)+i*v*p*(i>0?.0042+.00265*G((abs(t)-.32)/.23,0):.0061)
-   let c=glaze(0x8d303f,i>0?0xd3666b:0xe77575,sqrt(v))
+   let c=glaze(bai?0x872341:0x8d303f,i>0?(bai?0xc03c53:0xd3666b):(bai?0xe36271:0xe77575),sqrt(v))
    c=glaze(c,0xffc1ac,.65*G((t+.12)/.38,(v-.56)/.17)*(i<0))
    return face(t*.0215,y,.0012+p*(.0025+.0017*sin(PI*v)),c)
   })
@@ -195,7 +202,7 @@ export function portrait(){
  }
  // Parted fringe, long cheek pieces, flyaways. Individual roots overlap the scalp.
  for(const i of [-1,1]){
-  const root=i<0?.037:.031,side=i*.022
+  const root=bai?.006:i<0?.037:.031,side=i*.022
   const bang=[
    [root,.154,.014,.012,.015],[root+side,.14,.077,.025,.015,-i*.37],
    [i*.056,.096,.099,.036,.019,-i*.14],[i*.083,.055,.082,.029,.017,-i*.03,i*.38],
@@ -208,6 +215,7 @@ export function portrait(){
    [-.075,.034,.101,.016,.011,.74],[-.091,.007,.088,.004,.003],[-.092,-.034,.084,.0001,.0001]]
    :[[.021,.148,.03,.008,.011],[.041,.124,.087,.014,.014,-.25],[.049,.086,.117,.023,.013,-.63],
     [.081,.043,.098,.013,.01,-.44],[.096,.011,.084,.007,.005],[.089,-.031,.071,.0001,.00012]]
+  if(bai)for(let k=0;k<main.length;k++)main[k][0]-=.028*(1-k/(main.length-1))**1.6
   lock(main,i+4,26,13)
   // Soft fringe at the part and a shorter, swept temple lock.
   if(i<0)lock([[.03,.134,.073,.01,.008],[.018,.121,.101,.017,.012,.42],[-.024,.105,.114,.022,.01,.87],[-.058,.087,.111,.021,.011,.87],[-.084,.067,.089,.011,.007,.61],[-.103,.026,.071,.00025,.00025]],3,20,10)
@@ -228,6 +236,8 @@ export function portrait(){
   const p=[[i*.042,.09,.112],[i*.079,.048,.101],[i*.083,.007,.084],[i*.088,-.042,.074],[i*.078,-.093,.08]]
   vein(p,t=>.00012+.00085*sin(PI*t),0x251e2c,24,4,251)
  }
+ if(role)ornaments(bai,{patch,stone,vein,lock,face})
+ else{
  // Bound knot, gold wire, kingfisher-green jade, and swept pin.
  stone([0,.171,-.092],.064,.059,.071,0x211d2e,20,11,251)
  for(let j=0;j<16;j++){
@@ -258,14 +268,15 @@ export function portrait(){
   for(let j=0;j<3;j++)stone([end[0],end[1]+j*.012,end[2]],.004,.005,.004,glint,7,4)
   stone([end[0],end[1]-.012,end[2]],.006,.015,.006,jade)
  }
+ }
  // Eyelids slide over the eye surface. Keep the inner and outer corners fixed.
  const lids=[]
  for(let j=0;j<xyz.length;j+=3){
   const x=xyz[j],y=xyz[j+1],z=xyz[j+2]
   if(rgb[(j/3)*4+3]!==252||y<-.019||y>.018||abs(x)<.015)continue
   const t=sat((abs(x)-.017)/.056)
-  const h=-.0048+.006*t-.0067*sin(PI*t)
-  const lash=y>-.0048+.006*t && rgb[j/3*4]<67
+  const mid=-.0048+(qing?.0103:bai?.004:.006)*t,h=mid-.0067*sin(PI*t)
+  const lash=y>mid && rgb[j/3*4]<67
   const q=lash?h+.0019*sin(PI*t):h
   lids.push(j,q-y,depth(x,q)+.0026+(lash?.0014:0)-z)
  }

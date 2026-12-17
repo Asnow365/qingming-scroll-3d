@@ -1,3 +1,4 @@
+import {dress,tresses,foldedParasol} from './legend.js'
 import {portrait,glaze,spline} from './xia-head.js'
 // Song walking dress. Anatomical +Z is forward, -X holds the sheathed jian.
 // All animations share identical vertex order so they can be baked to morphs.
@@ -13,7 +14,7 @@ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const up=[0,1,0],front=[0,0,1],side=[1,0,0]
 export function traveller(){
  const pos=new Float32Array(285000*3),col=new Uint8Array(285000*4)
- let surface=0;let sculpt;let n=0,ox,oy,oz,C,S,H
+ let surface=0;const heads=[];let n=0,ox,oy,oz,C,S,H
  function vertex(q,c){
   pos[n*3]=ox+H*(q[0]*C+q[2]*S);pos[n*3+1]=oy+H*q[1];pos[n*3+2]=oz+H*(q[2]*C-q[0]*S)
   col[n*4]=c>>16;col[n*4+1]=c>>8;col[n*4+2]=c;col[n*4+3]=surface;n++
@@ -85,10 +86,13 @@ export function traveller(){
    A=a;B=b
   }
  }
- function pose({x,y,z,dir,phase=0,amount=0,time=0,wave=0,blink=null,flat=false,size=1,look=0,run=0,family=0}){
+ function pose({x,y,z,dir,phase=0,amount=0,time=0,wave=0,blink=null,flat=false,size=1,look=0,run=0,family=0,role=0}){
   ox=x;oy=y;oz=z;C=cos(dir);S=sin(dir);H=size;n=0
-  const coat=family?0xbf5845:0x297f79,fold=family?0x994137:0x154654,border=family?0x673238:0x102d41,
-   band=family?0xffbf85:0x8dd7c1,inner=family?0xf1a56c:0x25495a
+  if(family)role=0
+  const bai=role===2,qing=role===1
+  const kit={cloth,stroke,body,orb,tube,quad,surface:x=>surface=x}
+  const coat=bai?0xf3f6ec:qing?0x32996c:family?0xbf5845:0x297f79,fold=bai?0xd8eeec:qing?0x215f48:family?0x994137:0x154654,border=bai?0x648698:qing?0x133b32:family?0x673238:0x102d41,
+   band=bai?0xa7d6e5:qing?0x80c59e:family?0xffbf85:0x8dd7c1,inner=family?0xf1a56c:0x25495a
   const stride=sin(phase)*amount,step=cos(phase)*amount,lean=.017+amount*(.048+.06*run),rise=.029*amount*cos(phase*2)+.004*sin(time*2.6)
   const waist=.97+rise,dy=rise-lean*lean*.43
   // Walking gait. Both soles compensate for the local slope of the arched planks.
@@ -112,7 +116,8 @@ export function traveller(){
    surface=0
   }
   const drapeDepth=.224+.186*abs(stride)+.071*run
-  if(family){
+  if(role) dress(bai,kit,{time,phase,amount,run,step,stride,rise,lean,dy,waist,wave})
+  else if(family){
   const hem=(family?.065:.266)+rise*.27,sw=.021*stride,tilt=.026*step,W=family?.363:.29,D=(family?.301:.215)+.13*abs(stride)+.044*run
   const rows=[[hem,W,D,-.03,sw,1,tilt],[hem+.026,W,D,-.03,sw,1,tilt],[hem+.089,W*.98,D,-.031,sw,1,tilt],[.602+rise*.41,.238,.173+D*.13,-.013,0,.8],[waist,.142,.112,0,0,.21]]
   for(let r of rows){r[1]*=.823;r[2]*=.871}
@@ -288,6 +293,7 @@ export function traveller(){
   surface=0
   }
   // Deep woven belt, clasp, jade pendant.
+  if(role===0){
   if(!family){
    surface=249
    body([[waist-.055,.162,.136,.004],[waist-.048,.166,.136,.004],[waist-.024,.166,.133,.004],[waist+.008,.164,.135,.004],[waist+.021,.165,.134,.004],[waist+.047,.156,.126,.005],[waist+.053,.156,.125,.004]],[gold,0x392533,border,0x943039,0x133644,gold],42)
@@ -330,6 +336,7 @@ export function traveller(){
   tube([.148+.012*step,waist-.211,.14],[.157+.019*step,waist-.316,.18],.01,.021,red)
   }
 
+  }
   for(let i of [-1,1]){
    const armed=i<0&&!family,sign=i===1?wave:0
    let A=[i*.16,1.298+dy,lean-.004]
@@ -359,6 +366,11 @@ export function traveller(){
      k[1]*=j<3?.682:j<7?.78:j===7?.785:j==8?.769:.712
      k[3]*=.75
     }
+    if(bai)for(let j=4;j<=12;j++){
+     const s=(j-4)/8
+     sleeve[j][1]*=1+.72*s
+     sleeve[j][3]+=.079*s
+    }
     // Ivory bracers and engraved bands against teal silk.
     const br=(t,u,r,s,c)=>tube(plus(cuff,fore,t),plus(cuff,fore,u),r,s,c,18)
     br(.012,.082,.045,.036,border)
@@ -372,7 +384,7 @@ export function traveller(){
     let v=plus(plus(c,U,L*sin(a)),V,L*cos(a))
     v[1]-=g*(1+.6*sin(a));return v
    },true,true,.032)
-   if(!family){
+   if(!family&&!bai){
     const a=unit(diff(E,A)),U=unit(cross(a,side)),V=cross(U,a)
     const P=(f,t)=>{
      const p=mix(A,E,f)
@@ -400,8 +412,10 @@ export function traveller(){
    tube(plus(cuff,fore,.001),P,.033,.031,skin,8)
    if(armed){
     // Closed scabbard held along the outside of the leading leg.
-    const D=unit([.055,.578+.08*step,1]),J=t=>plus(P,D,t)
+    const D=unit([role?.126:.055,.578+.08*step,1]),J=t=>plus(P,D,t)
     const section=(t,u,r,s,c,N=8)=>tube(J(t),J(u),r,s,c,N)
+    if(bai)foldedParasol(kit,{D,J,section,step,amount})
+    else{
     section(-.876,-.135,.017,.026,0x132834,14)
     for(let sig of [-1,1]){
      const outward=unit(cross(side,D))
@@ -438,6 +452,7 @@ export function traveller(){
     stroke([J(.151),plus(J(.154),[-.023,.01,.012]),loop],red,.004)
     orb(loop,.012,.017,.012,jade,6)
     tube(plus(loop,up,-.014),end,.008,.021,red,9)
+    }
     surface=0
     orb(plus(P,side,-.014),.029,.06,.052,skin)
     for(let j=0;j<4;j++){
@@ -459,7 +474,7 @@ export function traveller(){
     tube(plus(P,across,-.021),plus(plus(P,fore,.032),across,-.052),.015,.0085,skin)
    }
   }
-  if(!family){
+  if(!family&&!role){
    // A leather satchel carries the message. The sash and hair ties trail the gait.
    let strap=[[-.096,1.344+dy,.029+lean],[-.102,1.316+dy,-.057+lean],[-.076,1.276+dy,-.112+.86*lean],[.028,1.162+dy,-.129+.52*lean],[.132,waist,-.156]]
    ribbon(strap,[.017,.013,0],leather,-1,1)
@@ -491,10 +506,10 @@ export function traveller(){
   // Painted facial planes, from chin to temples. Feature curves follow the cheek,
   // rather than being tangent to a flat mask.
   let hz=lean*1.21+.013
-  ox+=H*S*hz;oz+=H*C*hz;oy+=H*(1.573+dy);H*=family?.924:.918;C=cos(dir+look);S=sin(dir+look)
+  ox+=H*S*hz;oz+=H*C*hz;oy+=H*((role?1.553:1.573)+dy);H*=family?.924:.918;C=cos(dir+look);S=sin(dir+look)
   if(!family){
-   sculpt??=portrait()
-   H=size*.792
+   const sculpt=heads[role]??=portrait(role)
+   H=size*(role?.826:.792)
    const {p,c,lids}=sculpt,base=n*3
    col.set(c,n*4)
    for(let j=0;j<p.length;j+=3){
@@ -511,6 +526,8 @@ export function traveller(){
     pos[j+1]+=H*lids[k+1]*close
     pos[j+2]+=C*dz
    }
+   if(role)tresses(bai,kit,{time,phase,amount,run})
+   else{
    // The queue flows from the crown in a shallow S. A travelling wave runs from root
    // to tip, lagging behind the stride. Closed loops use the locomotion phase.
    const pull=amount*(.185+.124*run)
@@ -565,6 +582,7 @@ export function traveller(){
    }
    surface=0
 
+   }
   }else{
   const face=[[-.121,.019,.033,.056],[-.112,.046,.054,.045],[-.092,.068,.073,.03],[-.063,.091,.096,.014],[-.032,.104,.111,.003],[.001,.109,.116,0],[.032,.107,.115,-.002],[.066,.112,.114,-.011],[.096,.099,.109,-.017],[.119,.07,.089,-.028],[.13,.043,.061,-.031]]
   body(face,[0xf6bc96,0xffc7a0,skin,skin,skin,skin,skin,skin,skin,skin],28)

@@ -14,6 +14,21 @@
 | --- | --- | --- |
 | [Guibian.mp4](work/next/Guibian.mp4) · 36 秒 | H.264 · 1920 × 816 · 24 帧每秒 · 864 帧 | 双声道 AAC · 48 kHz |
 
+## 青白 · 传说人物
+
+[![青白 · 小青与小白](work/next/QingBai.jpg)](work/next/QingBai-full.jpg)
+
+[小青动画模型](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Xiaoqing.glb)　·　[小白动画模型](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Xiaobai.glb)　·　[查看全身造型](work/next/QingBai-full.jpg)
+
+小青和小白是取材于民间故事《白蛇传》的原创造型，为长卷漫游增添了一段想象中的相遇。小青梳双环髻，翠色窄袖，手持入鞘的剑。小白簪栀子花，披水色长绸，握着收起的纸伞。两位传说人物仅在图鉴和可玩漫游中登场。《归汴》、角色短片和原有八人合模仍保留青衣剑客。
+
+| 角色 | 顶点 | 三角面 | 动画 |
+| --- | ---: | ---: | --- |
+| [小青](work/next/Xiaoqing.glb) | 42,959 | 71,336 | 行走、快跑、挥手、呼吸 |
+| [小白](work/next/Xiaobai.glb) | 47,076 | 78,509 | 行走、快跑、挥手、呼吸 |
+
+进入[人物图鉴](work/next/figures.html)后，点下方姓名即可在三位可控角色之间对比同一视角和动作。点「入画行走」带当前角色到虹桥。行走中点画面上方的「剑客」「小青」「小白」或按 C 键，可原地换人。立体脸型、发髻、衣饰及道具均由工程生成，详见 [legend.js](work/next/legend.js)。
+
 ## 青衣剑客与汴京人物
 
 [![青衣剑客 · 近景与全身](work/next/hero.jpg)](work/next/Traveller.glb)
@@ -30,7 +45,7 @@
 
 [Figures.glb](work/next/Figures.glb) 收录八位人物的静态造型。每人脚下有独立原点，可在 Blender 中逐一移动、转向。配角沿用城中人物的造型代码，服色与姿势为图鉴单独选配。
 
-本次更新重拍了影片中与主角相关的 522 帧，沿用原有配乐和剪辑节奏。长卷漫游、人物图鉴与电影共用[头部造型](work/next/xia-head.js)及[服饰与动作](work/next/traveller.js)代码。市井人物的衣帽和姿态定义在 [parts/people.js](work/next/parts/people.js)。
+青衣剑客版重拍了影片中与主角相关的 522 帧，沿用原有配乐和剪辑节奏。长卷漫游、人物图鉴与电影共用[头部造型](work/next/xia-head.js)及[服饰与动作](work/next/traveller.js)代码。市井人物的衣帽和姿态定义在 [parts/people.js](work/next/parts/people.js)。
 
 ## 看电影，或自己走一遍
 
@@ -39,6 +54,8 @@
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory work/next
 ```
+
+[近看小青](http://127.0.0.1:8000/figures.html#qing)　·　[近看小白](http://127.0.0.1:8000/figures.html#bai)　·　[小青登桥](http://127.0.0.1:8000/#walk-qing)　·　[小白登桥](http://127.0.0.1:8000/#walk-bai)
 
 [近看青衣剑客](http://127.0.0.1:8000/figures.html#face)　·　[从虹桥开始步行](http://127.0.0.1:8000/#walk)　·　[俯瞰全城](http://127.0.0.1:8000/#all)　·　[看桥下的船](http://127.0.0.1:8000/#underarch)
 
@@ -81,24 +98,28 @@ python3 build.py
 
 ### 人物与动作
 
-在 `work/next` 中执行下列命令，重建角色图鉴、八人合模和动画文件，检查 4 条动画及 3 座桥的行走路径。图鉴页面的字形从附带的字体中提取。
+在 `work/next` 中执行下列命令，重建十人图鉴、原八人合模和三个独立动画文件，检查 12 条动画及 3 座桥的行走路径。图鉴页面的字形从附带的字体中提取。
 
 ```sh
 python3 -m pip install fonttools
 python3 portraits.py
 ../node_modules/.bin/esbuild actor.js --platform=node --bundle --outfile=tests/walk/actor.cjs
-node tests/walk/actor.cjs
-node qa/player.mjs
+for role in traveller qing bai
+do
+  node tests/walk/actor.cjs "$role"
+  node qa/player.mjs "$role"
+done
 bash qa/walk.sh
 python3 build.py
 ```
 
-[红梅团扇和书册](work/next/portrait-details.js) 是图鉴与八人合模中的近景道具。在装有 Chromium 的 Linux 环境中，可用图鉴的灯光和字体重绘两张海报。主角图直接渲染动画网格，八人合照读取 `Figures.glb`。
+[红梅团扇和书册](work/next/portrait-details.js) 是图鉴与八人合模中的近景道具。在装有 Chromium 的 Linux 环境中，可用图鉴的灯光和字体重绘人物海报和青白双人像。主角图直接渲染动画网格，八人合照读取 `Figures.glb`。
 
 ```sh
 python3 -m pip install playwright
 python3 hero-poster.py
 python3 cast-poster.py
+python3 legend-poster.py
 ```
 
 安装 FFmpeg 后，执行 `python3 hero-poster.py --film` 可以重新渲染 [Swordswoman.mp4](work/next/Swordswoman.mp4)。[reel.js](work/next/reel.js) 用一段连续镜头展示侧脸、行走时的全身和最后的挥手。配乐节选自《归汴》。使用 `--proof` 可在 `tests/portraits` 查看九个关键画面。

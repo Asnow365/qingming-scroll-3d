@@ -26,7 +26,7 @@ return stats
 (temp/'sample.js').write_text(src)
 font=TTFont('../brush.ttf',recalcTimestamp=False)
 s=subset.Subsetter()
-s.populate(text='归汴青衣剑客清明宋代汴京人物持扇仕女书生绛衫挑夫童子守卫小娘子旅人阿娘群像提篮行商街市')
+s.populate(text='白蛇传雨双姝湖畔小青小白归汴青衣剑客清明宋代汴京人物持扇仕女书生绛衫挑夫童子守卫小娘子旅人阿娘群像提篮行商街市')
 s.subset(font)
 font.flavor='woff'
 font.save(temp/'letters.woff')
