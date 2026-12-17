@@ -410,11 +410,11 @@ function save(blob,name){
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),45000)
 }
-for(let a of $all('#save a,#capture'))a.insertAdjacentHTML('beforeend',$('get').querySelector('svg').outerHTML)
+for(let a of $all('#save a:not(#watchFile):not(#castFile),#capture'))a.insertAdjacentHTML('beforeend',$('get').querySelector('svg').outerHTML)
 $('scrollFile').href=$('models').querySelector('img').src
 $('htmlFile').href=location.href.split('#')[0]
 $('mini').querySelector('img').src=$('scrollFile').href
-if(location.protocol==='file:'||location.protocol==='blob:')for(let k of ['printFile','blendFile','photosFile','filmFile'])$(k)?.remove()
+if(location.protocol==='file:'||location.protocol==='blob:')for(let k of ['printFile','blendFile','photosFile','filmFile','shortFile','sourceFile','watchFile','playerFile','castFile'])$(k)?.remove()
 $('modelFile').href='Qingming.glb'
 if(location.protocol==='file:'||location.protocol==='blob:')$('modelFile').onclick=e=>{e.preventDefault();save(serialize(),'清明上河图.glb')}
 $('capture').onclick=()=>{if(!st)return;resize(false);st.draw(now,stamp*.001,mapMode?atlasWidth:0);el.toBlob(blob=>{if(blob)save(blob,(mapMode?'全城鸟瞰':stops[cur][0])+'.png')});$('save').close()}

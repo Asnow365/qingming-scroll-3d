@@ -624,10 +624,10 @@ function house(x,z,w,d,a=0,opt={}){
 }
 
 // Miniatures for the Bian River scroll. The local forward axis is +Z.
-const robes=[0xac4c32,0x9b5138,0xd29a67,0x745947,0xb4a083,0xf5deb4,0x3e6870,0x557478,0x354c50,0x39495c,0x865e42,0x889267,0x958064,0xcdb28b,0x688785,0xebddbf,0x857578]
+const robes=[0xb74935,0x954337,0xda9a42,0x805a4a,0xb9aa89,0xf5deb4,0x477c77,0x678f96,0x384f56,0x374f68,0xa26a49,0x99ad82,0x977d62,0xcfb287,0x7a9f87,0xeee1c5,0x91768e]
 const pLinen=[0xd5c5a0,0xd9ad7e,0x89959a,0xd7be94,0xeee0c1,0xb99a7a,0xb4b29b]
 const pSash=[0x61392b,0x984534,0x443730,0x37484b,0x3a3232]
-const pSKIN=[0xd89f71,0xf0bc89,0xe1a977,0xefbc90,0xd79568]
+const pSKIN=[0xdea377,0xf0bc89,0xe7ad80,0xefbc90,0xdd9e71]
 const pHair=0x292728, pBoot=0x362c28
 const pMix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u)
 const pToParent=(x,y,z,a,s)=>q=>[x+s*(q[0]*cos(a)+q[2]*sin(a)),y+s*q[1],z+s*(q[2]*cos(a)-q[0]*sin(a))]
@@ -684,69 +684,156 @@ function basket(x,y,z,s,c=reed){
   }
  })
 }
-function pHead(look,chin,skin,hair,hat,fem,kid,beard){
- group(0,1.496,chin,look,kid?1.175:1,()=>{
-  // Chin, brow and cheek bones. Half the back of the head is dark hair.
-  let m=hat==='bald'
-  pShell([[-.095,.051,.053,.026],[-.041,.107,.113,.015],[.075,.111,.124,.003],[.13,.102,.116,-.012]],skin,8,false,false)
+// Oblong cheeks, drawn brows, folded hair and Song-style headwear.
+// Variant indices depend on placement and consume no scene randomness.
+function pHead(look,chin,skin,hair,hat,fem,kid,beard,id){
+ group(0,1.496,chin,look,kid?1.157:1,()=>{
+  let monk=hat==='bald',old=hair!==pHair,slim=fem?.935:kid?1.055:1
+  let rose=fem?0xb94d3e:0x975343,brow=old?0x655a4d:0x3d2a22,lip=fem?.024:.028
+  const cheek=[[-.108,.034,.046,.046],[-.084,.072,.081,.031],[-.038,.102,.111,.018],[.012,.113,.122,.007],[.077,.112,.125,.002],[.132,.091,.099,-.005],[.161,.05,.062,-.008]]
+  pShell(cheek.map(([y,x,z,w])=>[y,x*slim,z,w]),[tint(skin,.93),skin,skin,skin,skin,skin],12,monk,true)
   for(let i of [-1,1]){
-   let g=(x,y,z)=>[x*i,y,z]
-   tri(g(.016,.028,.126),g(.073,.034,.106),g(.046,.021,.118),hair)
-   tri(g(.016,.006,.129),g(.072,.011,.108),g(.041,-.006,.121),0x39291e)
-   tri(g(.107,.027,.007),g(.135,.005,.003),g(.105,-.049,.019),tint(skin,.93))
-   tri(g(.112,.039,.013),g(.105,-.044,.019),g(.11,.006,-.041),skin)
-   tri([0,.011,.131],g(.019,-.029,.125),[0,-.027,.154],tint(skin,i>0?.87:1.05))
-   if(!m)quad(g(.079,.089,.095),g(.117,.103,.006),g(.11,-.015,.019),g(.096,.041,.057),hair)
+   let g=(x,y,z)=>[x*i*slim,y,z]
+   // The lid and iris rest on the same two cheek facets.
+   let e=kid?.004:fem?.002:0
+   tri(g(.018,.03,.126),g(.055,.041,.115),g(.047,.032,.118),brow)
+   tri(g(.055,.041,.115),g(.083,.031,.094),g(.047,.032,.118),brow)
+   quad(g(.016,.005,.127),g(.044,.014+e,.121),g(.071,.011,.104),g(.043,-.006-e,.121),0xffe3bc)
+   tri(g(.015,.004,.128),g(.042,.017+e,.122),g(.047,.011+e,.121),brow)
+   quad(g(.042,.017+e,.122),g(.078,.015,.1),g(.064,.009,.11),g(.044,.009,.122),brow)
+   quad(g(.032,.011+e,.125),g(.052,.011+e,.12),g(.05,-.005-e,.12),g(.034,-.004-e,.125),0x342420)
+   tri(g(.035,.009,.126),g(.042,.009,.125),g(.036,.003,.126),paper)
+   tri([0,.016,.13],g(.015,-.029,.128),[0,-.025,fem?.147:.152],tint(skin,i>0?.93:1.04))
+   tri(g(.015,-.029,.128),[0,-.034,.13],[0,-.025,fem?.147:.152],tint(skin,.77))
+   tri([0,-.054,.127],g(.01,-.049,.126),g(lip,-.051,.121),rose)
+   tri([0,-.054,.127],g(lip,-.051,.121),[0,-.062,.123],rose)
+   orb(...g(.111,-.001,.006),.018,.033,.026,tint(skin,.97),5,3)
+   if(fem&&!kid){
+    rod(...g(.119,-.025,.011),...g(.117,-.056,.014),.004,gold,.003,3)
+    orb(...g(.117,-.063,.014),.009,.013,.009,paper,4,2)
+   }
+   if(beard)quad([0,-.037,.132],g(.035,-.041,.125),g(.061,-.07,.1),g(.026,-.049,.129),hair)
   }
-  tri([-.03,-.052,.126],[.03,-.052,.126],[0,-.063,.121],fem?0xa23c31:0x8e4e3a)
-  if(beard){
-   for(let i of [-1,1])tri([0,-.038,.134],[.053*i,-.057,.123],[.026*i,-.041,.131],hair)
-   if(beard===2)tri([-.036,-.082,.105],[.036,-.082,.105],[0,-.18,.126],hair)
+  if(beard===2||old&&!monk){
+   pShell([[-(old?.226:.166),.009,.009,.113],[-.119,.035,.03,.094],[-.086,.047,.043,.073]],hair,6,false)
   }
-  pShell([[.071,.116,.13,.002],[.135,.112,.118,-.011],[.175,.067,.068,-.009]],m?skin:hair,8)
-  if(!m)for(let i of [-1,1]){
-   let arc=(j,y,h)=>[.123*i*sin(j),y,-.011+.134*cos(j)*h]
-   for(let j=0;j<3;j++){
-    let t=1.16+j*.66
-    quad(arc(t,.11,1.05),arc(t+.66,.11,1.05),arc(t+.66,-.043,.85),arc(t,-.043,.85),hair)
+  if(!monk){
+   // A swept hairline follows the temples and dips to the nape.
+   const cap=(j,n)=>{
+    let a=T*j/14,w=cos(a),v=rampHair(w),r=sin(a)
+    let [y,x,d,z,t]=[
+     [.077-.137*(1-v)-.009*cos(a*3),.111,.131,-.009,0],
+     [.114-.066*(1-v),.124,.143,-.008,.105],
+     [.164-.031*(1-v),.09,.107,-.008,.26],
+     [.182,.045,.051,-.019,.38]][n]
+    return [sin(a+t)*x*slim,y,z+cos(a+t)*d+(n?0:.01*v)]
+   }
+   function rampHair(q){return min(1,max(0,(q+.029)*1.65))}
+   for(let j=0;j<14;j++){
+    const color=tint(hair,[1,1.134,.921,1.08][j%4])
+    for(let n=0;n<3;n++)quad(cap(j,n),cap(j+1,n),cap(j+1,n+1),cap(j,n+1),color)
+    tri(cap(j,3),cap(j+1,3),[0,.188,-.021],hair)
+   }
+   for(let i of [-1,1]){
+    tri([.071*slim*i,.083,.098],[.11*slim*i,.049,.051],[.102*slim*i,-.029,.059],hair)
+    tri([.039*slim*i,.091,.128],[.105*slim*i,.043,.07],[.099*slim*i,.017,.071],hair)
    }
   }
   if(hat==='straw'){
-   pShell([[.084,.314,.308],[.099,.314,.308],[.217,.093,.089],[.227,.061,.058]],[0x906533,0xd7b878,0xa67844],12)
-   for(let i of [-1,1])tri([i*.123,.105,-.007],[i*.156,.097,.021],[0,-.146,.075],stain)
+   pShell([[.079,.309,.306],[.093,.311,.31],[.217,.091,.091],[.233,.049,.047]],[0x86542f,0xe2be78,0x956034],12)
+   for(let i=0;i<12;i++){
+    let a=T*i/12
+    tri([.051*sin(a),.232,.051*cos(a)],[.309*sin(a+.02),.097,.308*cos(a+.02)],[.309*sin(a),.097,.308*cos(a)],0xb3894c)
+   }
+   for(let i of [-1,1])tri([i*.117,.105,.007],[i*.142,.097,.029],[0,-.136,.089],stain)
   }else if(hat==='futou'||hat==='official'||hat==='guard'){
-   let c=hat==='guard'?0x483d36:hair
-   pShell([[.059,.127,.141],[.109,.137,.144],[.198,.121,.129,-.023],[.225,.083,.079,-.037]],
-    [tint(c,1.31),c,c],7)
+   const high=hat==='official',c=hat==='guard'?0x4b4338:0x2a2a2c
+   pShell([[.054,.127,.147],[.082,.133,.15],[.144,.124,.144,-.013],[.203,.105,.111,-.033],[.216,.067,.073,-.041]], [tint(c,1.35),c,c,c],10)
    for(let i of [-1,1]){
-    let L=hat==='official'?.41:hat==='guard'?.133:.18,H=hat==='official'?.096:-.014
-    quad([i*.062,.103,-.097],[i*.084,.148,-.11],[i*L,H+.033,-.22],[i*L,H,-.22],c)
-    if(hat!=='official')tri([i*.081,.136,-.105],[i*L,H+.033,-.22],[i*(L+.012),H-.086,-.224],c)
+    let L=high?.386:hat==='guard'?.143:.188,H=high?.104:-.017
+    quad([i*.062,.103,-.097],[i*.084,.148,-.11],[i*L,H+.03,-.194],[i*L,H,-.194],c)
+    if(!high)tri([i*.081,.136,-.105],[i*L,H+.03,-.19],[i*(L+.012),H-.073,-.196],c)
    }
   }else if(hat==='wrap'){
-   pShell([[.061,.123,.14],[.097,.135,.147],[.148,.111,.129,-.009]],[0xd6b890,0xf5e3bf],7)
-   for(let j of [-1,1])tri([-.042,.147,-.108],[.04,.129,-.128],[j*.081,-.098,-.166],cream)
-  }else if(!m){
+   pShell([[.065,.127,.144],[.096,.134,.154],[.152,.118,.138,-.013],[.188,.074,.077,-.031]],[0xc6ad87,0xeddfbf,0xffe9c4],9)
+   for(let j of [-1,1])tri([-.042,.147,-.12],[.04,.129,-.149],[j*.081,-.098,-.17],cream)
+  }else if(!monk){
    if(kid){
-    for(let i of [-1,1])orb(i*.084,.151,-.008,.061,.062,.061,hair,5,3)
-   }else{
-    orb(0,.19,-.049,fem?.105:.066,fem?.105:.068,.074,hair,6,3)
-    if(fem){
-     rod(-.124,.193,-.046,.159,.215,-.046,.013,0xc99c48,.012,3)
-     orb(.133,.215,-.046,.037,.037,.037,lac,4,2)
-     tri([.12,.197,-.046],[.141,.197,-.046],[.126,.092,-.038],gold)
+    for(let i of [-1,1]){
+     orb(i*.083,.157,-.029,.056,.053,.056,hair,6,3)
+     tri([i*.108,.14,-.087],[i*.078,.126,-.079],[i*.137,.028,-.111],lac)
     }
+   }else if(fem){
+    const y=[.208,.178,.141][id%3],z=[-.055,-.09,-.134][id%3]
+    orb(0,y,z,.109,.082,.081,hair,8,4)
+    rod(-.127,y-.018,z,.136,y+.022,z,.009,gold,.006,4)
+    const hue=[lac,0xdf9762,0xf7e8c4,0x9cc4ac][id%4]
+    for(let i=0;i<5;i++)orb(.092+.022*cos(i*T/5),y+.008+.022*sin(i*T/5),z+.041,.018,.017,.019,hue,4,2)
+    orb(.092,y+.008,z+.059,.012,.012,.013,gold,5,2)
+    for(let j of [0,1]){
+     rod(.129+j*.015,y+.016,z,.13+j*.015,y-.09-j*.028,z,.0034,0xd7ac53,.003,3)
+     orb(.13+j*.015,y-.09-j*.028,z,.007,.01,.007,cream,4,2)
+    }
+   }else{
+    pShell([[.159,.051,.049,-.036],[.193,.06,.058,-.039],[.211,.06,.059,-.039],[.241,.057,.059,-.046],[.261,.032,.035,-.047]],[hair,id%2?0xb79960:0x9d5d36,hair,hair],7)
+    rod(-.089,.202,-.048,.076,.216,-.048,.006,stain,.004,3)
    }
   }
  })
 }
-function pSleeve(a,b,c,clothColor,trim,skin,wide){
- let Q=pMix(c,b,.185),R=pMix(c,b,.3)
- beam(a,b,.097,clothColor,wide?.145:.093,5)
- beam(b,R,wide?.139:.103,clothColor,wide?.151:.101,5)
- beam(R,Q,wide?.153:.105,trim,wide?.149:.096,5)
- beam(pMix(c,b,.27),c,.051,skin,.05,4)
- orb(...c,.052,.058,.059,skin,5,2)
+// Draped sleeves follow one continuous bent centre line. Parallel transport
+// avoids twisting the cuff when figures reach across their body.
+function pSleeve(a,b,c,body,trim,skin,wide,fem){
+ const minus=(A,B)=>A.map((x,i)=>x-B[i]),dot=(A,B)=>A.reduce((s,v,j)=>s+v*B[j],0)
+ const unit=v=>{let l=Math.hypot(...v)||1;return v.map(t=>t/l)}
+ const cross=([x,y,z],[v,w,d])=>[y*d-z*w,z*v-x*d,x*w-y*v]
+ let side=Math.sign(a[0]),k=wide?(fem?1:1.04):.83
+ let sag=(wide?.109:.038)*Math.min(1,Math.hypot(c[2]-b[2],c[0]-b[0])*4+.15)
+ let sh=[a[0]*.72,a[1]+.034,a[2]]
+ let rows=[
+  [sh,.067,0,body],
+  [pMix(a,b,.087),.108,.004,body],
+  [pMix(a,b,.77),.123,.64*sag,body],
+  [b,.133,.98*sag,body],
+  [pMix(b,c,.26),.128,sag,body],
+  [pMix(b,c,.634),.121,sag*.91,body],
+  [pMix(b,c,.727),.124,sag*.88,trim],
+  [pMix(b,c,.727),.08,.027,tint(trim,.68)],
+  [pMix(b,c,.802),.069,.014,0xf4e5c7],
+  [pMix(b,c,.823),.042,0,0xd5c2a1],
+  [pMix(b,c,.964),.047,0,skin],
+  [pMix(b,c,1.057),.046,0,skin],
+  [pMix(b,c,1.175),.029,0,tint(skin,.962)],
+ ]
+ let u=[1,0,0],prev,axis=[0,-1,0]
+ for(let j=0;j<rows.length;j++){
+  let [o,r,drop,t]=rows[j]
+  if(j<=4){
+   axis=unit(minus(rows[j+1][0],rows[Math.max(j-1,0)][0]))
+   if(Math.abs(dot(axis,u))>.983)u=Math.abs(axis[2])<.85?[0,0,1]:[0,1,0]
+   const d=dot(u,axis);u=unit(minus(u,axis.map(t=>t*d)))
+  }
+  const v=cross(axis,u),points=[]
+  for(let m=0;m<7;m++){
+   let ang=T*m/7,dx=cos(ang),dy=sin(ang)*(j>8?.76:1),scale=j<8?k:1
+   let q=o.map((w,i)=>w+scale*r*(dx*u[i]+dy*v[i]))
+   q[1]-=drop*(1-.48*(dx*u[1]+dy*v[1]))
+   points.push(q)
+  }
+  for(let m=0;m<7;m++){
+   let f=(m+1)%7
+   if(prev)quad(prev[m],prev[f],points[f],points[m],t)
+   if(j===rows.length-1)tri(points[m],points[f],pMix(b,c,1.217),skin)
+  }
+  prev=points
+ }
+ let thumb=pMix(b,c,.991);thumb[0]-=.034*side;thumb[1]+=.023
+ orb(...thumb,.024,.027,.026,tint(skin,1.02),4,2)
+ let fold=pMix(b,c,1.023),v=cross(axis,u)
+ for(let j of [-1,1]){
+  let g=fold.map((w,i)=>w+j*.015*u[i]+.035*v[i])
+  tri(g,g.map((w,i)=>w+.004*u[i]),g.map((w,i)=>w+.047*axis[i]-.008*v[i]),tint(skin,.74))
+ }
 }
 function pFan(q,c=paper){
  let [x,y,z]=q
@@ -767,10 +854,11 @@ function human(x,y,z,a=0,mode='',outfit,opts={}){
  if(!pose||pose==='woman')pose=pick(['walk','walk','walk','walk','rest','talk','greet','talk','idle'])
  let sit=pose==='sit',kneel=pose==='kneel',ride=pose==='ride',low=sit||kneel
  let size=opts.size??(kid?r(.58,.755):r(.932,1.056))
- let cl=outfit??(fem?pick([0x9c4033,0xba7462,0xdaaa84,0x56817f,0xc4cdb1,0xbd5643,0xd99c84]):workman?pick(pLinen):guard?pick([0x643227,0x435960]):monk?0xab7941:noble?pick([blue,cream,0xbb8d74,0x688585,0xd5be99]):pick(robes))
+ let cl=outfit??(fem?pick([0xb8553a,0x9a749d,0xe6ad7b,0x69a698,0xb7c9a1,0xce6649,0xe2aa8f]):workman?pick(pLinen):guard?pick([0x643227,0x435960]):monk?0xab7941:noble?pick([blue,cream,0xbb8d74,0x688585,0xd5be99]):pick(robes))
  let skin=pick(pSKIN),sash=pick(pSash),leg=pick(pLinen),hair=(!kid&&!fem&&!guard&&r()<.073)?0x79736d:pHair
  let hat=opts.hat||(monk?'bald':guard?'guard':fem||kid?'bun':noble?pick(['futou','official']):workman?pick(['bun','wrap','wrap','straw','straw','bun']):pick(['bun','wrap','futou','futou','bun','straw','bun','futou']))
  let look=opts.turn??r(-.43,.43),beard=opts.beard??(kid||fem||monk?0:pick([0,0,0,1,2]))
+ if(fem||kid)skin=[0xf8ccb1,0xffd8ba,0xf4c49e,0xffd3b2][stats.people%4]
  let short=workman||guard||kid||!noble&&!fem&&!monk&&r()<.34
  let waist=low?.57:.905
  let lean=opts.lean??(pose==='bow'?.406:pose==='look'?.271:oar||pose==='porter'||pose==='vendor'?.197:pose==='pull'?-.144:workman?.085:r(-.03,.072))
@@ -790,30 +878,64 @@ function human(x,y,z,a=0,mode='',outfit,opts={}){
     if(workman)beam(pMix(knee,ankle,.48),ankle,.095,0x59483a,.071,5)
    }else beam(knee,ankle,.071,leg,.064,4)
    let [xx,yy,zz]=ankle
-   orb(xx,yy-.035,zz+(kneel?-.051:.046),.081,.074,.15,pBoot,5,3)
+   group(xx,yy-.095,zz+(kneel?-.051:.046),kneel?p:0,1,()=>pShell([[.003,.075,.144],[.023,.081,.151],[.076,.077,.142],[.123,.061,.078,-.043]],[0x857057,pBoot,pBoot],7,true,true))
   }
   // Inner skirt pleats and overcoat. Thin binding follows the bottom hem.
   let lowY=ride?.584:low?.15:short?r(.436,.613):r(.109,.176)
-  let rad=ride?.41:low?.284:short?.259:fem?.326:.29,rz=ride?.264:low?.29:.17+abs(stride)*.61,offset=low?.227:-.024
-  let skirt=fem?pick([0x914133,0x4a6566,0x68574a,0xb57651,0x4a555e]):cl
-  let trim=guard?0x9a7147:short?tint(cl,.79):tint(cl,.70)
-  pShell([[lowY,rad,rz,offset,0,.096],[lowY+.033,rad-.006,rz-.003,offset,0,.092],[waist-.12,.203,.151,0,0,.034,.075],[waist,.172,.135]], [tint(skirt,.72),skirt,skirt],fem?14:10,false,true)
-  // Wrapped coat, throat and belt.
-  pShell([[waist-.042,.184,.141],[1.24+dh,.213,.152,shoulderZ*.78],[1.33+dh,.211,.115,shoulderZ],[1.369+dh,.102,.09,shoulderZ]],cl,8)
-  let lapel=fem?0xfbe2ba:pick([cream,0xe0c999,tint(cl,.57)])
-  const mid=[0,1.184+dh,.162+shoulderZ*.74]
-  pBand([.087,1.376+dh,.061+lean],mid,.024,lapel)
-  pBand([-.087,1.376+dh,.061+lean],mid,.023,lapel)
-  pBand(mid,[.132,waist+.034,.11+lean*.12],.022,lapel)
-  pShell([[waist-.033,.192,.147],[waist+.041,.195,.148,lean*.112]],sash,8,false)
-  if(mode==='vendor'||mode==='farmer'||mode==='porter'){
-   quad([-.135,waist-.026,.138],[.135,waist-.026,.138],[.178,.488,.253],[-.178,.488,.253],0x43585c)
-  }else if(!low&&!ride){
-   tri([.076,waist+.024,.155],[.132,waist+.002,.147],[.174,waist-.254,.199],sash)
-   tri([.078,waist+.01,.154],[.126,waist-.019,.159],[.071,waist-.321,.204],tint(sash,.83))
+  let id=stats.people
+  let rad=ride?.412:low?.289:short?.249:fem?.331:.292,rz=ride?.274:low?.314:.191+abs(stride)*.62,offset=low?.211:-.024
+  let skirt=fem?pick([0xb0523a,0x416a69,0x82738a,0xd39146,0x49627a]):cl
+  let trim=guard?0x9a7147:short?tint(cl,.701):tint(cl,.632)
+  let accent=fem?0xf6ddb5:noble?0xd9b77b:trim
+  let bottom=waist-.129,width=fem?.164:.183,swivel=low||ride?0:stride*.152
+  let rings=[[lowY,rad,rz,offset,swivel,.072,-.05],[lowY+.017,rad,rz,offset,swivel,.072,-.05],
+   [lowY+.041,rad*.993,rz*.991,offset,swivel,.07,-.04],
+   [pMix([lowY],[bottom],.66)[0],rad*.47+.113,rz*.47+.091,offset*.49,swivel*.41,.049,.039],
+   [bottom,.205,.157,0,0,.035,.095],[waist,width,.141]]
+  pShell(rings,[trim,accent,skirt,skirt,skirt],fem?16:12,false,true)
+  if(fem&&!ride&&!low){
+   // The long open beizi hangs over a contrasting pleated skirt.
+   const outer=(j,h)=>{
+    let [u,w,d,z=0,x=0]=rings[h],theta=.43+.12*(5-h)/5+j/12*(T-.86-.24*(5-h)/5)
+    return [x+sin(theta)*(w+.012),u+.035*(1-h/5),z+cos(theta)*(d+.016)]
+   }
+   for(let j=0;j<12;j++)for(let l of [1,3,4]){
+    let k=l===1?3:l+1
+    quad(outer(j,l),outer(j+1,l),outer(j+1,k),outer(j,k),j===0||j===11?tint(cl,.882):cl)
+    if(j===0||j===11){
+     let a=j===0?0:12
+     quad(outer(a,l),outer(a,l).map((v,i)=>v+(i===0?.025*(j?1:-1):0)),outer(a,k).map((v,i)=>v+(i===0?.025*(j?1:-1):0)),outer(a,k),trim)
+    }
+   }
   }
-  rod(0,1.325+dh,shoulderZ,0,1.455+dh,headZ,.071,skin,.066,6)
-  group(0,dh,0,0,1,()=>pHead(look,headZ,skin,hair,hat,fem,kid,beard))
+  // Overlapping cross collar, silk inner edge, flat cloth waist tie.
+  let chest=fem?.189:.203
+  pShell([[waist-.059,width+.012,.142],[waist+.069,width,.139,lean*.108],[1.186+dh,chest,.148,lean*.701],[1.279+dh,chest+.008,.129,lean*.935],[1.331+dh,.159,.108,lean],[1.361+dh,.092,.091,lean]],cl,10)
+  let lapel=fem?0xffe9ca:pick([cream,0xe5d2af,tint(cl,.61)])
+  let turn=[0,1.161+dh,.158+lean*.69]
+  for(let side of [-1,1]){
+   let collar=[[side*.08,1.376+dh,.056+lean],[side*.089,1.324+dh,.105+lean],[side*.052,1.249+dh,.147+lean*.856],turn]
+   if(side<0)collar.push([.088,1.053+dh*.63,.137+lean*.338],[width*.81,waist+.033,.09+lean*.091])
+   for(let j=1;j<collar.length;j++){
+    let a=collar[j-1],b=collar[j]
+    pBand(a,b,.036,trim)
+    let edge=q=>[q[0]-.011*side,q[1]+.006,q[2]+.006+(side<0?.004:0)]
+    pBand(edge(a),edge(b),.017,lapel)
+   }
+  }
+  pShell([[waist-.041,width+.026,.161],[waist-.027,width+.026,.161],[waist+.028,width+.019,.158,lean*.072],[waist+.041,width+.019,.157,lean*.096]],[tint(sash,.862),sash,tint(sash,1.17)],10,false)
+  if(mode==='vendor'||mode==='farmer'||mode==='porter'){
+   quad([-.126,waist-.026,.145],[.126,waist-.026,.145],[.157,.494,.212],[-.157,.494,.212],0x43585c)
+  }else if(!low&&!ride){
+   orb(.091,waist,.143,.036,.033,.031,sash,5,2)
+   for(let j of [-1,1]){
+    let a=[.091,waist,.152],b=[.097+.021*j,waist-.169,.166],e=[.102+.041*j,waist-.278-.055*j,.198]
+    pBand(a,b,.018,sash);pBand(b,e,.017,tint(sash,.913))
+    if(fem||noble)orb(...e,.014,.018,.014,j<0?gold:0x98b093,4,2)
+   }
+  }
+  rod(0,1.322+dh,shoulderZ,0,1.455+dh,headZ,fem?.058:.069,skin,fem?.052:.06,7)
+  group(0,dh,0,0,1,()=>pHead(look,headZ,skin,hair,hat,fem,kid,beard,id))
   if(opts.mantle){
    const c=opts.mantle
    // A cloth travelling hood, open over the face and draped down the back.
@@ -862,11 +984,12 @@ function human(x,y,z,a=0,mode='',outfit,opts={}){
   if(opts.hands)hands=opts.hands
   result=hands.map(pToParent(x,y,z,a,size))
   for(let i of [-1,1]){
-   let sh=[i*.177,1.271+dh,lean],hand=hands[i>0?1:0],dist=Math.hypot(...sh.map((v,j)=>hand[j]-v))
-   let elbow=pMix(sh,hand,.51),slack=sqrt(max(0,.319**2-dist**2*.25))
-   elbow[1]-=slack*.977;elbow[0]+=i*(slack*.506+.033)
-   if(pose==='walk'){elbow[2]-=.061}
-   pSleeve(sh,elbow,hand,cl,trim,skin,!short)
+   let sh=[i*(fem?.169:.183),1.259+dh,lean],hand=hands[i>0?1:0],dist=Math.hypot(...sh.map((v,j)=>hand[j]-v))
+   let vec=hand.map((v,j)=>(v-sh[j])/(dist||1)),aim=[i*.69,-.841,-.574]
+   let proj=aim.reduce((v,u,j)=>v+u*vec[j],0),axis=aim.map((v,j)=>v-proj*vec[j])
+   let slack=sqrt(max(0,.289**2-dist**2*.25)),length=Math.hypot(...axis)||1
+   let elbow=pMix(sh,hand,.5).map((q,j)=>q+axis[j]*slack/length)
+   pSleeve(sh,elbow,hand,cl,trim,skin,!short,fem)
   }
   if(pose==='pole'||pose==='farmer'){
    // The split bamboo stays on one shoulder. Rope loops actually reach the baskets.
