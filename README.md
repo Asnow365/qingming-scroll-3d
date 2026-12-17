@@ -12,65 +12,6 @@
 
 [下载完整汴京 GLB（不含姐妹角色）](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb) · [制作脚本与重制说明](work/next/lotus/#本地重制)
 
-## 汴月双锋 · 原三维版
-
-[**下载《汴月双锋》MP4**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades.mp4)　·　[**下载全城与双人对练 GLB**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades-City.glb)　·　[仅下载双人动作 GLB](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades.glb)　·　[完整工程 ZIP](https://github.com/Asnow365/qingming-scroll-3d/archive/refs/heads/main.zip)
-
-[![虹桥上空，姐妹双剑相接](work/next/TwinBlades.jpg)](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades.mp4)
-
-妹妹小青在虹桥拔剑，姐姐小白从城楼跃下。入夜，一剑落空，白衣反手一托，青衣借势腾空。二人回望，才一同转向汴河。
-
-这部 36 秒无对白短片在连续的三维汴京里取景。画幅 1920 × 816，24 帧每秒，共 864 帧。H.264 视频，48 kHz AAC 立体声。配乐、瓦面轻响、破风声和江上水声均由程序合成。
-
-### 从试剑到合剑
-
-| 时间 | 动作和机位 |
-| --- | --- |
-| 5.6 秒 | 小青跨步下压，桥面横移镜头保留双脚与剑锋 |
-| 9.5 秒 | 小白先沉后挑，蹬离城楼。镜头跟过屋檐，拉开见汴河 |
-| 14.65 秒与 18.75 秒 | 夕照下交剑，月色下踏瓦借力，脚下先收再放 |
-| 21.32 秒 | 硬接近景，小青屈膝，小白俯冲 |
-| 22.62 秒 | 小青仰身避刺，叶片分开。只留破风声，不加撞击音 |
-| 24.8 秒 | 小白低位托剑，小青借势收腿腾翻，两人同向 |
-| 28.2 秒 | 双剑合势，镜头追随剑气切进汴河的月影 |
-
-## 影片和模型
-
-| 文件 | 适用场景 |
-| --- | --- |
-| [全城与对练](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades-City.glb) | 一个 GLB，含汴京全卷、两位持剑角色和跟拍相机。导入后切到相机视角即可定位角色 |
-| [双人动作](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/TwinBlades.glb) | 只保留姐妹、双剑和相机，方便改动作、检查握剑或重新配光 |
-| [小青](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Xiaoqing.glb) 和 [小白](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Xiaobai.glb) | 两个独立角色文件，每人有八套循环或单次动作 |
-| [单网格汴京](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb) | 整座静态城池可作为一个对象移动，水面贴图内嵌 |
-| [《归汴》](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Guibian.mp4) | 早期剧情短片。小青收到姐姐小白的家书，循着汴河回到城中，片长 36 秒，含中文字幕 |
-
-两份对练模型共用电影第 20.50 至 28.33 秒的动作，合为一条连续的双人动画。用 Blender 导入 glTF 2.0，把帧率设成 24，设置画幅为 1920 × 816，播放第 0 至 188 帧。两套骨架分别名为 Xiaoqing 与 Xiaobai。相机保留运动轨迹，采用固定焦距和距离补偿。电影的变焦、景深、夜灯、剑气、破水和音乐由离线渲染器完成。GLB 可直接编辑人物、剑和相机。
-
-小青和小白以委托方提供的两份 Tripo T 姿模型为基础。重新制作了手掌、手指、指甲、腕口与双剑，手腕旋转由前臂和腕部共同承担。每人 106 个关节，含 30 个指关节和 9 个面部关节。双腿通过双骨骼反向运动学求解。程序以髋和脚踝的位置计算屈膝方向，再用膝盖与脚踝带动分片裙摆。出剑时压低重心，胸腰随肩转动。衣袖、下摆与系带随骨骼摆动。急转时仍可能看到局部布料穿插，表情受原有贴图和网格限制。原始高模没有放进仓库。小青有 119,055 个三角面，小白有 119,790 个三角面。
-
-《归汴》沿用较早的角色变形方案。《汴月双锋》和可操作场景使用新版骨架。旧版独立试片、人物照与 Traveller 模型仅供历史对照。
-
-## 离线使用
-
-解压后，双击 `work/next/TwinBlades.mp4` 即可看电影。游览版为 `work/next/index.html`，需要 WebGL 2。若要加载人物图鉴中的独立模型，在项目根目录运行以下命令。
-
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory work/next
-```
-
-[小青登桥](http://127.0.0.1:8000/#walk-qing)　·　[月下重逢](http://127.0.0.1:8000/#moon/reunion)　·　[图鉴中的小青](http://127.0.0.1:8000/figures.html#qing)　·　[图鉴中的小白](http://127.0.0.1:8000/figures.html#bai)　·　[全城](http://127.0.0.1:8000/#city)
-
-| 操作 | 用法 |
-| --- | --- |
-| 移动与运镜 | WASD 或方向键行走，Shift 快跑，点地寻路。拖动环顾，滚轮缩放 |
-| 相会与切磋 | C 到小白身边，E 挥手，J 斩击，K 回旋，L 格挡。小白在近处会回礼或接招 |
-| 光照与视角 | N 切换昼夜，G 进出漫游，R 回到出发点，M 鸟瞰 |
-| 人物图鉴 | 切换八种动作，暂停、慢放、逐帧看动作。切到脸部可眨眼和微笑，切到手部可调手指开合 |
-
-溪桥两侧的芦草已移到桥板外，网页、GLB 和 Blender 工程同步更新。长卷静帧、图集及影片保留此前的取景，近看桥面草叶会有细微差异。
-
-行走范围依据地面、岸线、桥面和障碍物划定。岸边和人群密集处可能需要绕行。室内、舟船和水面没有步行路线。
-
 ## 从原画中的二十处景物出发
 
 打开「原卷对照」，选一个分景，点「从此处步行」。如果先点三维图进入观景机位，也可按 G 从附近起步。漕船和拱下等水面镜头的起点设在岸边。按 R 回到出发点，按 C 到城里与姐姐相会。
