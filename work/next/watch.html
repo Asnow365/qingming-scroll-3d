@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151914">
+<title>归汴 · 清明上河图三维短片</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:ma;src:url('film.woff') format('woff');font-display:swap}
+:root{--warm:#fff0cd;--faint:#cbbda1;--rule:#fff4d02e;--red:#ae422e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;color:var(--warm);background:radial-gradient(120% 95% at 50% 20%,#393325 0,#1d201c 58%,#101511 100%);font:16px/1.6 'Songti SC','Noto Serif CJK SC','SimSun',serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(1340px,92vw,max(750px,calc(215svh - 420px)));padding:34px 0}
+header,.title,nav,footer,a,button{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1em}
+header{margin-bottom:22px}.title{gap:12px}
+h1{margin:0;font:54px/1 ma,serif;letter-spacing:3px}
+b{font:15px/1 ma,serif;writing-mode:vertical-rl;letter-spacing:2px;background:var(--red);border:1px solid #e596746b;box-shadow:0 0 0 2px var(--red);padding:5px 3px 2px;border-radius:2px}
+small{font-size:13px;color:var(--faint);letter-spacing:.17em;margin-left:14px}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+button,a{font:inherit;color:inherit;background:none;text-decoration:none;border:none;cursor:pointer;gap:9px;padding:0}
+a:hover,button:hover,a:focus-visible,button:focus-visible{color:white;outline-color:#e4a56c}
+#save{padding:8px 17px;border-radius:3px;border:1px solid #e9d6a575;font-size:14px;letter-spacing:.08em}
+#save:hover{background:#fff4cc14}
+section{position:relative;background:#090d09;box-shadow:0 12px 32px #120e0b50}
+video{display:block;aspect-ratio:40/17;width:100%;height:auto}
+#start{position:absolute;inset:0;justify-content:center;width:100%;background:linear-gradient(170deg,#151c1133,#19170811 40%,#25190957)}
+#start svg{width:72px;height:72px;padding:20px;background:#1f1914ae;border:1px solid #fff0cae3;backdrop-filter:blur(5px);border-radius:50%;fill:currentColor;stroke:none;transition:.25s}
+#start:hover svg{background:#942c1dd9;transform:scale(1.06)}
+[hidden]{display:none!important}
+nav{margin:23px 0 29px;justify-content:space-between;gap:8px;padding-bottom:21px;border-bottom:1px solid var(--rule)}
+nav button{color:#eee0c5;letter-spacing:.13em}
+time{font:12px/1.5 ui-monospace,monospace;letter-spacing:.02em;color:#ac9d7e}
+nav button[aria-current] time,nav button:hover time{color:#ffb07e}
+nav button[aria-current]{text-decoration:underline;text-decoration-color:#cc6c45;text-underline-offset:9px}
+footer{font-size:15px}
+p{margin:0;color:var(--faint);letter-spacing:.09em}
+footer a{letter-spacing:.08em;white-space:nowrap}
+#walk{margin-left:auto;color:#ffdaa2}
+#alert{font-size:14px;color:#ecbaa1;padding:13px 0}
+@media(max-width:850px){
+ main{width:92vw;padding:20px 0}
+ .title{gap:6px}h1{font-size:41px}small{display:none}b{font-size:12px}
+ #save{font-size:13px;padding:7px 11px}
+ nav{margin:19px 0 20px;padding-bottom:23px;justify-content:space-around}
+ nav button{flex-direction:column;font-size:14px;letter-spacing:.08em;gap:3px}
+ time{font-size:11px}
+ footer{flex-wrap:wrap;font-size:14px;gap:17px}
+ p{flex-basis:100%;font-size:14px;line-height:2.1}#walk{margin-left:0}
+ #start svg{width:50px;height:50px;padding:13px}
+}
+@media(max-width:480px){main{width:100%}header,nav,footer,#alert{margin-inline:5vw}nav button{font-size:13px}nav{gap:4px}#start svg{background:#281b0cad}}
+@media(orientation:landscape) and (max-height:500px){main{padding-top:10px;width:min(100vw,218svh)}header{margin:0 0 12px}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="title"><h1>归汴</h1><b>清明</b><small>清明上河图三维短片</small></div>
+<a id="save" href="Guibian.mp4" download="归汴.mp4"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 MP4</a></header>
+<section>
+<video playsinline controls preload="metadata" poster="poster.jpg" aria-label="归汴，时长三十六秒，含中文字幕、配乐和环境音" src="Guibian.mp4"></video>
+<button id="start" aria-label="播放归汴" hidden><svg viewBox="0 0 24 24"><path d="M6 3L22 12 6 21Z"/></svg></button>
+</section>
+<p id="alert" role="alert" hidden>当前浏览器无法播放，下载 MP4 后即可用本地播放器观看。</p>
+<nav aria-label="镜头选段">
+<button data-t="0"><time>00:00</time>春郊</button>
+<button data-t="5.5"><time>00:05</time>家书</button>
+<button data-t="11.25"><time>00:11</time>虹桥</button>
+<button data-t="15"><time>00:15</time>落桅</button>
+<button data-t="22"><time>00:22</time>入城</button>
+<button data-t="27.5"><time>00:27</time>重逢</button>
+</nav>
+<footer><p>春水初涨。少女束发执剑，循着一封家书归汴。</p>
+<a id="walk" href="index.html#walk">走上虹桥 <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a href="figures.html">汴京人物</a>
+<a href="https://github.com/Asnow365/qingming-scroll-3d" rel="noopener noreferrer">GitHub 工程</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'),start=document.querySelector('#start'),alertText=document.querySelector('#alert'),chapters=[...document.querySelectorAll('nav button')]
+function fail(){start.hidden=true;alertText.hidden=false;v.controls=true}
+function mark(){
+ let c=chapters.filter(b=>v.currentTime>=Number(b.dataset.t)).at(-1)
+ chapters.forEach(b=>{if(b===c)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})
+}
+v.addEventListener('timeupdate',mark)
+v.addEventListener('error',fail)
+v.addEventListener('playing',()=>{start.hidden=true;v.controls=true;alertText.hidden=true})
+v.addEventListener('ended',()=>{v.controls=false;start.hidden=false;start.ariaLabel='重播归汴'})
+function play(t){
+ if(t!=null)v.currentTime=t
+ v.play().catch(err=>{if(err.name!=='AbortError')fail()})
+}
+start.onclick=()=>play(0)
+chapters.forEach(b=>b.onclick=()=>play(+b.dataset.t))
+document.addEventListener('keydown',e=>{
+ if(e.code!=='Space'||e.target!==document.body)return
+ e.preventDefault();if(v.paused)play();else v.pause()
+})
+if(v.error)fail()
+else {v.controls=false;start.hidden=false;mark()}
+</script>
+</body>
+</html>
