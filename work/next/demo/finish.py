@@ -72,7 +72,7 @@ if __name__=='__main__':
     assert max(abs(float(t['duration'])-36) for t in [v,a])<.025
     assert 4e6<out.stat().st_size<100*2**20
     run(['-xerror','-i',out,'-f','null','-'])
-    run(['-ss','12.33','-i',out,'-frames:v',1,'-q:v',2,'-pix_fmt','yuvj420p','-update','1',root/'poster.jpg'])
+    run(['-ss','8.81','-i',out,'-frames:v',1,'-q:v',2,'-pix_fmt','yuvj420p','-update','1',root/'poster.jpg'])
     os.replace(root/'poster.jpg','poster.jpg')
     os.replace(out,'Guibian.mp4')
     print('归汴 · 36s, 864 frames, 1920×816, AAC stereo. Decode passed.')

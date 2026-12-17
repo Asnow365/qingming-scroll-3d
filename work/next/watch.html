@@ -25,7 +25,7 @@ a:hover,button:hover,a:focus-visible,button:focus-visible{color:white;outline-co
 #save:hover{background:#fff4cc14}
 section{position:relative;background:#090d09;box-shadow:0 12px 32px #120e0b50}
 video{display:block;aspect-ratio:40/17;width:100%;height:auto}
-#start{position:absolute;inset:0;justify-content:center;width:100%;background:linear-gradient(170deg,#151c1133,#19170811 40%,#25190957)}
+#start{position:absolute;inset:0;justify-content:center;width:100%;padding-right:51%;background:linear-gradient(170deg,#151c1133,#19170811 40%,#25190957)}
 #start svg{width:72px;height:72px;padding:20px;background:#1f1914ae;border:1px solid #fff0cae3;backdrop-filter:blur(5px);border-radius:50%;fill:currentColor;stroke:none;transition:.25s}
 #start:hover svg{background:#942c1dd9;transform:scale(1.06)}
 [hidden]{display:none!important}
@@ -34,7 +34,7 @@ nav button{color:#eee0c5;letter-spacing:.13em}
 time{font:12px/1.5 ui-monospace,monospace;letter-spacing:.02em;color:#ac9d7e}
 nav button[aria-current] time,nav button:hover time{color:#ffb07e}
 nav button[aria-current]{text-decoration:underline;text-decoration-color:#cc6c45;text-underline-offset:9px}
-footer{font-size:15px}
+footer{font-size:15px;flex-wrap:wrap}
 p{margin:0;color:var(--faint);letter-spacing:.09em}
 footer a{letter-spacing:.08em;white-space:nowrap}
 #walk{margin-left:auto;color:#ffdaa2}
@@ -50,7 +50,7 @@ footer a{letter-spacing:.08em;white-space:nowrap}
  p{flex-basis:100%;font-size:14px;line-height:2.1}#walk{margin-left:0}
  #start svg{width:50px;height:50px;padding:13px}
 }
-@media(max-width:480px){main{width:100%}header,nav,footer,#alert{margin-inline:5vw}nav button{font-size:13px}nav{gap:4px}#start svg{background:#281b0cad}}
+@media(max-width:480px){main{width:100%}header,nav,footer,#alert{margin-inline:5vw}footer{column-gap:12px;font-size:13px}footer a{letter-spacing:.025em}nav button{font-size:13px}nav{gap:4px}#start svg{background:#281b0cad}}
 @media(orientation:landscape) and (max-height:500px){main{padding-top:10px;width:min(100vw,218svh)}header{margin:0 0 12px}h1{font-size:32px}}
 </style>
 </head>
@@ -73,7 +73,8 @@ footer a{letter-spacing:.08em;white-space:nowrap}
 </nav>
 <footer><p>春水初涨。少女束发执剑，循着一封家书归汴。</p>
 <a id="walk" href="index.html#walk">走上虹桥 <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-<a href="figures.html">汴京人物</a>
+<a href="figures.html#face">汴京人物</a>
+<a href="Swordswoman.mp4" aria-label="播放十二秒青衣剑客短片">青衣剑客</a>
 <a href="https://github.com/Asnow365/qingming-scroll-3d" rel="noopener noreferrer">GitHub 工程</a></footer>
 </main>
 <script>

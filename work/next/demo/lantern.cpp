@@ -275,6 +275,14 @@ inline V surface(const Camera& m,int i,int x,int y,V ray){
   }
   V key=V{.23,.174,.101}+V{.379,.315,.212}*max(0.f,diff);
   color=(alb*(fill+key*direct)*variation+V{.049,.039,.026}*(1-ny))*(.85f+.15f*ramp(-.02,.65,fabsf(p.y)));
+  if(t.group==2&&t.id>=249){
+   if(t.id==253)color=alb*(V{.966,.893,.845}+V{.097,.117,.124}*diff);
+   if(t.id==252)color=alb*V{.977,.933,.914};
+   if(t.id==251)color=alb*(.86f+.16f*ny)+V{.081,.062,.074}*powf(max(0.f,diff),9.f);
+   if(t.id==250)color=alb*(.68f+.51f*direct)+V{.13,.099,.044}*powf(max(0.f,diff),11.f);
+   if(t.id==249)color=alb*(.84f+.23f*diff);
+   color=color*(.82f+.18f*shadow);
+  }
  }
  float fog=.012f+.128f*ramp(k.dist*.5f,k.dist*1.88f,d)+.868f*ramp(k.dist*.89f,k.dist+78.f,d);
  fog=max(fog,max(ramp(51,81,fabsf(p.z)),ramp(229,246,fabsf(p.x))));
@@ -335,15 +343,17 @@ int main(int argc,char** argv){
  int w=atoi(argv[1]),h=atoi(argv[2]),start=atoi(argv[3]),end=atoi(argv[4]);
  frame.resizeTo(w,h);reflection.resizeTo(w/3,h/3);lake.resize(reflection.w*reflection.h);
  picture.resize(w*h);post.resize(w*h);vector<B> out(w*h*3);
- setUp();FILE* f=fopen("demo/cache/motion.bin","rb");assert(f);
+ setUp();FILE* f=getenv("DEMO_STREAM")?stdin:fopen("demo/cache/motion.bin","rb");assert(f);
  set<int> preview;
  for(int i=5;i<argc;i++)preview.insert(atoi(argv[i]));
  for(int j=0;j<end;j++){
   if(!fread(&k,sizeof(k),1,f))return 3;
   size_t n=int(k.n);
-  if(j<start||(!preview.empty()&&!preview.count(j))){fseek(f,n*sizeof(T),SEEK_CUR);continue;}
+
   vector<T> crowd(n);
   if(n&&fread(crowd.data(),sizeof(T),n,f)!=n)return 4;
+  if(j<start||(!preview.empty()&&!preview.count(j)))continue;
+  if(getenv("DEMO_CAST_ONLY")&&!n)continue;
   clock_t c=clock();
   animate(crowd);renderFrame(out);
   if(preview.empty()){

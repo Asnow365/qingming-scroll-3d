@@ -6,10 +6,11 @@ path=Path("tests/portraits")
 path.mkdir(exist_ok=True,parents=True)
 js=Path('portraits.js').read_text()
 material=js[js.index('const mat='):js.index('const geom=')]
-material=material.replace('attribute vec4 pigment;', 'attribute vec3 pigment;')
+
 shadow=js[js.index('const ellipse='):js.index('let active=')]
 source="""
 import * as T from 'three'
+import {traveller} from '../../traveller.js'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 const s=new T.Scene()
 const R=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:true,alpha:true,preserveDrawingBuffer:true})
@@ -31,7 +32,13 @@ for(const m of group.children){
   const v=colors.array[j]
   colors.array[j]=v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055
  }
- m.geometry.setAttribute('pigment',colors)
+ const pigment=new Float32Array(colors.count*4)
+ const tags=m.name==='青衣剑客'?traveller().pose({x:0,y:0,z:0,dir:0}).col:null
+ for(let j=0;j<colors.count;j++){
+  for(let h=0;h<3;h++)pigment[4*j+h]=colors.array[3*j+h]
+  pigment[4*j+3]=tags?tags[4*j+3]/255:0
+ }
+ m.geometry.setAttribute('pigment', new T.BufferAttribute(pigment,4))
  """+shadow+"""
  ellipse.position.set(cx,-.003,cz)
  if(m.name==='挑夫'){

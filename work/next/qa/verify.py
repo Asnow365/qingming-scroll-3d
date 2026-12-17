@@ -44,9 +44,12 @@ assert all('COLOR_0' in m['primitives'][0]['attributes'] for m in figures['meshe
 actor=load_scene('Traveller.glb')
 assert len(actor['animations'])==4
 assert all(a['channels'][0]['target']['path']=='weights' for a in actor['animations'])
-assert len(actor['meshes'][0]['primitives'][0]['targets'])>1
+main=actor['meshes'][0]['primitives'][0]
+assert len(main['targets'])==68
+assert actor['accessors'][main['indices']]['count']==60905*3
+assert actor['accessors'][main['attributes']['POSITION']]['count']==38192
 print('Scene',stats,'clips',[a['name'] for a in actor['animations']])
-for path,size in [('Qingming-32K.jpg',(32000,6784)),('full.jpg',(8000,1696)),('poster.jpg',(1920,816))]:
+for path,size in [('Qingming-32K.jpg',(32000,6784)),('full.jpg',(8000,1696)),('poster.jpg',(1920,816)),('hero.jpg',(2880,1560)),('cast.jpg',(3600,1240))]:
     with open(path,'rb') as f:assert dimensions(f)==size,path
 with ZipFile('Qingming-4K.zip') as album:
     assert len(album.namelist())==20 and not album.testzip()
@@ -56,8 +59,8 @@ with ZipFile('Qingming-4K.zip') as album:
 print('Long scroll and all twenty plates passed')
 html=P('index.html').read_text()
 assert 'APPDATA' not in html and 'LICENSES -->' not in html
-for route in ['figures.html','watch.html','Guibian.mp4','Traveller.glb','Qingming.blend','Qingming-32K.jpg','Qingming-4K.zip','Qingming.glb']:
-    assert route in html and P(route).stat().st_size>0,route
+for route in ['Swordswoman.mp4','figures.html#face','watch.html','Guibian.mp4','Traveller.glb','Qingming.blend','Qingming-32K.jpg','Qingming-4K.zip','Qingming.glb']:
+    assert route in html and P(route.split('#')[0]).stat().st_size>0,route
 for route in ['film.woff','poster.jpg','Guibian.mp4','figures.html','index.html#walk']:
     assert route in P('watch.html').read_text() and P(route.split('#')[0]).is_file()
 print('Viewer and screening links passed')
@@ -68,3 +71,11 @@ assert all(abs(float(d['duration'])-36)<.025 and abs(float(d['start_time']))<.02
 if '--decode' in sys.argv:
     subprocess.run(['ffmpeg','-loglevel','error','-xerror','-threads','1','-i','Guibian.mp4','-f','null','-'],check=True)
 print('36 s MP4 passed')
+
+v,a=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json','Swordswoman.mp4']))['streams']
+assert (v['codec_name'],v['width'],v['height'],v['r_frame_rate'],v['nb_frames'],v['pix_fmt'])==('h264',1600,900,'24/1','288','yuv420p')
+assert (a['codec_name'],a['channels'],a['sample_rate'])==('aac',2,'48000')
+assert all(abs(float(d['duration'])-12)<.025 and abs(float(d['start_time']))<.025 for d in [v,a])
+if '--decode' in sys.argv:
+    subprocess.run(['ffmpeg','-loglevel','error','-xerror','-threads','1','-i','Swordswoman.mp4','-f','null','-'],check=True)
+print('12 s character study passed')

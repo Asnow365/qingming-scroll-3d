@@ -94,6 +94,21 @@ void main(){
  vec3 rgb=albedo*al*(shade+bright*lit);
  rgb+=vec3(.041,.026,.013)*(1.-sky);
  rgb*=.86+.14*smoothstep(-.08,.74,abs(wp.y));
+ #ifdef ACTOR
+ float m=col.a*255.;
+ if(m>248.5){
+   vec3 D=normalize(cameraPosition-wp);
+   float spec=pow(max(0.,dot(n,normalize(D+sunD))),19.);
+   float edge=pow(1.-abs(dot(n,D)),3.);
+   float skyfill=.5+.5*shadow;
+   if(m>252.5)rgb=albedo*mix(vec3(.83,.71,.76),vec3(1.08,1.05,1.),.49+.4*diffuse*skyfill)+.02*spec;
+   else if(m>251.5)rgb=albedo;
+   else if(m>250.5)rgb=albedo*(.84+.21*sky)+vec3(.115,.118,.15)*spec+.084*edge;
+   else if(m>249.5)rgb=albedo*(.73+.49*lit)+vec3(.45,.39,.29)*spec;
+   else rgb=albedo*(.882+.161*diffuse)+.056*spec+.023*edge;
+   rgb*=.87+.13*shadow;
+ }
+ #endif
  #ifndef ACTOR
  if(walker.w>.5 && reflecting<.5){
   // Cut a soft viewing cone through nearby leaves, awnings and walls.

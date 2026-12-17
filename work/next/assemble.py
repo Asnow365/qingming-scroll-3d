@@ -24,12 +24,8 @@ P('model.js').write_text(s)
 new='孙羊正店香醪赵太丞家王员外生药茶汤香饮子脚店解库刘家彩帛匹纸马油糕陈家京瓦杂货十千美酒店香饮子上色沉檀拣专医方脉治病丸散膏药引花果扇字画香汤圆子烧鸡古玩杭罗解库茶肆茶坊赵家细面客邸南食铺粮行十千车马休息桥市肉裹脚店'
 spec=P('../chars.py').read_text().replace("'brush.ttf'","'../brush.ttf'").replace("for c in set('","for c in set('"+new)
 exec(spec,{})
-r=P("engine.js").read_text()
-if P('parts/water.glsl').exists():
- a=r.index('uniform sampler2D reflection;')
- b=r.index('`})',a)
- r=r[:a]+P('parts/water.glsl').read_text()+r[b:]
-P('render.js').write_text(r)
+from renderer import update_renderer
+update_renderer()
 subprocess.run(['../node_modules/.bin/esbuild','t.js','--bundle','--platform=node','--outfile=tests/a.cjs'],check=True)
 subprocess.run(['node','tests/a.cjs'],check=True)
 

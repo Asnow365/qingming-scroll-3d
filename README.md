@@ -2,7 +2,7 @@
 
 [观看或下载《归汴》](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Guibian.mp4)　·　[下载完整工程](https://github.com/Asnow365/qingming-scroll-3d/archive/refs/heads/main.zip)　·　[查看全卷](work/next/full.jpg)　·　[下载 GLB](work/next/Qingming.glb)　·　[打开 Blender 工程](work/next/Qingming.blend)
 
-[![《归汴》虹桥剧照](work/next/poster.jpg)](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Guibian.mp4)
+[![《归汴》青衣剑客剧照](work/next/poster.jpg)](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Guibian.mp4)
 
 > “儿，清明将至。回家吃碗面吧。”
 
@@ -16,15 +16,21 @@
 
 ## 青衣剑客与汴京人物
 
+[![青衣剑客 · 近景与全身](work/next/hero.jpg)](work/next/Traveller.glb)
+
+青衣剑客是为这个故事设计的原创人物。她换上男装，戴一顶青玉小冠，把家书收进腰间的皮囊。右手握着入鞘长剑，左手留着向阿娘挥手。交领窄袖沿用宋人装束的线条，羽纹披肩、金饰和高马尾则取意于仙侠故事。
+
+解压后打开[汴京人物](work/next/figures.html)。点放大镜看眉眼，拖动可转到侧面，滚轮、双指缩放或加减键能调节远近。切换到行走或快跑，能看到发带、衣摆和剑穗随步幅摆动。右侧的下载按钮可保存当前姿态的独立 GLB。
+
+[12 秒角色短片](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Swordswoman.mp4)　·　[下载青衣剑客动画模型](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Traveller.glb)　·　[查看上一版人物与短片](https://github.com/Asnow365/qingming-scroll-3d/tree/8bdc1ea966cceee3d3e506d2c09d2f61412a41e1)
+
+[Traveller.glb](work/next/Traveller.glb) 包含 60,905 个三角面、38,192 个顶点及 68 个形变目标。行走、快跑、挥手和呼吸均为原地动画，移动路线由场景程序控制。在 Blender 中导入时请保留形态键和顶点色。图鉴另有为皮肤、发丝、衣料和金属编写的光照效果，各软件里看到的光泽会有差异。
+
 [![汴京人物 · 八人群像](work/next/cast.jpg)](work/next/Figures.glb)
 
-[![青衣剑客](work/next/hero.jpg)](work/next/Traveller.glb)
+[Figures.glb](work/next/Figures.glb) 收录八位人物的静态造型。每人脚下有独立原点，可在 Blender 中逐一移动、转向。配角沿用城中人物的造型代码，服色与姿势为图鉴单独选配。
 
-少女高束发髻，衣领交叠，腰后系着家书。右手握着入鞘长剑，腾出左手向阿娘挥手。解压后打开 [汴京人物](work/next/figures.html) 可转动、放大、切换四个动作，也可选看母亲、仕女、书生、挑夫、孩童和守卫。配角以城中人物的同一套造型代码生成，服色与姿势为展览单独选配。
-
-右侧的下载按钮能将屏幕上人物的当前姿态保存为独立 GLB。想要同时布置八人，可导入 [Figures.glb](work/next/Figures.glb)。每人都是脚下有独立原点的静态网格，能在 Blender 里逐一选择、移动或转向。
-
-独立的 [Traveller.glb](work/next/Traveller.glb) 使用 glTF 形变目标保存行走、快跑、挥手、呼吸四段原地动画。可用支持形变动画的三维软件导入。角色移动路径由场景控制程序驱动。主角与母亲在 [traveller.js](work/next/traveller.js) 中制作，市井人物的服饰、发式和姿态定义在 [parts/people.js](work/next/parts/people.js)。
+本次更新重拍了影片中与主角相关的 522 帧，沿用原有配乐和剪辑节奏。长卷漫游、人物图鉴与电影共用[头部造型](work/next/xia-head.js)及[服饰与动作](work/next/traveller.js)代码。市井人物的衣帽和姿态定义在 [parts/people.js](work/next/parts/people.js)。
 
 ## 看电影，或自己走一遍
 
@@ -34,7 +40,7 @@
 python3 -m http.server 8000 --bind 127.0.0.1 --directory work/next
 ```
 
-[从虹桥开始步行](http://127.0.0.1:8000/#walk)　·　[俯瞰全城](http://127.0.0.1:8000/#all)　·　[看桥下的船](http://127.0.0.1:8000/#underarch)
+[近看青衣剑客](http://127.0.0.1:8000/figures.html#face)　·　[从虹桥开始步行](http://127.0.0.1:8000/#walk)　·　[俯瞰全城](http://127.0.0.1:8000/#all)　·　[看桥下的船](http://127.0.0.1:8000/#underarch)
 
 | 想做什么 | 操作 |
 | --- | --- |
@@ -87,11 +93,19 @@ bash qa/walk.sh
 python3 build.py
 ```
 
-[红梅团扇和书册](work/next/portrait-details.js) 是图鉴与八人合模中的近景道具。如果需要重绘八人合照，在已安装 Chromium 的 Linux 环境中运行 `python3 -m pip install playwright` 和 `python3 cast-poster.py`。脚本会读取 `Figures.glb`，使用图鉴的光照和字体渲染。
+[红梅团扇和书册](work/next/portrait-details.js) 是图鉴与八人合模中的近景道具。在装有 Chromium 的 Linux 环境中，可用图鉴的灯光和字体重绘两张海报。主角图直接渲染动画网格，八人合照读取 `Figures.glb`。
+
+```sh
+python3 -m pip install playwright
+python3 hero-poster.py
+python3 cast-poster.py
+```
+
+安装 FFmpeg 后，执行 `python3 hero-poster.py --film` 可以重新渲染 [Swordswoman.mp4](work/next/Swordswoman.mp4)。[reel.js](work/next/reel.js) 用一段连续镜头展示侧脸、行走时的全身和最后的挥手。配乐节选自《归汴》。使用 `--proof` 可在 `tests/portraits` 查看九个关键画面。
 
 ### 重剪影片
 
-修改 [demo/shot.js](work/next/demo/shot.js) 的镜头时长、相机坐标和角色动作，用 [demo/score.py](work/next/demo/score.py) 调整乐器、环境声和混音。角色的交领、发髻、佩剑与步态位于 [traveller.js](work/next/traveller.js)。
+修改 [demo/shot.js](work/next/demo/shot.js) 的镜头时长、相机坐标和角色动作，用 [demo/score.py](work/next/demo/score.py) 调整乐器、环境声和混音。人物几何数据逐帧传给渲染器，完整重拍时无需保存所有帧的网格。
 
 准备支持 C++17 的 g++，以及带 `drawtext`、H.264 和 AAC 编码的 FFmpeg。建议在 Python 虚拟环境里安装依赖。
 
@@ -108,7 +122,7 @@ bash demo/produce.sh
 
 ### 改动街巷和水面
 
-[parts/](work/next/parts/) 存放分区建模代码及水面着色器。[assemble.py](work/next/assemble.py) 把它们与 `v1/model.js`、`engine.js` 合并，生成 `model.js`、`render.js`、字形数据和桨位。修改生成文件的内容会在下次合并时丢失。改过桥梁或街巷后，应同步更新通行范围。
+[parts/](work/next/parts/) 存放分区建模代码及水面着色器。[assemble.py](work/next/assemble.py) 把它们与 `v1/model.js`、`engine.js` 合并，生成 `model.js`、`render.js`、字形数据和桨位。[renderer.py](work/next/renderer.py) 在每次构建网页时同步角色光照和水面着色器。请直接编辑源文件，重新构建会覆盖生成文件。改过桥梁或街巷后，应同步更新通行范围。
 
 ```sh
 python3 -m pip install fonttools
