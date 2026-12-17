@@ -1,5 +1,5 @@
 from pathlib import Path
-import base64,subprocess,re
+import base64,subprocess,re,json
 from renderer import update_renderer
 update_renderer()
 if any(not Path('walkmap.json').exists() or Path(f).stat().st_mtime_ns>Path('walkmap.json').stat().st_mtime_ns for f in ['model.js','bake-paths.js','walkground.js']):
@@ -20,13 +20,15 @@ for link,file in [('reelFile','Swordswoman.mp4'),('shortFile','Guibian.mp4'),('p
 for k,t in [('BRUSH','../head.ttf'),('POSTER','opening.jpg'),('PANO','full.jpg'),('ORIGINAL','../small.jpg')]:
  h=h.replace(k+"DATA",base64.b64encode(Path(t).read_bytes()).decode())
 rural=[]
-for i,key in enumerate(['caravan','ford','spring','riders']):
+for row in json.loads(Path('details.json').read_text()):
+ key=row['id']
  for slot in ['ref','shot']:
   name=Path('refs')/(('render-' if slot=='shot' else '')+key+'.jpg')
   url=base64.b64encode(name.read_bytes()).decode()
-  rural.append(f'<img id="{slot}-{key}" alt="" src="data:image/jpeg;base64,{url}">')
+  rural.append(f'<img id="{slot}-{key}" alt="" loading="lazy" src="data:image/jpeg;base64,{url}">')
 h=h.replace('RURALDATA',''.join(rural))
 data=Path("bundle.js").read_text().replace('</script','<\\/script')
 licenses='\n'.join(Path(file).read_text() for file in ['../node_modules/three/LICENSE','../node_modules/earcut/LICENSE','../OFL.txt'])
 h=h.replace("APPDATA",data).replace('LICENSES',licenses.replace('--','- -'))
-Path("index.html").write_text(h)
+Path("index.html.tmp").write_text(h)
+Path("index.html.tmp").replace("index.html")

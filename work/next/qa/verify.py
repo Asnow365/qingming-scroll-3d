@@ -3,7 +3,7 @@ from pathlib import Path as P
 from zipfile import ZipFile
 from io import BytesIO
 import json,math,struct,subprocess,sys
-import os
+import os,base64
 os.chdir(P(__file__).resolve().parent.parent)
 
 def load_scene(path):
@@ -67,6 +67,24 @@ with ZipFile('Qingming-4K.zip') as album:
             assert dimensions(f)==(3840,2160),name
 print('Long scroll and all twenty plates passed')
 html=P('index.html').read_text()
+views=json.loads(P('details.json').read_text())
+assert sorted(v['plate'] for v in views)==list(range(1,21))
+assert len({v['id'] for v in views})==20
+assert {v['section'] for v in views}==set(range(6))
+with ZipFile('Qingming-4K.zip') as album:
+    for v in views:
+        key=v['id']
+        assert f"{v['plate']:02d} · {v['name']}.jpg" in album.namelist()
+        assert len(v['camera'])==6 and all(math.isfinite(t) for t in v['camera'])
+        x,y,w,h=v['rect']
+        assert 0<=x<x+w<=38414 and 0<=y<y+h<=1800
+        for slot,prefix in [('shot','render-'),('ref','')]:
+            image=P('refs',prefix+key+'.jpg').read_bytes()
+            width,height=dimensions(BytesIO(image))
+            assert width>=940 and abs(width/height-(16/9 if slot=='shot' else w/h))<.006
+            tag=html.split(f'id="{slot}-{key}"',1)[1].split('>',1)[0]
+            assert base64.b64encode(image).decode() in tag,key
+print('Six sections, twenty cameras and forty embedded images passed')
 assert 'APPDATA' not in html and 'LICENSES -->' not in html
 for key in ['walk-qing','walk-bai','id="roles"']:
     assert key in html

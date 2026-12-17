@@ -1,3 +1,4 @@
+import fieldViews from './details.json'
 import {controls} from './controls.js'
 import {studio} from './render.js'
 import {serialize} from './exporter.js'
@@ -320,11 +321,11 @@ addEventListener('resize',()=>{
   // the same target in that case instead of returning to the regional view.
   const target=tween?.goal||now
   const near=(cam)=>Math.abs(cam[0]-target[0])<.025&&Math.abs(cam[2]-target[2])<.025
-  const row=fieldViews.find(v=>near(v[2]))
+  const row=fieldViews.find(v=>near(v.camera))
   const region=stops.findIndex(v=>near(v[2]))
   tween=null
   if(tour)seekTrip(tour.sec)
-  else if(row)now=frameDetail(row[2])
+  else if(row)now=frameDetail(row.camera)
   else if(region!==-1){active(region);now=view(region)}
   else now=target.slice()
  }
@@ -351,57 +352,105 @@ for(let d of $all('dialog')){
  let btn=d.querySelector('.close')
  btn.ariaLabel="关闭";btn.innerHTML='<svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>';btn.onclick=()=>d.close()
  d.onclick=e=>{if(e.target===d)d.close()}
- d.onclose=()=>{paused=false;locked=true;requestDraw()}
+ d.onclose=()=>{paused=!!document.querySelector('dialog[open]');locked=true;requestDraw()}
 }
 function show(d){stop();if(walker.active)walker.cancel();paused=true;$(d).showModal()}
 $('about').onclick=()=>show('help');$('get').onclick=()=>show('save')
 const track=$('painting')
-const fieldViews=[
- ['caravan','驮队行旅',[205.53,1.26,.31,17.4,.405,.287]],
- ['ford','溪桥系舟',[189.82,.884,4.22,27,.032,.321]],
- ['spring','踏青花轿',[166.14,1.41,.41,17.8,.184,.306]],
- ['riders','村口骑驴',[136.4,1.34,11.93,17.81,.157,.26]]
-]
+const strip=$('strip'),pins=$('pins'),picker=$('ruralPick')
+const scrollW=38414,scrollH=1800
+const paperCenter=({rect:[x,,w]})=>(x+w/2)/scrollW
 const paperNote=$('compare').querySelector('footer .note')
 const paperDefault=paperNote.textContent
-let detail=null
+let detail=null,located=null,scrollFocus=.5
+// Each marker belongs to a source crop. Its 3D target can be well away from
+// a linear projection of the scroll, especially at the river bend and gate.
+function indicate(row){
+ const box=$('paperMark')
+ box.hidden=!row
+ if(row){
+  const [x,y,w,h]=row.rect
+  Object.assign(box.style,{left:x/scrollW*100+'%',width:w/scrollW*100+'%',top:y/scrollH*100+'%',height:h/scrollH*100+'%'})
+ }
+ for(const b of pins.children)b.setAttribute('aria-pressed',b.dataset.id===row?.id)
+}
+const byX=fieldViews.slice().sort((a,b)=>paperCenter(a)-paperCenter(b))
+for(const row of byX){
+ const button=document.createElement('button')
+ button.dataset.id=row.id;button.textContent=row.label;button.ariaLabel='对照'+row.title
+ button.onpointerenter=()=>indicate(row)
+ button.onfocus=()=>indicate(row)
+ button.onpointerleave=button.onblur=()=>indicate(located)
+ button.onclick=()=>{select(row.section,row);picker.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+ pins.append(button)
+}
+function layoutPins(){
+ if(track.hidden||!track.clientWidth)return
+ const w=strip.clientWidth
+ // Stagger captions below the image, leaving the entire painting visible.
+ const last=[-100,-100]
+ byX.forEach((row,i)=>{
+  const x=paperCenter(row)*w,lane=last[0]+54<=x?0:1
+  last[lane]=Math.max(x,last[lane]+54)
+  const b=pins.children[i]
+  b.style.left=last[lane]+'px';b.style.top=lane*31+3+'px'
+ })
+ track.scrollLeft=w*scrollFocus-track.clientWidth/2
+}
+new ResizeObserver(layoutPins).observe(strip)
+$('scrollImage').onload=layoutPins
 function frameDetail(view){
  const cam=view.slice()
  if(aspect()<1.22){cam[3]*=Math.min(1.53,(1.22/aspect())**.43);cam[5]+=.092}
  return cam
 }
-function chooseDetail(row){
- detail=row||null
+function chooseDetail(row,focus=null){
+ detail=row||null;located=focus
  $('pair').hidden=!row
  track.hidden=!!row
- const idx=fieldViews.indexOf(row)+1
- $all('#ruralPick button').forEach((button,i)=>button.setAttribute('aria-pressed',i===idx))
- const mid=(row?row[2][0]:stops[selected][2][0])/502+.5
- const w=row?.047:.13
+ for(const button of picker.children)button.setAttribute('aria-pressed',button.dataset.id===(row?.id||''))
+ const mid=((row||focus)?.camera[0]??stops[selected][2][0])/502+.5
+ const w=(row||focus)?clamp((row||focus).camera[3]*.0023,.04,.22):.13
  $('mark').style.width=w*100+'%'
  $('mark').style.left=clamp(mid-w/2,0,1-w)*100+'%'
- $('region').textContent=row?row[1]:stops[selected][0]
- paperNote.textContent=row?'原卷与三维复原对照。':paperDefault
- if(!row){track.scrollLeft=track.scrollWidth*stops[selected][3]-track.clientWidth/2;return}
- const [id,name]=row
+ $('region').textContent=row?row.title:stops[selected][0]
+ paperNote.textContent=row?row.note:focus?'红框标出「'+focus.title+'」在原卷中的位置。':paperDefault
+ $('visit').textContent=st?'前往此景　→':'返回'
+ if(!row){
+  scrollFocus=focus?paperCenter(focus):stops[selected][3]
+  indicate(focus);layoutPins();return
+ }
+ $('locate').ariaLabel='在原卷上定位'+row.title
  for(const [out,src] of [['paperView','ref'],['liveView','shot']]){
-  $(out).src=$(src+'-'+id).src
-  $(out).alt=name+(src==='ref'?'原卷局部':'三维复原')
+  $(out).src=$(src+'-'+row.id).src
+  $(out).alt=row.title+(src==='ref'?'原卷局部':'三维复原')
  }
 }
-$all('#ruralPick button').forEach((button,i)=>button.onclick=()=>chooseDetail(fieldViews[i-1]))
+$('locate').onclick=()=>{
+ chooseDetail(null,detail)
+ const target=pins.querySelector('[aria-pressed=true]')
+ target?.focus({preventScroll:true})
+}
 $('enterDetail').onclick=()=>$('visit').click()
-function select(i){
- selected=(i+6)%6
- $('ruralPick').hidden=selected!==0
- chooseDetail(null)
+function select(i,row=null){
+ selected=(i+stops.length)%stops.length
+ picker.replaceChildren()
+ picker.ariaLabel=stops[selected][1]+'分景'
+ for(const part of [null,...fieldViews.filter(v=>v.section===selected)]){
+  const b=document.createElement('button')
+  b.dataset.id=part?.id||'';b.textContent=part?.label||'全段'
+  b.onclick=()=>chooseDetail(part)
+  picker.append(b)
+ }
+ chooseDetail(row)
+}
+function compareAt(i,row){
+ if(!$('compare').open)show('compare')
+ select(i,row)
 }
 $('overview').onclick=()=>{
- show('compare');select(cur)
- if(cur===0&&!mapMode){
-  const row=fieldViews.find(q=>Math.abs(q[2][0]-now[0])<.07&&Math.abs(q[2][2]-now[2])<.07)
-  if(row)chooseDetail(row)
- }
+ const row=!mapMode&&fieldViews.find(q=>q.section===cur&&Math.abs(q.camera[0]-now[0])<.07&&Math.abs(q.camera[2]-now[2])<.07)
+ compareAt(cur,row||null)
 }
 $('prev').onclick=()=>select(selected-1);$('next').onclick=()=>select(selected+1)
 $('models').onclick=e=>{
@@ -411,13 +460,14 @@ $('models').onclick=e=>{
  select(v.indexOf(Math.min(...v)))
 }
 let prevX
-track.onpointerdown=e=>{track.setPointerCapture(e.pointerId);prevX=e.clientX}
+track.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.target.closest('button'))return;track.setPointerCapture(e.pointerId);prevX=e.clientX}
 track.onpointermove=e=>{if(track.hasPointerCapture(e.pointerId)&&e.pointerType==='mouse'){track.scrollLeft-=e.clientX-prevX;prevX=e.clientX}}
 $('visit').onclick=()=>{
  $('compare').close();stopWalk()
- if(!detail){go(selected);return}
- stop();setMap(false);active(0)
- const cam=frameDetail(detail[2]),dist=Math.abs(cam[0]-now[0])
+ const goal=detail||located
+ if(!goal){go(selected);return}
+ stop();setMap(false);active(goal.section)
+ const cam=frameDetail(goal.camera),dist=Math.abs(cam[0]-now[0])
  fly(cam,clamp(810+dist*7,870,2200),Math.min(33,dist*.37))
 }
 function save(blob,name){
@@ -442,15 +492,20 @@ function init(){
  st=studio(el)
  $('trip').max=duration
  function openDetail(){
+  if($('compare').open&&!location.hash.startsWith('#compare-'))$('compare').close()
   const costume=roles.indexOf(location.hash.slice(1))
   if(costume>=0){setRole(costume,false);startWalk(2);return}
   stopWalk()
   if(location.hash==='#all'){if(mapMode)mapReset();else setMap(true);locked=true;requestDraw();return}
-  const rural=fieldViews.find(q=>location.hash==='#'+q[0])
-  const sideView=rural?rural[2]:{'#bridgewalk':[-3.4,3.413,12.53,27,.605,.614],'#underarch':[2.82,1.97,2.31,28.39,1.027,.183],'#bridgehead':[-.9,3.298,14.68,28,.38,.483]}[location.hash]
+  const compare=location.hash.startsWith('#compare-')
+  const id=location.hash.slice(compare?9:1)
+  const row=fieldViews.find(q=>q.id===id)
+  const sideView=row?.camera||(id==='bridgewalk'?[-3.4,3.413,12.53,27,.605,.614]:null)
   if(sideView){
    stop();setMap(false);now=frameDetail(sideView)
-   dragTarget();locked=true;requestDraw();return
+   dragTarget();locked=true;requestDraw()
+   if(compare&&row)compareAt(row.section,row)
+   return
   }
   const key={'#rescue':79,'#alley':157,'#incense':164,'#wells':177}[location.hash]
   if(key!=null){
@@ -464,6 +519,12 @@ function init(){
  console.error(e);$('tip').textContent='请开启 WebGL 2 体验三维游览';$('tip').style.opacity=1
  $('walk').style.display=$('atlas').style.display=$('dock').style.display=$('tools').style.display=$('capture').style.display='none'
  $('visit').textContent='返回';$('visit').onclick=()=>$('compare').close()
+ $('enterDetail').ariaLabel='关闭对照';$('enterCaption').textContent='关闭对照'
+ function staticDetail(){
+  const row=fieldViews.find(q=>'#compare-'+q.id===location.hash)
+  if(row)compareAt(row.section,row)
+ }
+ staticDetail();addEventListener('hashchange',staticDetail)
  }
 }
 init()

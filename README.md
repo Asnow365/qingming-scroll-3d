@@ -66,9 +66,24 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory work/next
 | 到附近某处 | 点按路面或桥面，角色沿可通行区域寻路。下方六景可切换出发地点 |
 | 环顾与拉近 | 拖动旋转，滚轮或双指开合缩放，按 R 复位 |
 | 看完整条游览路线 | 点「自动游览」，拖动进度条选段。按 M 查看全城鸟瞰 |
-| 与原画比对 | 点「原卷对照」，选郊野的驮队、溪桥、花轿或骑驴，比较人物和景物位置 |
+| 与原画比对 | 点「原卷对照」，从六个地段中选一处分景，点原画看它在卷中的位置，点三维图进入对应机位 |
 
 行走范围依据地面、岸线、桥面和障碍物划定。岸边和人群密集处可能需要绕行。室内、舟船和水面没有步行路线。
+
+## 原卷与三维分景
+
+在上方全景点选地段，再选画下的地名。点左图或上图可回到原卷，红框标出此景的裁切范围。也可以拖动原卷，直接点画下的标签跳到另一景。三维图采用图集里的机位，进入后可以转动、拉近，也可以切换到人物漫游。
+
+| 地段 | 本地服务启动后可直接打开的对照 | 其余分景 |
+| --- | --- | --- |
+| 郊野 | [溪桥系舟](http://127.0.0.1:8000/#compare-ford) | 驮队、春郊、花轿、骑驴 |
+| 漕运 | [汴水船埠](http://127.0.0.1:8000/#compare-quay) | 漕船 |
+| 虹桥 | [急船落桅](http://127.0.0.1:8000/#compare-mast) | 虹桥、桥头、桥市、拱下 |
+| 河市 | [河岸商铺](http://127.0.0.1:8000/#compare-riverside) | |
+| 城门 | [城楼与马道](http://127.0.0.1:8000/#compare-gatehouse) | 城外、驼队 |
+| 街市 | [彩楼正店](http://127.0.0.1:8000/#compare-tavern) | 汴京、巷口、井市 |
+
+原画采用散点透视，同一景物可以从多个方向观看。两图按题材与位置配对，视角、尺度与遮挡会有差异。桥底、院落深处及部分船帆采用推演的造型。原卷定位框对应原图的像素范围，三维全景上的红框表示大致位置。
 
 ## 可编辑的汴京
 
@@ -177,6 +192,7 @@ python3 -m pip install playwright
 npm install --prefix .. --no-save --package-lock=false sharp@0.35.5
 ../node_modules/.bin/esbuild test.js --bundle --outfile=test.bundle.js
 python3 album.py {1..20}
+node ruralRefs.cjs
 node buildRefs.cjs
 python3 print.py
 node qa/seams.cjs
@@ -187,7 +203,7 @@ python3 build.py
 
 长卷分为上下两排共 20 个视图。每块四周多渲染 150 像素，[paper.cjs](work/next/paper.cjs) 依据整卷坐标重新计算纸纹。拼接与校验使用相同的处理方法，校验会比较 28 处接缝两侧对应的 144 像素宽重叠区。
 
-`film/shots.py` 提供相册机位。郊野对照图的裁切位置记录在 `ruralRefs.cjs` 中。`opening.jpg` 和 `full.jpg` 是网页单独使用的封面及缩略长卷，由 `thumbnails.cjs` 分别从第六张分景图与正交长卷生成。
+[分景表](work/next/details.json) 记录 20 个相册机位、采样时间和原卷裁框。`rect` 依次为左上角横坐标、纵坐标、宽度与高度，单位为原图像素。`id` 对应三维机位链接的井号后缀，加上 `compare-` 前缀可直接打开对照页。`ruralRefs.cjs` 从原卷裁图，`buildRefs.cjs` 从相册生成三维缩略图。`opening.jpg` 和 `full.jpg` 是网页单独使用的封面及缩略长卷，由 `thumbnails.cjs` 分别从第六张分景图与正交长卷生成。
 
 </details>
 

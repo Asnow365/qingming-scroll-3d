@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import re
 import tempfile
@@ -23,7 +24,7 @@ SCENE_FILES = """
     v1/model.js assemble.py renderer.py engine.js model.js render.js chars.json t.js oars.json
     controls.js traveller.js xia-head.js legend.js legend-poster.py Xiaobai.glb Xiaoqing.glb QingBai.jpg QingBai-full.jpg hero-poster.py reel.js walkground.js bake-paths.js walkmap.json
     file.js exporter.js blendscene.py check-native.py tourpath.cjs tourrig.py oarwater.py
-    opening.jpg full.jpg thumbnails.cjs ruralRefs.cjs buildRefs.cjs
+    opening.jpg full.jpg details.json thumbnails.cjs ruralRefs.cjs buildRefs.cjs
     test.js print.py stitch.cjs paper.cjs album.py film/shots.py
     demo/score.wav demo/score.py demo/produce.sh demo/extract.cjs demo/shot.js
     qa/seams.cjs qa/clearance.py qa/verify.py qa/cross.js qa/controls.js qa/walk.sh release/package.py
@@ -61,7 +62,8 @@ def sources() -> dict[str, Path | bytes]:
     files.update(SCENE / name for name in MEDIA + SCENE_FILES)
     files.update((SCENE / "parts").glob("*.js"))
     files.add(SCENE / "parts/water.glsl")
-    for part in ("caravan", "ford", "spring", "riders"):
+    for row in json.loads((SCENE / "details.json").read_text()):
+        part = row["id"]
         for prefix in ("", "render-"):
             files.add(SCENE / "refs" / (prefix + part + ".jpg"))
     # Follow local scene modules without including unrelated scripts or bundles.
