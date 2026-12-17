@@ -19,14 +19,14 @@ LIMIT = 100 * 1024**2
 MEDIA = "index.html Guibian.mp4 Qingming.glb Qingming.blend Qingming-32K.jpg Qingming-4K.zip".split()
 INPUTS = "package.json package-lock.json chars.py brush.ttf head.ttf OFL.txt qing.jpg small.jpg".split()
 SCENE_FILES = """
-    app.js frame.html build.py watch.html film.woff hero.jpg poster.jpg actor.js Traveller.glb qa/player.mjs portraits.js portraits.py portraits.html figures.html
+    app.js frame.html build.py watch.html film.woff hero.jpg poster.jpg actor.js Traveller.glb cast.js ensemble.js Figures.glb portrait-details.js cast-poster.py cast.jpg qa/player.mjs portraits.js portraits.py portraits.html figures.html
     v1/model.js assemble.py engine.js model.js render.js chars.json t.js oars.json
     controls.js traveller.js walkground.js bake-paths.js walkmap.json
     file.js exporter.js blendscene.py check-native.py tourpath.cjs tourrig.py oarwater.py
-    opening.jpg full.jpg ruralRefs.cjs buildRefs.cjs
-    test.js print.py stitch.cjs album.py film/shots.py
+    opening.jpg full.jpg thumbnails.cjs ruralRefs.cjs buildRefs.cjs
+    test.js print.py stitch.cjs paper.cjs album.py film/shots.py
     demo/score.wav demo/score.py demo/produce.sh demo/extract.cjs demo/shot.js
-    qa/clearance.py qa/verify.py qa/cross.js qa/controls.js qa/walk.sh release/package.py
+    qa/seams.cjs qa/clearance.py qa/verify.py qa/cross.js qa/controls.js qa/walk.sh release/package.py
 """.split()
 DEMO_SOURCE = set(".js .cjs .mjs .py .cpp .cc .c .h .hpp .sh .txt .md .json .glsl .ass .srt .svg".split())
 PRECOMPRESSED = {".mp4", ".zip", ".jpg", ".blend", ".png"}

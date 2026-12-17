@@ -37,6 +37,10 @@ stats=city['extras']
 for label,expected in [('人物',stats['people']),('建筑',stats['houses']),('树木',stats['trees']),('牲畜',stats['animals']),('舟船',stats['boats'])]:
     n=sum(m['name'].startswith(label+' ') for m in city['meshes'])
     assert n==expected,(label,n,expected)
+figures=load_scene('Figures.glb')
+assert len(figures['meshes'])==len(figures['nodes'])==8
+assert len({n['name'] for n in figures['nodes']})==8
+assert all('COLOR_0' in m['primitives'][0]['attributes'] for m in figures['meshes'])
 actor=load_scene('Traveller.glb')
 assert len(actor['animations'])==4
 assert all(a['channels'][0]['target']['path']=='weights' for a in actor['animations'])

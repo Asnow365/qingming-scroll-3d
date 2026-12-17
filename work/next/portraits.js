@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {castGLB} from './cast.js'
 import {traveller} from './traveller.js'
 import {world} from './tests/portraits/sample.js'
 const $=s=>document.querySelector(s)
@@ -6,9 +7,9 @@ function exhibit(){
 const cast=[
  ['青衣剑客','她束起长发，换上男装。清明将至，带一封家书，持剑归汴。'],
  ['阿娘','绾起发髻，簪一朵小花。听见街口传来的呼唤，她举起了手。'],
- ['持扇仕女','薄衫映春柳，团扇轻拢。她在虹桥旁停下脚步。'],
- ['书生','幞头束发，长衣垂袖。书生在桥头与旧友叙话。'],
- ['绛衫女','一身藕紫，裙裾随步微动。她正穿过熙攘的桥市。'],
+ ['持扇仕女','薄衫映春柳，团扇绘红梅。她在虹桥旁停下脚步。'],
+ ['书生','幞头束发，长衣垂袖。桥边初晴，书生立在檐下读书。'],
+ ['绛衫女','绛紫薄衫，裙裾随步微动。她正穿过熙攘的桥市。'],
  ['挑夫','布巾束额，扁担在肩。两筐货物沿着汴河送进城里。'],
  ['童子','人群里探出一只小手，向街对面招了招。'],
  ['守卫','长枪立在身侧。他守在城门下，看驼队缓缓入城。']
@@ -104,6 +105,16 @@ function resize(){
 function closer(f){target=limit(f,1,2.8);$('#zoom').setAttribute('aria-pressed',String(target>1.01));ask()}
 $('#turn').onclick=()=>{auto=!auto;$('#turn').setAttribute('aria-pressed',String(auto));ask()}
 $('#reset').onclick=reset;$('#zoom').onclick=()=>closer(target>1.05?1:2.8)
+// Export the last displayed frame, including the moving cloth and the sword.
+$('#savepose').onclick=()=>{
+ if(!geom.attributes.position)return
+ const name=cast[active][0]
+ const file=castGLB([{name,pos:geom.attributes.position.array,col:geom.attributes.pigment.array,n:geom.drawRange.count}])
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(file);a.download=name+'.glb'
+ document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
 el.onpointerdown=e=>{drag=true;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId)}
 el.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-px)*.012;pitch=limit(pitch+(e.clientY-py)*.004,-.17,.64);px=e.clientX;py=e.clientY;ask()}
 el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>drag=false

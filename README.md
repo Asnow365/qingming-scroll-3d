@@ -16,9 +16,13 @@
 
 ## 青衣剑客与汴京人物
 
-![可旋转查看的青衣剑客](work/next/hero.jpg)
+[![汴京人物 · 八人群像](work/next/cast.jpg)](work/next/Figures.glb)
+
+[![青衣剑客](work/next/hero.jpg)](work/next/Traveller.glb)
 
 少女高束发髻，衣领交叠，腰后系着家书。右手握着入鞘长剑，腾出左手向阿娘挥手。解压后打开 [汴京人物](work/next/figures.html) 可转动、放大、切换四个动作，也可选看母亲、仕女、书生、挑夫、孩童和守卫。配角以城中人物的同一套造型代码生成，服色与姿势为展览单独选配。
+
+右侧的下载按钮能将屏幕上人物的当前姿态保存为独立 GLB。想要同时布置八人，可导入 [Figures.glb](work/next/Figures.glb)。每人都是脚下有独立原点的静态网格，能在 Blender 里逐一选择、移动或转向。
 
 独立的 [Traveller.glb](work/next/Traveller.glb) 使用 glTF 形变目标保存行走、快跑、挥手、呼吸四段原地动画。可用支持形变动画的三维软件导入。角色移动路径由场景控制程序驱动。主角与母亲在 [traveller.js](work/next/traveller.js) 中制作，市井人物的服饰、发式和姿态定义在 [parts/people.js](work/next/parts/people.js)。
 
@@ -71,7 +75,7 @@ python3 build.py
 
 ### 人物与动作
 
-在 `work/next` 中执行下列命令，重建角色图鉴和动画文件，检查 4 条动画及 3 座桥的行走路径。图鉴页面的字形从附带的字体中提取。
+在 `work/next` 中执行下列命令，重建角色图鉴、八人合模和动画文件，检查 4 条动画及 3 座桥的行走路径。图鉴页面的字形从附带的字体中提取。
 
 ```sh
 python3 -m pip install fonttools
@@ -82,6 +86,8 @@ node qa/player.mjs
 bash qa/walk.sh
 python3 build.py
 ```
+
+[红梅团扇和书册](work/next/portrait-details.js) 是图鉴与八人合模中的近景道具。如果需要重绘八人合照，在已安装 Chromium 的 Linux 环境中运行 `python3 -m pip install playwright` 和 `python3 cast-poster.py`。脚本会读取 `Figures.glb`，使用图鉴的光照和字体渲染。
 
 ### 重剪影片
 
@@ -138,11 +144,15 @@ npm install --prefix .. --no-save --package-lock=false sharp@0.35.5
 python3 album.py {1..20}
 node buildRefs.cjs
 python3 print.py
+node qa/seams.cjs
 node stitch.cjs
+node thumbnails.cjs
 python3 build.py
 ```
 
-`film/shots.py` 提供相册机位。郊野对照图的裁切位置记录在 `ruralRefs.cjs` 中。`opening.jpg` 和 `full.jpg` 是网页单独使用的封面及缩略长卷，若更换构图，请同步重制这两张图再构建网页。
+长卷分为上下两排共 20 个视图。每块四周多渲染 150 像素，[paper.cjs](work/next/paper.cjs) 依据整卷坐标重新计算纸纹。拼接与校验使用相同的处理方法，校验会比较 28 处接缝两侧对应的 144 像素宽重叠区。
+
+`film/shots.py` 提供相册机位。郊野对照图的裁切位置记录在 `ruralRefs.cjs` 中。`opening.jpg` 和 `full.jpg` 是网页单独使用的封面及缩略长卷，由 `thumbnails.cjs` 分别从第六张分景图与正交长卷生成。
 
 </details>
 
