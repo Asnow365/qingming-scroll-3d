@@ -2,7 +2,7 @@
 
 一缕黑丝从小白掌心掠走莲花。小青追过市街，落向汴河。小白从船上迎来，两剑在花下碰了一下。水声平息，小青先看姐姐。
 
-[有声分镜 MP4](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Lotus-Storyboard.mp4) · [三维运镜底片 MP4](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Bian-Layout.mp4) · [无双主角的全城 GLB](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb)
+[有声分镜 MP4](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Lotus-Storyboard.mp4) · [三维运镜底片 MP4](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Bian-Layout.mp4) · [汴京全城 GLB（不含姐妹角色）](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb)
 
 两条片子同为 13 秒、24 fps。分镜用八幅 AI 关键帧确定动作、光色和剪辑节奏，配有为这条时间线编写的合成音乐及音效。人物尚无连续表演。无声的三维底片有六段实际运镜，用于核对取景与空间。两片的日暮分段和合剑时点相同，画面没有逐像素配准。
 
@@ -16,6 +16,29 @@
 | ![桥前](scouts/boat.jpg) | ![船上拔剑](frames/03-draw.png) |
 | ![市街](scouts/street.jpg) | ![踏瓦飞跃](frames/04-ridge.png) |
 | ![月夜](scouts/moon.jpg) | ![双剑断线](frames/07-cut.png) |
+
+## 八幅分镜
+
+点击画面查看原图。
+
+<table>
+<tr>
+<td width="50%"><a href="frames/01-bridge.png"><img src="frames/01-bridge.png" alt="虹桥远景"></a><br>01　虹桥远景</td>
+<td width="50%"><a href="frames/02-thread.png"><img src="frames/02-thread.png" alt="莲花离手"></a><br>02　莲花离手</td>
+</tr>
+<tr>
+<td width="50%"><a href="frames/03-draw.png"><img src="frames/03-draw.png" alt="半剑出鞘"></a><br>03　半剑出鞘</td>
+<td width="50%"><a href="frames/04-ridge.png"><img src="frames/04-ridge.png" alt="踏瓦飞跃"></a><br>04　踏瓦飞跃</td>
+</tr>
+<tr>
+<td width="50%"><a href="frames/05-dive.png"><img src="frames/05-dive.png" alt="俯冲入夜"></a><br>05　俯冲入夜</td>
+<td width="50%"><a href="frames/06-guard.png"><img src="frames/06-guard.png" alt="小白蓄势"></a><br>06　小白蓄势</td>
+</tr>
+<tr>
+<td width="50%"><a href="frames/07-cut.png"><img src="frames/07-cut.png" alt="月下断线"></a><br>07　月下断线</td>
+<td width="50%"><a href="frames/08-return.png"><img src="frames/08-return.png" alt="掌中还莲"></a><br>08　掌中还莲</td>
+</tr>
+</table>
 
 ## 剪辑表
 

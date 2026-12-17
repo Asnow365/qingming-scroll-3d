@@ -1,12 +1,16 @@
-# 汴月双锋 · 清明上河图三维长卷
+# 清明上河图 · 三维汴京
 
 ## 汴河拾莲 · 新版电影分镜
 
-[**有声分镜 MP4**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Lotus-Storyboard.mp4)　·　[**三维运镜底片 MP4**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Bian-Layout.mp4)　·　[原始三维取景与 AI 关键帧对照](work/next/lotus/)
+[![月下虹桥，小青贴水而来，小白凌空落剑，两剑在莲花下相接](work/next/lotus/frames/07-cut.png)](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Lotus-Storyboard.mp4)
 
-小青追过屋脊，小白从船上提剑。月下双剑一合，夺回了被黑线牵走的莲花。
+黑线从小白掌心卷走一朵莲花。小青追过屋脊，俯冲向汴河。月下，两姐妹的剑尖在花下相接，黑线应声而断。
 
-这版沿用三维汴京，取景时移除了两位主角的旧三维模型。13 秒有声分镜用八幅 AI 关键帧确定表演和节奏，人物动作尚未连续生成。下方保留早先的三维版及其可操作角色。
+[**下载有声分镜 MP4**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Lotus-Storyboard.mp4) · [下载三维运镜底片 MP4](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Bian-Layout.mp4) · [对照三维原景与电影画面](work/next/lotus/#取景与重绘) · [浏览八张关键帧](work/next/lotus/#八幅分镜)
+
+两条视频均为 13 秒、24 帧每秒。三维底片保留了汴京的桥市、舟船和行人，取景时移除了小青和小白的旧三维模型。有声分镜用八幅 AI 关键帧配合原创音乐和音效，人物动作尚未连续生成。
+
+[下载完整汴京 GLB（不含姐妹角色）](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb) · [制作脚本与重制说明](work/next/lotus/#本地重制)
 
 ## 汴月双锋 · 原三维版
 
