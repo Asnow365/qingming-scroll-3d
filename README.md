@@ -1,16 +1,21 @@
 # 清明上河图 · 三维汴京
 
-## 汴河拾莲 · 新版电影分镜
+## 汴京一日
 
-[![月下虹桥，小青贴水而来，小白凌空落剑，两剑在莲花下相接](work/next/lotus/frames/07-cut.png)](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Lotus-Storyboard.mp4)
+[![三维实景动态预览。船过虹桥，夕阳照上城楼，夜灯倒映在汴河里。点击观看完整影片。](work/next/cityview/Bianjing.webp)](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/cityview/Bianjing.mp4)
 
-黑线从小白掌心卷走一朵莲花。小青追过屋脊，俯冲向汴河。月下，两姐妹的剑尖在花下相接，黑线应声而断。
+[**观看或下载 30 秒三维展示片**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/cityview/Bianjing.mp4)　·　[五张 4K 宽幅渲染图](work/next/cityview/#宽幅图集)　·　[下载整座汴京 GLB](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb)
 
-[**下载有声分镜 MP4**](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Lotus-Storyboard.mp4) · [下载三维运镜底片 MP4](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Bian-Layout.mp4) · [对照三维原景与电影画面](work/next/lotus/#取景与重绘) · [浏览八张关键帧](work/next/lotus/#八幅分镜)
+从城外溪桥沿河入城。镜头掠过码头，绕到虹桥侧面，跟着船工落桅转向。夕阳下，城门前的车马在长桥上排开。等街市的灯亮起来，再回到汴河水面，看一轮月亮悬在桥顶。
 
-两条视频均为 13 秒、24 帧每秒。三维底片保留了汴京的桥市、舟船和行人，取景时移除了小青和小白的旧三维模型。有声分镜用八幅 AI 关键帧配合原创音乐和音效，人物动作尚未连续生成。
+七个镜头均从本工程的连续三维场景逐帧渲染。影片为 1920 × 816、24 帧每秒，配有原创器乐和立体声环境音。[查看机位、时间表和渲染方法](work/next/cityview/)
 
-[下载完整汴京 GLB（不含姐妹角色）](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/Qingming-Whole.glb) · [制作脚本与重制说明](work/next/lotus/#本地重制)
+<details>
+<summary>早期取景与分镜</summary>
+
+[13 秒三维运镜底片](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Bian-Layout.mp4) · [13 秒有声分镜](https://raw.githubusercontent.com/Asnow365/qingming-scroll-3d/main/work/next/lotus/Lotus-Storyboard.mp4) · [三维原景与八张关键帧对照](work/next/lotus/#取景与重绘)
+
+</details>
 
 ## 从原画中的二十处景物出发
 
