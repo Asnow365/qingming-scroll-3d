@@ -14,6 +14,10 @@
 | 20.5 | 城内街市 | 镜头越过瓦顶，街边的店铺和灯笼逐渐亮起。 |
 | 24.5 | 月下虹桥 | 贴近河面，桥灯与月光在波纹中交错。 |
 
+## 高空环视
+
+[汴河舟楫](Waterway.webp) 沿虹桥上空绕行，[市楼灯火](Lanterns.webp) 越过密集的屋脊望向城门。两个机位单独渲染，各自循环 5 秒。点击首页动图可查看原尺寸。
+
 ## 宽幅图集
 
 五个机位各自以 5120 × 2176 渲染，缩采样为 3840 × 1632。点击画面可查看大图。
@@ -53,4 +57,10 @@ ffprobe -v error -show_streams tests/cityview/Bianjing.mp4
 
 ```sh
 python3 cityview/views.py tests/cityview preview
+```
+
+若只生成两个高空环视镜头，在三维场景缓存和渲染器就绪后执行以下命令。每条相机轨迹首尾相接，以每秒 15 帧渲染，输出 800 × 320 的循环 WebP。
+
+```sh
+python3 cityview/panorama.py tests/cityview
 ```

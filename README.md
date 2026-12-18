@@ -8,6 +8,10 @@
 
 从城外溪桥沿河入城。镜头掠过码头，绕到虹桥侧面，跟着船工落桅转向。夕阳下，城门前的车马在长桥上排开。等街市的灯亮起来，再回到汴河水面，看一轮月亮悬在桥顶。
 
+| 汴河舟楫 · 日间 | 市楼灯火 · 入夜 |
+| :---: | :---: |
+| [![从虹桥上空俯瞰汴河与沿岸码头](work/next/cityview/Waterway.webp)](work/next/cityview/Waterway.webp) | [![从瓦顶上方环绕正店与城门，街市灯火渐明](work/next/cityview/Lanterns.webp)](work/next/cityview/Lanterns.webp) |
+
 七个镜头均从本工程的连续三维场景逐帧渲染。影片为 1920 × 816、24 帧每秒，配有原创器乐和立体声环境音。[查看机位、时间表和渲染方法](work/next/cityview/)
 
 <details>
